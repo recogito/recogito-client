@@ -78,7 +78,7 @@ export const DocumentCard = (props: DocumentCardProps) => {
   const defaultViewExtensions = useExtensions('project:document-default-view');
 
   // Fetch and preload the menu extensions here - this prevents the jump
-  // we used to have when the menu opened, and the extension options took
+  // we used to see when the menu opened, and the extension options took
   // a moment to load
   const menuExtensions = useExtensions('project:document-actions');
   usePreloadExtensions(menuExtensions);
