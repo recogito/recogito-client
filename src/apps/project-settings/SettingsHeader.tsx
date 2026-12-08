@@ -2,10 +2,12 @@ import { useTranslation } from 'react-i18next';
 
 import './SettingsHeader.css';
 
+export type SettingsTab = 'settings' | 'plugins' | 'tagging' | 'stylesheet';
+
 interface SettingsHeaderProps {
 
-  currentTab?: 'settings' | 'plugins' | 'tagging' | undefined;
-  onSwitchTab?(tab: 'settings' | 'plugins' | 'tagging'): void;
+  currentTab?: SettingsTab | undefined;
+  onSwitchTab?(tab: SettingsTab): void;
 }
 
 export const SettingsHeader = (props: SettingsHeaderProps) => {
@@ -27,6 +29,12 @@ export const SettingsHeader = (props: SettingsHeaderProps) => {
               onClick={() => props.onSwitchTab?.('tagging')}
             >
               <button>{t('Tagging', { ns: 'project-settings' })}</button>
+            </li>
+            <li
+              className={props.currentTab === 'stylesheet' ? 'active' : undefined}
+              onClick={() => props.onSwitchTab?.('stylesheet')}
+            >
+              <button>{t('Custom CSS', { ns: 'project-settings' })}</button>
             </li>
             <li
               className={props.currentTab === 'plugins' ? 'active' : undefined}

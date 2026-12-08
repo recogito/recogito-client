@@ -1,3 +1,9 @@
+/*
+ * Default styles for TEI elements, in a @layer to allow overrides via per-project CSS.
+ */
+
+@layer tei-defaults {
+
 tei-standoff {
   display: none;
 }
@@ -1276,10 +1282,10 @@ tei-q:after {
   content: "";
 }
 tei-q[data-tei-next]:after {
-  content: "" !important;
+  content: "";
 }
 tei-q[data-tei-prev]:before {
-  content: "" !important;
+  content: "";
 }
 tei-quotation {
   /* Empty Rule Set */
@@ -1520,10 +1526,10 @@ tei-soCalled:after {
   content: close-quote;
 }
 tei-soCalled[data-tei-next]:after {
-  content: "" !important;
+  content: "";
 }
 tei-soCalled[data-tei-prev]:before {
-  content: "" !important;
+  content: "";
 }
 tei-socecStatus {
   /* Empty Set Rule */
@@ -1710,18 +1716,17 @@ tei-TEI tei-title[level=a]:after {
   content: close-quote;
 }
 tei-TEI tei-title[level=a][next]:after {
-  content: "" !important;
+  content: "";
 }
 tei-TEI tei-title[level=a][prev]:before {
-  content: "" !important;
+  content: "";
 }
 tei-title[level=m] {
   font-style: italic;
 }
 tei-titleStmt > tei-title {
   display: block;
-  font-weight: normal;
-  font-weight: bold !important;
+  font-weight: bold;
   font-size: 150%;
 }
 tei-typeDesc {
@@ -1821,3 +1826,5 @@ tei-xr {
 tei-zone {
   /* Empty Rule Set */
 }
+
+} /* @layer tei-defaults */

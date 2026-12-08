@@ -51,5 +51,11 @@
   "Installed Plugins": "Installed Plugins",
   "Default View": "Default View",
   "Uninstall": "Uninstall",
-  "Author": "Author"
+  "Author": "Author",
+  "Custom CSS": "Custom CSS",
+  "stylesheet_info": "Add CSS to change how this project's TEI documents look in the annotation views. These rules override the default TEI styles, and only apply inside the document text. To style a TEI element, add \"tei-\" to the start of its name, for example tei-p or tei-lb.",
+  "Error loading stylesheet.": "Error loading stylesheet.",
+  "Error saving stylesheet.": "Error saving stylesheet.",
+  "stylesheet_error": "This stylesheet can't be read, so it can't be saved:",
+  "stylesheet_warnings": "These parts are not allowed and will be ignored:"
 }

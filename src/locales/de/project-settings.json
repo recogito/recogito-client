@@ -51,5 +51,11 @@
   "Installed Plugins": "Installierte Plugins",
   "Default View": "Standardansicht",
   "Uninstall": "Deinstallieren",
-  "Author": "Autor"
+  "Author": "Autor",
+  "Custom CSS": "Eigenes CSS",
+  "stylesheet_info": "Fügen Sie CSS hinzu, um die Darstellung der TEI-Dokumente dieses Projekts in den Annotationsansichten anzupassen. Diese Regeln überschreiben die Standard-TEI-Stile und gelten nur innerhalb des Dokumenttexts. Um ein TEI-Element zu gestalten, stellen Sie seinem Namen \"tei-\" voran, zum Beispiel tei-p oder tei-lb.",
+  "Error loading stylesheet.": "Fehler beim Laden des Stylesheets.",
+  "Error saving stylesheet.": "Fehler beim Speichern des Stylesheets.",
+  "stylesheet_error": "Dieses Stylesheet kann nicht gelesen und daher nicht gespeichert werden:",
+  "stylesheet_warnings": "Diese Teile sind nicht erlaubt und werden ignoriert:"
 }
