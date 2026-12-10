@@ -387,3 +387,26 @@ export const lockProject = (supabase: SupabaseClient, id: string) =>
     .then(({ data }) => {
       return data;
     });
+
+export const getProjectCustomCSS = (
+  supabase: SupabaseClient,
+  projectId: string
+): Response<string | null> =>
+  supabase
+    .from('projects')
+    .select('custom_css')
+    .eq('id', projectId)
+    .single()
+    .then(({ error, data }) => ({ error, data: data?.custom_css ?? null }));
+
+export const updateProjectCustomCSS = (
+  supabase: SupabaseClient,
+  projectId: string,
+  css: string | null
+): PromiseLike<boolean> =>
+  supabase
+    .from('projects')
+    .update({ custom_css: css })
+    .eq('id', projectId)
+    .select('id')
+    .then(({ error, data }) => !error && (data?.length || 0) > 0);

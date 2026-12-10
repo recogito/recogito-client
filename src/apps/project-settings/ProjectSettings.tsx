@@ -16,7 +16,8 @@ import { TopBar } from '@components/TopBar';
 import { Toast, type ToastContent, ToastProvider } from '@components/Toast';
 import { LockWarningMessage } from './LockWarningMessage';
 import { PluginSettings } from './PluginSettings';
-import { SettingsHeader } from './SettingsHeader';
+import { SettingsHeader, type SettingsTab } from './SettingsHeader';
+import { StylesheetSettings } from './StylesheetSettings';
 import { TagSettings } from './TagSettings';
 import clientI18next from 'src/i18n/client';
 import { DocumentViewRight } from 'src/Types';
@@ -58,9 +59,7 @@ const ProjectSettings = (props: ProjectSettingsProps) => {
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [project, setProject] = useState<ExtendedProjectData | undefined>();
-  const [tab, setTab] = useState<
-    'settings' | 'plugins' | 'tagging' | undefined
-  >('settings');
+  const [tab, setTab] = useState<SettingsTab | undefined>('settings');
   const [lockOpen, setLockOpen] = useState(false);
   const [documentViewRight, setDocumentViewRight] = useState<DocumentViewRight>(
     DocumentViewRight.closed
@@ -488,6 +487,12 @@ const ProjectSettings = (props: ProjectSettingsProps) => {
           )}
           {tab === 'tagging' && (
             <TagSettings
+              project={props.project}
+              onError={onError}
+            />
+          )}
+          {tab === 'stylesheet' && (
+            <StylesheetSettings
               project={props.project}
               onError={onError}
             />

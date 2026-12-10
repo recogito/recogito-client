@@ -4,8 +4,13 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import { createSupabaseServerClient } from '@backend/supabaseServerClient';
 import { ImageAnnotation } from '@apps/annotation-image';
 import { TextAnnotation } from '@apps/annotation-text';
-import { getDocumentInContext, getInstalledPlugins } from '@backend/helpers';
+import {
+  getDocumentInContext,
+  getInstalledPlugins,
+  getProjectCustomCSS,
+} from '@backend/helpers';
 import { getCollection } from '@backend/crud/collections';
+import { sanitizeCustomCSS } from '@recogito/studio-sdk/css';
 import PluginRegistry from '@components/Plugins/PluginRegistry';
 import { isOpenJoinEditFromContext } from '@backend/helpers';
 import { getMyProfile } from '@backend/crud';
@@ -55,6 +60,19 @@ if (document.data.collection_id) {
   const resp = await getCollection(supabase, document.data.collection_id);
   if (!resp.error && resp.data) {
     styleSheet = resp.data.custom_css;
+  }
+}
+
+// Custom per-project CSS for TEI documents
+let projectStyleSheet: string | undefined;
+
+if (document.data.content_type === 'text/xml') {
+  const resp = await getProjectCustomCSS(
+    supabase,
+    document.data.context.project_id
+  );
+  if (!resp.error && resp.data) {
+    projectStyleSheet = sanitizeCustomCSS(resp.data).css || undefined;
   }
 }
 
@@ -128,6 +146,12 @@ const plugins = PluginRegistry.resolvePlugins(
         styleSheet={styleSheet}
         me={profile.data}
       />
+    )
+  }
+
+  {
+    viewer === 'TEI' && projectStyleSheet && (
+      <style is:inline data-project-css set:html={projectStyleSheet} />
     )
   }
 </BaseLayout>
