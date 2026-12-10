@@ -52,7 +52,7 @@
     "@recogito/pdf-annotator": "^4.3.7",
     "@recogito/react-pdf-annotator": "^4.3.7",
     "@recogito/react-text-annotator": "^4.3.7",
-    "@recogito/studio-sdk": "^0.16.0",
+    "@recogito/studio-sdk": "^0.17.0",
     "@recogito/text-annotator": "^4.3.7",
     "@recogito/text-annotator-plugin-awareness": "^1.1.2",
     "@recogito/text-annotator-tei": "^4.3.7",
