@@ -1,2 +1,2 @@
 export * from './ExtensionMount';
-export * from './ExtensionProps';
+export * from './usePreloadExtension';

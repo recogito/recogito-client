@@ -1,0 +1,54 @@
+.project-settings .stylesheet-settings p {
+  font-size: var(--font-small);
+  line-height: 160%;
+  padding: 1rem 0 0.5rem 0;
+}
+
+.project-settings .stylesheet-settings textarea {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--font-small);
+  height: 30em;
+  line-height: 150%;
+  margin-top: 0.5em;
+  resize: vertical;
+  tab-size: 2;
+  white-space: pre;
+  width: 100%;
+}
+
+.project-settings .stylesheet-settings .button-container {
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  margin-top: 0.5rem;
+}
+
+.project-settings .stylesheet-settings.tab-container {
+  max-width: 100ch;
+}
+
+.project-settings .stylesheet-settings .stylesheet-check {
+  background-color: var(--gray-100);
+  border-radius: var(--border-radius);
+  font-size: var(--font-small);
+  margin-top: 0.5rem;
+  padding: 0.5rem 1rem;
+}
+
+.project-settings .stylesheet-settings .stylesheet-check.error {
+  border-left: 3px solid var(--red-500);
+}
+
+.project-settings .stylesheet-settings .stylesheet-check p {
+  padding: 0 0 0.25rem 0;
+}
+
+.project-settings .stylesheet-settings .stylesheet-check ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.project-settings .stylesheet-settings .stylesheet-check code {
+  overflow-wrap: anywhere;
+}

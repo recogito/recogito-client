@@ -36,36 +36,20 @@ export const importProject = (
     .then(resolve)
 });
 
+// Puts the job on the Supabase job queue; the process-job Edge Function in
+// recogito-server runs it. enqueue_job() checks the caller is an org admin and
+// the job's creator.
 export const runJob = (
   supabase: SupabaseClient,
   jobId: string,
   params?: { [key: string]: string }
 ): Promise<boolean> =>
-  supabase.auth.getSession().then(({ error, data }) => {
-    // Get Supabase session token first
-    if (error) {
-      // Shouldn't really happen at this point
-      console.log(error);
-      return false;
-    }
-    const token = data.session?.access_token;
-    if (!token) {
-      // Shouldn't really happen at this point
-      console.log('Not authorized');
-      return false;
-    }
-    // Call the invite-user endpoint
-    return fetch(`/api/run-job`, {
-      method: 'POST',
-      headers: {
-        // Storage proxy requires authentication
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify({ jobId, ...params }),
-    }).then((resp) => {
-      if (resp.ok) {
-        return true;
+  supabase
+    .rpc('enqueue_job', { _job_id: jobId, _params: params || {} })
+    .then(({ error, data }) => {
+      if (error) {
+        console.log(error);
+        return false;
       }
-      return false;
+      return Boolean(data);
     });
-  });

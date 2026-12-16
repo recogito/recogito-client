@@ -40,5 +40,22 @@
   "Right panel will display annotations when opening a document": "Right panel will display annotations when opening a document",
   "Right panel will display notes when opening a document": "Right panel will display notes when opening a document",
   "Are you sure you want to lock this project?": "Are you sure you want to lock this project?",
-  "Available Plugins": "Available Plugins"
+  "Add super-powers to your annotation project": "Add super-powers to your annotation project with plugins.",
+  "Browse Available Plugins": "Browse Available Plugins",
+  "Available Plugins": "Available Plugins",
+  "Document Behavior": "Document Behavior",
+  "Open documents with": "Open documents with",
+  "Choose which view opens": "Choose which view opens when you click a document in this project.",
+  "Built-in annotation views": "Built-in annotation views",
+  "Plugin views replace the built-in views": "Plugin views replace the built-in views for the document types they support. Other documents still open in the built-in views.",
+  "Installed Plugins": "Installed Plugins",
+  "Default View": "Default View",
+  "Uninstall": "Uninstall",
+  "Author": "Author",
+  "Custom CSS": "Custom CSS",
+  "stylesheet_info": "Add CSS to change how this project's TEI documents look in the annotation views. These rules override the default TEI styles, and only apply inside the document text. To style a TEI element, add \"tei-\" to the start of its name, for example tei-p or tei-lb.",
+  "Error loading stylesheet.": "Error loading stylesheet.",
+  "Error saving stylesheet.": "Error saving stylesheet.",
+  "stylesheet_error": "This stylesheet can't be read, so it can't be saved:",
+  "stylesheet_warnings": "These parts are not allowed and will be ignored:"
 }

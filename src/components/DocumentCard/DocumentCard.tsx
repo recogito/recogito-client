@@ -1,16 +1,24 @@
-import { MetadataModal } from '@components/MetadataModal';
-import { buildURL, getHashParameters, getSearchParameters } from '@util/url';
+import { useCallback, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { DotsSixIcon } from '@phosphor-icons/react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { DotsSixIcon } from '@phosphor-icons/react';
 import classNames from 'classnames';
-import { useCallback, useMemo, useState } from 'react';
+import type { LibraryDocument } from '@components/DocumentLibrary';
+import { MetadataModal } from '@components/MetadataModal';
+import { usePreloadExtensions } from '@components/Plugins';
+import { buildURL, getHashParameters, getSearchParameters } from '@util/url';
 import { DocumentCardActions } from './DocumentCardActions';
 import { DocumentCardThumbnail } from './DocumentCardThumbnail';
 import { DocumentViewRight, type Context, type Document } from 'src/Types';
+import { 
+  fillTemplateString, 
+  matchesContentTypeList, 
+  useExtensions, 
+  type ProjectDocumentDefaultViewExtension 
+} from '@recogito/studio-sdk';
+
 import './DocumentCard.css';
-import { useTranslation } from 'react-i18next';
-import type { LibraryDocument } from '@components/DocumentLibrary';
 
 type DocumentCardViewProps =
   | { view: 'project'; context: Context }
@@ -67,20 +75,37 @@ export const DocumentCard = (props: DocumentCardProps) => {
     [transform, transition]
   );
 
+  const defaultViewExtensions = useExtensions('project:document-default-view');
+
+  // Fetch and preload the menu extensions here - this prevents the jump
+  // we used to see when the menu opened, and the extension options took
+  // a moment to load
+  const menuExtensions = useExtensions('project:document-actions');
+  usePreloadExtensions(menuExtensions);
+
   const onOpen = useCallback(
     (tab: boolean) => {
       if (view === 'library') return;
+
+      const defaultViewExt = defaultViewExtensions.find(({ config }) => 
+        config.settings.provides_default_route)?.extension as ProjectDocumentDefaultViewExtension | undefined;
+
+      const isAllowed = !defaultViewExt?.allowed 
+        || matchesContentTypeList(document.content_type, defaultViewExt.allowed!)
+      
+      const route = defaultViewExt && isAllowed ? 
+        fillTemplateString(defaultViewExt.route_template, {
+          lang: i18n.language,
+          contextId: context.id,
+          documentId: document.id
+        }) : `/${i18n.language}/annotate/${context.id}/${document.id}`;
 
       const search = getSearchParameters();
 
       const hash = getHashParameters();
       hash.set('rtab', props.rtab || DocumentViewRight.closed);
 
-      const url = buildURL(
-        `/${i18n.language}/annotate/${context.id}/${document.id}`,
-        search,
-        hash
-      );
+      const url = buildURL(route, search, hash);
 
       if (tab) {
         window.open(url, '_blank');
@@ -88,7 +113,7 @@ export const DocumentCard = (props: DocumentCardProps) => {
         window.location.href = url;
       }
     },
-    [view, context, document.id, i18n.language, props.rtab]
+    [view, context, document.id, document.content_type, i18n.language, props.rtab, defaultViewExtensions]
   );
 
   const onClick = (evt: React.MouseEvent) => {
@@ -174,6 +199,7 @@ export const DocumentCard = (props: DocumentCardProps) => {
                 allowEditMetadata={props.isOwner}
                 context={context}
                 document={document}
+                extensions={menuExtensions}
                 onOpen={onOpen}
                 onDelete={props.onDelete}
                 onOpenMetadata={() => setOpenMetadata(true)}
