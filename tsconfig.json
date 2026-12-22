@@ -2,8 +2,7 @@
   "extends": "astro/tsconfigs/strict",
   "include": [
     ".astro/types.d.ts",
-    "**/*",
-    "trigger.config.ts"
+    "**/*"
   ],
   "exclude": ["dist"],
   "compilerOptions": {
@@ -19,7 +18,6 @@
       "@layouts/*": ["src/layouts/*"],
       "@plugins": ["src/plugins"],
       "@themes/*": ["src/themes/*"],
-      "@trigger/*": ["src/trigger/*"],
       "@util/*": ["src/util/*"]
     },
     "resolveJsonModule": true,
