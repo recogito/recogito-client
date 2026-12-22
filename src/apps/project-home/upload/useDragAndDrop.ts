@@ -41,6 +41,7 @@ export const useDragAndDrop = (onDrop: (accepted: File[] | string, rejected: Fil
     maxSize,
     noClick: true, 
     noKeyboard: true,
+    noPaste: true,
     noDragEventsBubbling: true,
     onDrop: (accepted: File[], rejected: FileRejection[]) =>
       onDrop(accepted.map(ensureType), rejected)
