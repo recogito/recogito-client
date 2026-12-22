@@ -12,4 +12,6 @@ export const baseOptions: InitOptions = {
   supportedLngs: supportedLocales,
   defaultNS: 'common',
   interpolation: { escapeValue: false },
+  // some translations are blank on purpose, e.g. where German word order differs
+  returnEmptyString: true,
 };
