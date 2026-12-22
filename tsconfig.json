@@ -6,19 +6,19 @@
   ],
   "exclude": ["dist"],
   "compilerOptions": {
-    "baseUrl": ".",
     "esModuleInterop": true,
     "jsx": "react-jsx",
     "jsxImportSource": "react",
     "paths": {
-      "@apps/*": ["src/apps/*"],
-      "@branding/*": ["src/branding/*"],
-      "@backend/*": ["src/backend/*"],
-      "@components/*": ["src/components/*"],
-      "@layouts/*": ["src/layouts/*"],
-      "@plugins": ["src/plugins"],
-      "@themes/*": ["src/themes/*"],
-      "@util/*": ["src/util/*"]
+      "src/*": ["./src/*"],
+      "@apps/*": ["./src/apps/*"],
+      "@branding/*": ["./src/branding/*"],
+      "@backend/*": ["./src/backend/*"],
+      "@components/*": ["./src/components/*"],
+      "@layouts/*": ["./src/layouts/*"],
+      "@plugins": ["./src/plugins"],
+      "@themes/*": ["./src/themes/*"],
+      "@util/*": ["./src/util/*"]
     },
     "resolveJsonModule": true,
     "plugins": [
