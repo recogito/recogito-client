@@ -68,6 +68,8 @@ export const InviteUserDialog = (props: InviteUserProps) => {
   };
 
   const onSubmit = (values: { email: string; group: string }, actions: { resetForm: () => void }) => {
+    if (busy) return;
+
     const { email, group } = values;
 
     // Because you never know what users do...
@@ -103,8 +105,13 @@ export const InviteUserDialog = (props: InviteUserProps) => {
     setError(undefined);
   }, [props.open, resetForm]);
 
+  // Keep the dialog open while an invitation is being sent
+  const onOpenChange = (open: boolean) => {
+    if (!open && !busy) props.onClose();
+  };
+
   return (
-    <Dialog.Root open={props.open} onOpenChange={props.onClose}>
+    <Dialog.Root open={props.open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className='dialog-overlay' />
 
@@ -157,7 +164,7 @@ export const InviteUserDialog = (props: InviteUserProps) => {
               {error && <div className='error'>{error}</div>}
             </fieldset>
 
-            <Button busy={busy} className='primary' type='submit'>
+            <Button busy={busy} disabled={busy} className='primary' type='submit'>
               <EnvelopeIcon size={20} />
               <span>{t('Send invitation', { ns: 'project-collaboration' })}</span>
             </Button>
