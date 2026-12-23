@@ -62,7 +62,7 @@ const UserManagement = (props: UserManagementProps) => {
     } else {
       const low = search.toLowerCase();
       setFilteredUsers(
-        users.filter((p) => {
+        props.profiles.filter((p) => {
           if (
             p.first_name?.toLowerCase().includes(low) ||
             p.last_name?.toLowerCase().includes(low) ||
