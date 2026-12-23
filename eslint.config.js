@@ -26,7 +26,8 @@ export default [
         varsIgnorePattern: '^_',
       }],
       '@typescript-eslint/ban-ts-comment': 'off',
-      '@typescript-eslint/no-explicit-any': 'off'
+      '@typescript-eslint/no-explicit-any': 'off',
+      'react-hooks/set-state-in-effect': 'warn'
     }
   }
 ];

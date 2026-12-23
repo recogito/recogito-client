@@ -55,7 +55,9 @@ export const RightDrawer = (props: RightDrawerProps) => {
   const spacerAnimation = useSpring({
     from: { flexGrow: props.open ? 1 : 0 },
     to: { flexGrow: props.open ? 0 : 1 },
-    immediate: !el.current, // Immediate animation on first run only
+    // Intentional: Immediate animation on first run only
+    // eslint-disable-next-line react-hooks/refs
+    immediate: !el.current,
     config: {
       duration: 450,
       easing: easings.easeInOutCubic

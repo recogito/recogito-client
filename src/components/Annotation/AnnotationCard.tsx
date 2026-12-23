@@ -259,6 +259,8 @@ export const AnnotationCard = (props: AnnotationCardProps) => {
               </li>
             )}
 
+            {/* Intentional: dontEmphasise ref is only read to decide the entry animation */}
+            {/* eslint-disable-next-line react-hooks/refs */}
             {interstitialTtransition((style, comment, _, index) => (
               <animated.li
                 key={comment.id}
@@ -299,6 +301,8 @@ export const AnnotationCard = (props: AnnotationCardProps) => {
                 <AnnotationCardSection
                   annotation={annotation}
                   comment={comments[comments.length - 1]}
+                  // Intentional: the ref is only read to decide the entry animation
+                  // eslint-disable-next-line react-hooks/refs
                   emphasizeOnEntry={!dontEmphasise.current.has(
                     comments[comments.length - 1].id
                   )}
