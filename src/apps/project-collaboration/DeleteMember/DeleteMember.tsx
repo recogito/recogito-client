@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
-import { Trash, X } from '@phosphor-icons/react';
+import { TrashIcon, XIcon } from '@phosphor-icons/react';
 import { Button } from '@components/Button';
 import type { PostgrestError } from '@supabase/supabase-js';
 import { removeUserFromProject } from '@backend/crud';
@@ -62,7 +62,7 @@ export const DeleteMember = (props: DeleteMemberProps) => {
           className='unstyled icon-only'
           aria-label={t('remove this user from the project', { ns: 'a11y' })}
         >
-          <Trash size={16} color='black' />
+          <TrashIcon size={16} color='black' />
         </button>
       </Dialog.Trigger>
 
@@ -105,7 +105,7 @@ export const DeleteMember = (props: DeleteMemberProps) => {
                   t('Yes, I want to leave', { ns: 'project-collaboration' })
                 ) : (
                   <>
-                    <Trash size={16} />
+                    <TrashIcon size={16} />
                     <span>{t('Remove', { ns: 'project-collaboration' })}</span>
                   </>
                 )}
@@ -121,7 +121,7 @@ export const DeleteMember = (props: DeleteMemberProps) => {
                 className='unstyled icon-only dialog-close'
                 aria-label={t('Close', { ns: 'common' })}
               >
-                <X />
+                <XIcon />
               </button>
             </Dialog.Close>
           </DialogContent>

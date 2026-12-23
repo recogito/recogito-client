@@ -1,7 +1,7 @@
 import { type ReactNode, useMemo, useState } from 'react';
 import type { Range } from 'quill';
 import * as Dialog from '@radix-ui/react-dialog';
-import { Image, Video } from '@phosphor-icons/react';
+import { ImageIcon, VideoIcon } from '@phosphor-icons/react';
 import { useQuillEditor } from './QuillEditorRoot';
 import { parseYoutubeURL } from './quillEmbedUtils';
 import { DialogContent } from '@components/DialogContent';
@@ -89,7 +89,7 @@ export const EmbedImageDialog = (props: QuillEmbedDialogProps) => {
 
   return (
     <QuillEmbedDialog 
-      icon={<Image size={24} />} 
+      icon={<ImageIcon size={24} />} 
       title={t('Image', { ns: 'annotation-common' })}
       message={t('Paste a publicly available URL to the image to insert it into your annotation.', { ns: 'annotation-common' })}
       placeholder={t('Image URL', { ns: 'annotation-common' })}
@@ -123,7 +123,7 @@ export const EmbedYouTubeDialog = (props: QuillEmbedDialogProps) => {
 
   return (
     <QuillEmbedDialog 
-      icon={<Video size={24} />} 
+      icon={<VideoIcon size={24} />} 
       title={t('YouTube Video', { ns: 'annotation-common' })}
       message={t('Paste a YouTube URL to embed the video into your annotation.', { ns: 'annotation-common' })}
       placeholder={t('YouTube URL', { ns: 'annotation-common' })}

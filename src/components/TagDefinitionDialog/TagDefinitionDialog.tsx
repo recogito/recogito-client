@@ -1,5 +1,5 @@
 import { Button } from '@components/Button';
-import { X } from '@phosphor-icons/react';
+import { XIcon } from '@phosphor-icons/react';
 import * as Dialog from '@radix-ui/react-dialog';
 import * as Label from '@radix-ui/react-label';
 import * as VisuallyHidden from '@radix-ui/react-visually-hidden';
@@ -51,7 +51,7 @@ export const TagDefinitionDialog = (props: Props) => {
                 className='unstyled icon-only'
                 onClick={props.onCancel}
               >
-                <X size={24} />
+                <XIcon size={24} />
               </button>
             </Dialog.Close>
           </Dialog.Title>

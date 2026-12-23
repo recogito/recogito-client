@@ -4,11 +4,11 @@ import { ConfirmedAction } from '@components/ConfirmedAction';
 import type { Document, Protocol } from 'src/Types';
 import {
   CaretLeftIcon,
-  DotsThreeVertical,
-  File,
-  LinkSimple,
-  PencilSimple,
-  Trash,
+  DotsThreeVerticalIcon,
+  FileIcon,
+  LinkSimpleIcon,
+  PencilSimpleIcon,
+  TrashIcon,
 } from '@phosphor-icons/react';
 import {
   IIIFDialog,
@@ -94,7 +94,7 @@ export const CollectionManagementDocumentActions = (
             className='unstyled icon-only'
             aria-label={`${t('Menu actions for document:', { ns: 'common' })} ${props.document.name}`}
           >
-            <DotsThreeVertical weight='bold' size={22} />
+            <DotsThreeVerticalIcon weight='bold' size={22} />
           </button>
         </Trigger>
 
@@ -110,7 +110,7 @@ export const CollectionManagementDocumentActions = (
                 onSelect={onSelectOption(props.onOpenMetadata)}
                 aria-label={t("view this document's metadata", { ns: 'collection-management' })}
               >
-                <PencilSimple size={16} />
+                <PencilSimpleIcon size={16} />
                 <span>{t('Edit document metadata', { ns: 'project-home' })}</span>
               </Item>
             )}
@@ -128,7 +128,7 @@ export const CollectionManagementDocumentActions = (
                     className='dropdown-item'
                     onSelect={() => props.onUpload(props.document)}
                   >
-                    <File size={16} />
+                    <FileIcon size={16} />
                     <div>
                       <span>{t('File upload', { ns: 'project-home' })}</span>
                       <p>.txt .xml .jpg .png .tif .gif .jp2 .bmp .pdf</p>
@@ -136,7 +136,7 @@ export const CollectionManagementDocumentActions = (
                   </Item>
 
                   <Item className='dropdown-item' onSelect={onImportIIIF}>
-                    <LinkSimple size={16} />
+                    <LinkSimpleIcon size={16} />
                     <div>
                       <span>{t('From IIIF image manifest', { ns: 'project-home' })}</span>
                       <p>{t('IIIF import hint', { ns: 'project-home' })}</p>
@@ -153,7 +153,7 @@ export const CollectionManagementDocumentActions = (
                 className='dropdown-item'
                 aria-label={t('remove this document from the collection', { ns: 'collection-management' })}
               >
-                <Trash size={16} className='destructive' />{' '}
+                <TrashIcon size={16} className='destructive' />{' '}
                 <span>
                   {deleteLabel}
                 </span>
@@ -171,7 +171,7 @@ export const CollectionManagementDocumentActions = (
         cancelLabel={t('Cancel', { ns: 'common' })}
         confirmLabel={
           <>
-            <Trash size={16} /> <span>{deleteLabel}</span>
+            <TrashIcon size={16} /> <span>{deleteLabel}</span>
           </>
         }
         onConfirm={onSelectOption(() => props.onDelete(props.document))}

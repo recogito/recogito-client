@@ -26,7 +26,7 @@ import {
   type InviteListEntry,
 } from './InviteListOfUsersDialog';
 import { DropdownButton } from '@components/DropdownButton';
-import { UserPlus, User, UsersFour } from '@phosphor-icons/react';
+import { UserPlusIcon, UserIcon, UsersFourIcon } from '@phosphor-icons/react';
 import { I18nextProvider, useTranslation } from 'react-i18next';
 import clientI18next from 'src/i18n/client';
 
@@ -325,7 +325,7 @@ const ProjectCollaboration = (props: ProjectCollaborationProps) => {
 
             <DropdownButton
               label={t('Add a user', { ns: 'project-collaboration' })}
-              icon={<UserPlus />}
+              icon={<UserPlusIcon />}
               options={[
                 {
                   node: (
@@ -333,7 +333,7 @@ const ProjectCollaboration = (props: ProjectCollaborationProps) => {
                       className='invite-user-item'
                       onClick={() => setAddUserOpen(true)}
                     >
-                      <User size={20} />
+                      <UserIcon size={20} />
                       <span>{t('Add single user', { ns: 'project-collaboration' })}</span>
                     </div>
                   ),
@@ -344,7 +344,7 @@ const ProjectCollaboration = (props: ProjectCollaborationProps) => {
                       className='invite-user-item'
                       onClick={() => setAddUsersOpen(true)}
                     >
-                      <UsersFour size={20} />
+                      <UsersFourIcon size={20} />
                       <span>{t('Add list of users', { ns: 'project-collaboration' })}</span>
                     </div>
                   ),

@@ -15,7 +15,6 @@ import {
   DownloadSimpleIcon,
   FilePdfIcon,
   PencilSimpleIcon,
-  Trash,
   TrashIcon,
   UsersThreeIcon,
 } from '@phosphor-icons/react';
@@ -333,7 +332,7 @@ export const DocumentCardActions = (props: DocumentCardActionsProps) => {
         cancelLabel={t('Cancel', { ns: 'common' })}
         confirmLabel={
           <>
-            <Trash size={16} /> <span>{t('Delete document', { ns: 'common' })}</span>
+            <TrashIcon size={16} /> <span>{t('Delete document', { ns: 'common' })}</span>
           </>
         }
         onConfirm={onSelectOption(props.onDelete)}

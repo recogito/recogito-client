@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { X } from '@phosphor-icons/react';
+import { XIcon } from '@phosphor-icons/react';
 import { animated, easings, useTransition } from '@react-spring/web';
 
 import './AlertBanner.css';
@@ -42,7 +42,7 @@ export const AlertBanner = (props: AlertBannerProps) => {
         <button 
           className="alert-banner-close unstyled icon-only"
           onClick={onHide}>
-          <X size={16} />
+          <XIcon size={16} />
         </button>
       </div>
     </animated.div>

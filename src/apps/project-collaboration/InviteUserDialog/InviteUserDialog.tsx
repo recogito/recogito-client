@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
-import { Envelope, X } from '@phosphor-icons/react';
+import { EnvelopeIcon, XIcon } from '@phosphor-icons/react';
 import { useFormik } from 'formik';
 import { inviteUserToProject } from '@backend/crud';
 import { Button } from '@components/Button';
@@ -165,7 +165,7 @@ export const InviteUserDialog = (props: InviteUserProps) => {
             </fieldset>
 
             <Button busy={busy} className='primary' type='submit'>
-              <Envelope size={20} />
+              <EnvelopeIcon size={20} />
               <span>{t('Send invitation', { ns: 'project-collaboration' })}</span>
             </Button>
           </form>
@@ -175,7 +175,7 @@ export const InviteUserDialog = (props: InviteUserProps) => {
               className='dialog-close icon-only unstyled'
               aria-label={t('Close', { ns: 'common' })}
             >
-              <X size={16} />
+              <XIcon size={16} />
             </button>
           </Dialog.Close>
         </DialogContent>

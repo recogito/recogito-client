@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { supabase } from '@backend/supabaseBrowserClient';
 import { LockedPill } from '@components/LockedPill';
 import {
-  Article,
-  GraduationCap,
-  Image,
-  LineVertical,
+  ArticleIcon,
+  GraduationCapIcon,
+  ImageIcon,
+  LineVerticalIcon,
 } from '@phosphor-icons/react';
 import { joinProject } from '@backend/helpers';
 import { Avatar } from '@components/Avatar';
@@ -115,7 +115,7 @@ export const ProjectCard = (props: ProjectCardProps) => {
         >
           {contexts.length > 0 && (
             <li>
-              <GraduationCap size={16} />
+              <GraduationCapIcon size={16} />
               <span className='count'>
                 {props.project.is_open_edit ? 1 : contexts.length}
               </span>
@@ -128,16 +128,16 @@ export const ProjectCard = (props: ProjectCardProps) => {
 
           {showDocs && images.length > 0 && (
             <li>
-              <LineVertical size={16} />
-              <Image size={16} />
+              <LineVerticalIcon size={16} />
+              <ImageIcon size={16} />
               <span className='count'>{images.length}</span>
             </li>
           )}
 
           {showDocs && texts.length > 0 && (
             <li>
-              <LineVertical size={16} />
-              <Article size={16} />
+              <LineVerticalIcon size={16} />
+              <ArticleIcon size={16} />
               <span className='count'>{texts.length}</span>
             </li>
           )}

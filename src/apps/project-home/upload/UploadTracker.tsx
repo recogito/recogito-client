@@ -1,5 +1,5 @@
 import * as RadixToast from '@radix-ui/react-toast';
-import { CheckCircle, X, XCircle } from '@phosphor-icons/react';
+import { CheckCircleIcon, XIcon, XCircleIcon } from '@phosphor-icons/react';
 import { ProgressCircle } from '@components/ProgressCircle';
 import type { UploadProgress } from './Upload';
 import { useTranslation } from 'react-i18next';
@@ -35,7 +35,7 @@ export const UploadTracker = (props: UploadTrackerProps) => {
           {t('importingCount', { ns: 'project-home', count: props.uploads.length })}
           {props.closable && (
             <button className="unstyled icon-only" onClick={props.onClose}>
-              <X size={20} />
+              <XIcon size={20} />
             </button>
           )}
         </Title>
@@ -48,9 +48,9 @@ export const UploadTracker = (props: UploadTrackerProps) => {
                 {u.status === 'preparing' || u.status === 'uploading' ? (
                   <ProgressCircle className="upload-progress" progress={u.progress} />
                 ) : u.status === 'success' ? (
-                  <CheckCircle className="upload-success" size={24} weight="fill" />
+                  <CheckCircleIcon className="upload-success" size={24} weight="fill" />
                 ) : (
-                  <XCircle className="upload-failed" size={24} weight="fill" />
+                  <XCircleIcon className="upload-failed" size={24} weight="fill" />
                 )}
               </li>
             ))}

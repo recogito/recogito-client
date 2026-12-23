@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CaretDown, Check, MagnifyingGlassMinus, MagnifyingGlassPlus } from '@phosphor-icons/react';
+import { CaretDownIcon, CheckIcon, MagnifyingGlassMinusIcon, MagnifyingGlassPlusIcon } from '@phosphor-icons/react';
 import { useAnnotator } from '@annotorious/react';
 import * as Select from '@radix-ui/react-select';
 import { useTranslation } from 'react-i18next';
@@ -48,7 +48,7 @@ export const PDFControls = () => {
           ) : (
             <Select.Value /> 
           )}
-          <CaretDown size={12} />
+          <CaretDownIcon size={12} />
         </Select.Trigger>
 
         <Select.Portal>
@@ -56,21 +56,21 @@ export const PDFControls = () => {
             <Select.Viewport className="select-viewport">
               <Select.Item value="auto" className="select-item">
                 <Select.ItemIndicator className="select-item-indicator">
-                  <Check />
+                  <CheckIcon />
                 </Select.ItemIndicator>
                 <Select.ItemText>{t('Automatic zoom', { ns: 'annotation-text' })}</Select.ItemText>
               </Select.Item>
 
               <Select.Item value="page-actual" className="select-item">
                 <Select.ItemIndicator className="select-item-indicator">
-                  <Check />
+                  <CheckIcon />
                 </Select.ItemIndicator>
                 <Select.ItemText>{t('Original size', { ns: 'annotation-text' })}</Select.ItemText>
               </Select.Item> 
 
               <Select.Item value="page-width" className="select-item">
                 <Select.ItemIndicator className="select-item-indicator">
-                  <Check />
+                  <CheckIcon />
                 </Select.ItemIndicator>
                 <Select.ItemText>{t('Fit width', { ns: 'annotation-text' })}</Select.ItemText>
               </Select.Item> 
@@ -82,13 +82,13 @@ export const PDFControls = () => {
       <button 
         onClick={onZoomIn}
         aria-label={t('Zoom in', { ns: 'annotation-common' })}>
-        <MagnifyingGlassPlus size={18} />
+        <MagnifyingGlassPlusIcon size={18} />
       </button>
 
       <button
         onClick={onZoomOut}
         aria-label={t('Zoom out', { ns: 'annotation-common' })}>
-        <MagnifyingGlassMinus size={18} />
+        <MagnifyingGlassMinusIcon size={18} />
       </button>
     </div>
   )

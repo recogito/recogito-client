@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Plus } from '@phosphor-icons/react';
+import { PlusIcon } from '@phosphor-icons/react';
 import { archiveAssignment, getAssignment } from '@backend/helpers';
 import type { AvailableLayers } from '@backend/Types';
 import { supabase } from '@backend/supabaseBrowserClient';
@@ -144,7 +144,7 @@ export const AssignmentsView = (props: AssignmentsViewProps) => {
               className='primary'
               onClick={() => setEditing(NEW_ASSIGNMENT)}
             >
-              <Plus size={20} /> <span>{t('Add Assignment', { ns: 'project-assignments' })}</span>
+              <PlusIcon size={20} /> <span>{t('Add Assignment', { ns: 'project-assignments' })}</span>
             </Button>
 
             {editing && (

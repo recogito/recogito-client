@@ -1,4 +1,4 @@
-import { Code, FilePdf, TextAlignLeft } from '@phosphor-icons/react';
+import { CodeIcon, FilePdfIcon, TextAlignLeftIcon } from '@phosphor-icons/react';
 import type { Document } from 'src/Types';
 
 interface ContentTypeIconProps {
@@ -10,7 +10,7 @@ export const ContentTypeIcon = (props: ContentTypeIconProps) => {
 
   if (content_type === 'text/plain') {
     return (
-      <TextAlignLeft
+      <TextAlignLeftIcon
         size={44}
         weight='thin'
         alt={`text document ${props.document.name}`}
@@ -18,7 +18,7 @@ export const ContentTypeIcon = (props: ContentTypeIconProps) => {
     );
   } else if (content_type === 'text/xml') {
     return (
-      <Code
+      <CodeIcon
         size={44}
         weight='thin'
         alt={`x m l document ${props.document.name}`}
@@ -26,7 +26,7 @@ export const ContentTypeIcon = (props: ContentTypeIconProps) => {
     );
   } else if (content_type === 'application/pdf') {
     return (
-      <FilePdf
+      <FilePdfIcon
         size={44}
         weight='thin'
         alt={`p d f document ${props.document.name}`}

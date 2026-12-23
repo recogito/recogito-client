@@ -1,5 +1,5 @@
 import * as RadixAvatar from '@radix-ui/react-avatar';
-import { User } from '@phosphor-icons/react';
+import { UserIcon } from '@phosphor-icons/react';
 import type { UserProfile } from 'src/Types';
 
 interface AvatarProps {
@@ -52,7 +52,7 @@ export const Avatar = (props: AvatarProps) => {
           className='avatar-fallback'
           style={{ backgroundColor: fallbackColor, color: fallbackTextColor }}
         >
-          {initials ? initials : <User size={16} />}
+          {initials ? initials : <UserIcon size={16} />}
         </RadixAvatar.Fallback>
       </span>
     </RadixAvatar.Root>

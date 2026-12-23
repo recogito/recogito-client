@@ -8,7 +8,7 @@ import type {
 } from 'src/Types';
 import { changeOrgGroupMembership, deleteUser } from '@backend/crud/users';
 import { supabase } from '@backend/supabaseBrowserClient';
-import { CheckFat, WarningDiamond, ArrowLeft } from '@phosphor-icons/react';
+import { CheckFatIcon, WarningDiamondIcon, ArrowLeftIcon } from '@phosphor-icons/react';
 import { DeleteWarningMessage } from './DeleteWarningMessage';
 import { TopBar } from '@components/TopBar';
 import { InviteUserDialog } from './InviteUserDialog';
@@ -91,7 +91,7 @@ const UserManagement = (props: UserManagementProps) => {
           title: t('Something went wrong', { ns: 'common' }),
           description: t('Could not delete user.', { ns: 'project-collaboration' }),
           type: 'error',
-          icon: <WarningDiamond color='red' />,
+          icon: <WarningDiamondIcon color='red' />,
         });
       } else {
         const copy: ExtendedUserProfile[] = [...users];
@@ -108,7 +108,7 @@ const UserManagement = (props: UserManagementProps) => {
           title: t('Success', { ns: 'common' }),
           description: t('User successfully deleted.', { ns: 'user-management' }),
           type: 'success',
-          icon: <CheckFat color='green' />,
+          icon: <CheckFatIcon color='green' />,
         });
       }
       setUserToDelete(undefined);
@@ -127,7 +127,7 @@ const UserManagement = (props: UserManagementProps) => {
           title: t('Something went wrong', { ns: 'common' }),
           description: t('Could not change user group.', { ns: 'user-management' }),
           type: 'error',
-          icon: <WarningDiamond color='red' />,
+          icon: <WarningDiamondIcon color='red' />,
         });
       } else {
         const copy: ExtendedUserProfile[] = [...users];
@@ -142,7 +142,7 @@ const UserManagement = (props: UserManagementProps) => {
           title: t('Success', { ns: 'common' }),
           description: t('User Access Level successfully changed.', { ns: 'user-management' }),
           type: 'success',
-          icon: <CheckFat color='green' />,
+          icon: <CheckFatIcon color='green' />,
         });
       }
     });
@@ -163,7 +163,7 @@ const UserManagement = (props: UserManagementProps) => {
               title: t('Success', { ns: 'common' }),
               description: t('User has been invited.', { ns: 'user-management' }),
               type: 'success',
-              icon: <CheckFat color='green' />,
+              icon: <CheckFatIcon color='green' />,
             });
           }
         });
@@ -184,7 +184,7 @@ const UserManagement = (props: UserManagementProps) => {
               href={`/${i18n.language}/projects`}
               style={{ marginTop: 15, zIndex: 1000 }}
             >
-              <ArrowLeft className='text-bottom' size={16} />
+              <ArrowLeftIcon className='text-bottom' size={16} />
               <span>{t('Back to Projects', { ns: 'common' })}</span>
             </a>
             <h1>{t('User Management', { ns: 'user-management' })}</h1>

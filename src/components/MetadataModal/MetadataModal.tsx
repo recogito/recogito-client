@@ -1,7 +1,7 @@
 import { DocumentTitle } from '@components/MetadataModal/DocumentTitle.tsx';
 import { MetadataAttribute } from '@components/MetadataModal/MetadataAttribute.tsx';
 import { useCallback, useEffect, useState } from 'react';
-import { Check, PencilSimple, Plus, X } from '@phosphor-icons/react';
+import { CheckIcon, PencilSimpleIcon, PlusIcon, XIcon } from '@phosphor-icons/react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { supabase } from '@backend/supabaseBrowserClient';
 import { updateDocumentMetadata } from '@backend/crud';
@@ -128,7 +128,7 @@ export const MetadataModal = (props: MetadataModalProps) => {
                 onClick={onAddItem}
                 type='button'
               >
-                <Plus />
+                <PlusIcon />
                 {t('Add Metadata', { ns: 'common' })}
               </Button>
             )}
@@ -162,7 +162,7 @@ export const MetadataModal = (props: MetadataModalProps) => {
                                 onClick={() => setEditIndex(null)}
                                 type='button'
                               >
-                                <Check />
+                                <CheckIcon />
                               </button>
                             )}
                             {!isEditable(index) && (
@@ -171,7 +171,7 @@ export const MetadataModal = (props: MetadataModalProps) => {
                                 onClick={() => setEditIndex(index)}
                                 type='button'
                               >
-                                <PencilSimple />
+                                <PencilSimpleIcon />
                               </button>
                             )}
                             <button
@@ -179,7 +179,7 @@ export const MetadataModal = (props: MetadataModalProps) => {
                               onClick={() => onRemoveItem(index)}
                               type='button'
                             >
-                              <X />
+                              <XIcon />
                             </button>
                           </div>
                         </td>
@@ -220,7 +220,7 @@ export const MetadataModal = (props: MetadataModalProps) => {
               className='dialog-close icon-only unstyled'
               aria-label={t('Close', { ns: 'common' })}
             >
-              <X size={16} />
+              <XIcon size={16} />
             </button>
           </Dialog.Close>
         </DialogContent>

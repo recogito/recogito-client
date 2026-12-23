@@ -1,7 +1,7 @@
 import { TimeAgo } from '@components/TimeAgo';
 import { Button } from '@components/Button';
 import type { Notification } from 'src/Types';
-import { Info, WarningCircle } from '@phosphor-icons/react';
+import { InfoIcon, WarningCircleIcon } from '@phosphor-icons/react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -25,9 +25,9 @@ export const NotificationItem = (props: NotificationItemProps) => {
     <li className='notification-item'>
       <div className='notification-message-row'>
         {notification.message_type === 'ERROR' ? (
-          <WarningCircle size={24} color='red' />
+          <WarningCircleIcon size={24} color='red' />
         ) : (
-          <Info size={24} color='blue' />
+          <InfoIcon size={24} color='blue' />
         )}
         <p>{notification.message}</p>
       </div>

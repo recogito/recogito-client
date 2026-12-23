@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from 'react';
 import * as Select from '@radix-ui/react-select';
 import type { PresentUser } from '@annotorious/react';
-import { CaretDown, Check, Palette } from '@phosphor-icons/react';
+import { CaretDownIcon, CheckIcon, PaletteIcon } from '@phosphor-icons/react';
 import { useLocalStorageBackedState } from '@util/hooks';
 import type { DocumentLayer, DocumentWithContext, VocabularyTerm } from 'src/Types';
 import { useColorCodingState } from './ColorState';
@@ -80,10 +80,10 @@ export const ColorCodingSelector = (props: ColorCodingSelectorProps) => {
       <Select.Trigger 
         className="select-trigger color-coding-selector-trigger" 
         aria-label="Annotation color by">
-        <Palette size={18} />
+        <PaletteIcon size={18} />
         <Select.Value />
         <Select.Icon className="select-icon">
-          <CaretDown />
+          <CaretDownIcon />
         </Select.Icon>
       </Select.Trigger>
       
@@ -92,28 +92,28 @@ export const ColorCodingSelector = (props: ColorCodingSelectorProps) => {
           <Select.Viewport className="select-viewport">
             <Select.Item value="none" className="select-item">
               <Select.ItemIndicator className="select-item-indicator">
-                <Check />
+                <CheckIcon />
               </Select.ItemIndicator>
               <Select.ItemText>{t('No color coding', { ns: 'annotation-common' })}</Select.ItemText>
             </Select.Item>
 
             <Select.Item value="privacy" className="select-item">
               <Select.ItemIndicator className="select-item-indicator">
-                <Check />
+                <CheckIcon />
               </Select.ItemIndicator>
               <Select.ItemText>{t('Public vs. Private', { ns: 'annotation-common' })}</Select.ItemText>
             </Select.Item> 
 
             <Select.Item value="creator" className="select-item">
               <Select.ItemIndicator className="select-item-indicator">
-                <Check />
+                <CheckIcon />
               </Select.ItemIndicator>
               <Select.ItemText>{t('Creator', { ns: 'annotation-common' })}</Select.ItemText>
             </Select.Item> 
 
             <Select.Item value="tag" className="select-item">
               <Select.ItemIndicator className="select-item-indicator">
-                <Check />
+                <CheckIcon />
               </Select.ItemIndicator>
               <Select.ItemText>{t('First Tag', { ns: 'annotation-common' })}</Select.ItemText>
             </Select.Item> 

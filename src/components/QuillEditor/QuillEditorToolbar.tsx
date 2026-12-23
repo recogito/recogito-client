@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import {
-  ArrowClockwise,
-  ArrowCounterClockwise,
-  Image,
-  Link,
-  Video,
+  ArrowClockwiseIcon,
+  ArrowCounterClockwiseIcon,
+  ImageIcon,
+  LinkIcon,
+  VideoIcon,
 } from '@phosphor-icons/react';
 import { useQuillEditor } from './QuillEditorRoot';
 import {
@@ -53,7 +53,7 @@ export const QuillEditorToolbar = () => {
             onClick={() => quill.history.undo()}
             aria-label={t('undo last action', { ns: 'a11y' })}
           >
-            <ArrowCounterClockwise size={17} />
+            <ArrowCounterClockwiseIcon size={17} />
           </button>
 
           <button
@@ -61,28 +61,28 @@ export const QuillEditorToolbar = () => {
             onClick={() => quill.history.redo()}
             aria-label={t('redo last action', { ns: 'a11y' })}
           >
-            <ArrowClockwise size={17} />
+            <ArrowClockwiseIcon size={17} />
           </button>
 
           <button
             onClick={() => setShowDialog('LINK')}
             aria-label={t('insert an html link', { ns: 'a11y' })}
           >
-            <Link size={17} />
+            <LinkIcon size={17} />
           </button>
 
           <button
             onClick={() => setShowDialog('IMAGE')}
             aria-label={t('insert an image', { ns: 'a11y' })}
           >
-            <Image size={17} />
+            <ImageIcon size={17} />
           </button>
 
           <button
             onClick={() => setShowDialog('YOUTUBE')}
             aria-label={t('insert a video', { ns: 'a11y' })}
           >
-            <Video size={17} />
+            <VideoIcon size={17} />
           </button>
         </div>
 

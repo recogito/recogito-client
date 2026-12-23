@@ -1,5 +1,5 @@
 import * as Tooltip from '@radix-ui/react-tooltip';
-import { Info } from '@phosphor-icons/react';
+import { InfoIcon } from '@phosphor-icons/react';
 import './InfoTooltip.css';
 
 interface InfoTooltipProps {
@@ -10,7 +10,7 @@ export const InfoTooltip = (props: InfoTooltipProps) => {
     <Tooltip.Provider>
       <Tooltip.Root>
         <Tooltip.Trigger asChild>
-          <Info className='info-tooltip-icon' />
+          <InfoIcon className='info-tooltip-icon' />
         </Tooltip.Trigger>
         <Tooltip.Portal>
           <Tooltip.Content className='tooltip-content' sideOffset={5}>

@@ -3,7 +3,7 @@ import { I18nextProvider, useTranslation } from 'react-i18next';
 import clientI18next from 'src/i18n/client';
 import { CollectionsTable } from './CollectionsTable';
 import type { MyProfile, Collection } from 'src/Types';
-import { CheckFat, WarningDiamond, ArrowLeft } from '@phosphor-icons/react';
+import { CheckFatIcon, WarningDiamondIcon, ArrowLeftIcon } from '@phosphor-icons/react';
 import { supabase } from '@backend/supabaseBrowserClient';
 import { Toast, type ToastContent, ToastProvider } from '@components/Toast';
 import { TopBar } from '@components/TopBar';
@@ -63,7 +63,7 @@ const CollectionManagement = (props: CollectionManagementProps) => {
             ns: 'collection-management',
           }),
           type: 'error',
-          icon: <WarningDiamond color='red' />,
+          icon: <WarningDiamondIcon color='red' />,
         });
         return;
       } else {
@@ -75,7 +75,7 @@ const CollectionManagement = (props: CollectionManagementProps) => {
                 ns: 'collection-management',
               }),
               type: 'error',
-              icon: <WarningDiamond color='red' />,
+              icon: <WarningDiamondIcon color='red' />,
             });
             return;
           }
@@ -86,7 +86,7 @@ const CollectionManagement = (props: CollectionManagementProps) => {
               ns: 'collection-management',
             }),
             type: 'success',
-            icon: <CheckFat color='green' />,
+            icon: <CheckFatIcon color='green' />,
           });
         });
       }
@@ -131,7 +131,7 @@ const CollectionManagement = (props: CollectionManagementProps) => {
               ns: 'collection-management',
             }),
             type: 'error',
-            icon: <WarningDiamond color='red' />,
+            icon: <WarningDiamondIcon color='red' />,
           });
           return;
         } else {
@@ -141,7 +141,7 @@ const CollectionManagement = (props: CollectionManagementProps) => {
               ns: 'collection-management',
             }),
             type: 'success',
-            icon: <CheckFat color='green' />,
+            icon: <CheckFatIcon color='green' />,
           });
           setCollections((prevCollections) =>
             prevCollections.map((prevCollection) =>
@@ -168,7 +168,7 @@ const CollectionManagement = (props: CollectionManagementProps) => {
               href={`/${i18n.language}/projects`}
               style={{ marginTop: 15, zIndex: 1000 }}
             >
-              <ArrowLeft className='text-bottom' size={16} />
+              <ArrowLeftIcon className='text-bottom' size={16} />
               <span>{t('Back to Projects', { ns: 'project-sidebar' })}</span>
             </a>
             <h1>

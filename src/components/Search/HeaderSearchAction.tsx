@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { MagnifyingGlass } from '@phosphor-icons/react';
+import { MagnifyingGlassIcon } from '@phosphor-icons/react';
 import { useTransition, animated } from '@react-spring/web';
 import { useTranslation } from 'react-i18next';
 
@@ -43,12 +43,12 @@ export const HeaderSearchAction = (props: HeaderSearchActionProps) => {
             value={value}
             onChange={evt => setValue(evt.target.value)} 
             onBlur={() => !value && setOpen(false)} />
-          <MagnifyingGlass size={16} />
+          <MagnifyingGlassIcon size={16} />
         </animated.div>
       ))} 
             
       <button onClick={() => setOpen(true)}>
-        <MagnifyingGlass size={16} /> <span>{t('Search', { ns: 'common' })}</span>
+        <MagnifyingGlassIcon size={16} /> <span>{t('Search', { ns: 'common' })}</span>
       </button>
     </div>
   )

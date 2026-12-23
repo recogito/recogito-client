@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, WarningOctagon } from '@phosphor-icons/react';
+import { CheckIcon, WarningOctagonIcon } from '@phosphor-icons/react';
 import { supabase } from '@backend/supabaseBrowserClient';
 import { TextInput } from '@components/TextInput';
 import { Button } from '@components/Button';
@@ -53,7 +53,7 @@ export const StateMagicLink = () => {
       <Button 
         disabled
         className="lg w-full success">
-        <Check size={22} /> <span>{t('Link Sent', { ns: 'auth-login' })}</span>
+        <CheckIcon size={22} /> <span>{t('Link Sent', { ns: 'auth-login' })}</span>
       </Button>
 
       <p>
@@ -74,7 +74,7 @@ export const StateMagicLink = () => {
 
         {isInvalid && (
           <p className="error">
-            <WarningOctagon 
+            <WarningOctagonIcon 
               className="icon text-bottom" 
               size={18} weight="fill" /> {t('Please enter a valid email address', { ns: 'auth-login' })}
           </p>
@@ -82,7 +82,7 @@ export const StateMagicLink = () => {
 
         {sendError && (
           <p className="error">
-            <WarningOctagon 
+            <WarningOctagonIcon 
               className="icon inline" 
               size={18} weight="fill" /> {sendError}
           </p>

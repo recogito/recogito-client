@@ -3,9 +3,9 @@ import type { AssignmentSpec } from '@apps/project-home/AssignmentsView/Wizard/A
 import type { AvailableLayers } from '@backend/Types';
 import * as Accordion from '@radix-ui/react-accordion';
 import * as Checkbox from '@radix-ui/react-checkbox';
-import { CaretDown } from '@phosphor-icons/react';
+import { CaretDownIcon } from '@phosphor-icons/react';
 import React, { useEffect, useState } from 'react';
-import { CheckSquare, Square, Article, Image } from '@phosphor-icons/react';
+import { CheckSquareIcon, SquareIcon, ArticleIcon, ImageIcon } from '@phosphor-icons/react';
 import classNames from 'classnames';
 import { useTranslation } from 'react-i18next';
 
@@ -52,7 +52,7 @@ const AccordionTrigger = React.forwardRef(
         // @ts-ignore
         ref={forwardedRef}
       >
-        <CaretDown className='accordion-chevron' aria-hidden />
+        <CaretDownIcon className='accordion-chevron' aria-hidden />
         {children}
       </Accordion.Trigger>
     </Accordion.Header>
@@ -144,7 +144,7 @@ export const Layers = (props: LayersProps) => {
           <AccordionTrigger>
             <div className='layer-document-name-container'>
               {' '}
-              {val.contentType ? <Article size={16} /> : <Image size={16} />}
+              {val.contentType ? <ArticleIcon size={16} /> : <ImageIcon size={16} />}
               <div className='layer-document-name-text'>{val.documentName}</div>
             </div>
           </AccordionTrigger>
@@ -185,12 +185,12 @@ export const Layers = (props: LayersProps) => {
                 }}
               >
                 <Checkbox.Indicator>
-                  <CheckSquare size={20} weight='fill' />
+                  <CheckSquareIcon size={20} weight='fill' />
                 </Checkbox.Indicator>
 
                 {!isAllSelected && (
                   <span>
-                    <Square size={20} />
+                    <SquareIcon size={20} />
                   </span>
                 )}
               </Checkbox.Root>
@@ -211,12 +211,12 @@ export const Layers = (props: LayersProps) => {
                     }
                   >
                     <Checkbox.Indicator>
-                      <CheckSquare size={20} weight='fill' />
+                      <CheckSquareIcon size={20} weight='fill' />
                     </Checkbox.Indicator>
 
                     {!l.selected && (
                       <span>
-                        <Square size={20} />
+                        <SquareIcon size={20} />
                       </span>
                     )}
                   </Checkbox.Root>

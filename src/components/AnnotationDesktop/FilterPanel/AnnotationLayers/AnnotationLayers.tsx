@@ -1,4 +1,4 @@
-import { Check, Stack, EyeSlash } from '@phosphor-icons/react';
+import { CheckIcon, StackIcon, EyeSlashIcon } from '@phosphor-icons/react';
 import * as Checkbox from '@radix-ui/react-checkbox';
 import * as Switch from '@radix-ui/react-switch';
 import type { SupabaseAnnotation } from '@recogito/annotorious-supabase';
@@ -64,7 +64,7 @@ export const AnnotationLayers = (props: AnnotationLayersProps) => {
   return props.layers?.length === 1 && active ? (
     <section className="filters-annotationlayers single-layer">
       <label htmlFor="hide-annotations">
-        <EyeSlash size={18} /> {t('Hide Annotations', { ns: 'annotation-common' })}
+        <EyeSlashIcon size={18} /> {t('Hide Annotations', { ns: 'annotation-common' })}
       </label>
 
       <Switch.Root 
@@ -80,7 +80,7 @@ export const AnnotationLayers = (props: AnnotationLayersProps) => {
   ) : active ? (
     <section className="filters-annotationlayers">
       <h2>
-        <Stack size={18} /> {t('Annotation Layers', { ns: 'annotation-common' })}
+        <StackIcon size={18} /> {t('Annotation Layers', { ns: 'annotation-common' })}
       </h2>
 
       <section>
@@ -95,7 +95,7 @@ export const AnnotationLayers = (props: AnnotationLayersProps) => {
               onCheckedChange(active.id, checked as boolean)
             }>
             <Checkbox.Indicator>
-              <Check size={14} weight='bold' />
+              <CheckIcon size={14} weight='bold' />
             </Checkbox.Indicator>
           </Checkbox.Root>
 
@@ -120,7 +120,7 @@ export const AnnotationLayers = (props: AnnotationLayersProps) => {
                     onCheckedChange(l.id, checked as boolean)
                   }>
                   <Checkbox.Indicator>
-                    <Check size={14} weight='bold' />
+                    <CheckIcon size={14} weight='bold' />
                   </Checkbox.Indicator>
                 </Checkbox.Root>
 

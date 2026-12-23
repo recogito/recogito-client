@@ -1,4 +1,4 @@
-import { GraduationCap } from '@phosphor-icons/react';
+import { GraduationCapIcon } from '@phosphor-icons/react';
 
 export const AssignmentsEmpty = () => {
 
@@ -16,7 +16,7 @@ export const AssignmentsEmpty = () => {
           <a className="button" href="">Learn more</a>
 
           <button>
-            <GraduationCap /> <span>Create an assignment</span>
+            <GraduationCapIcon /> <span>Create an assignment</span>
           </button>
         </div>
       </div>

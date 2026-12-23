@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowClockwise } from '@phosphor-icons/react';
+import { ArrowClockwiseIcon } from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
 import { getBrightness, getRandomColor } from './colorUtils';
 
@@ -50,7 +50,7 @@ export const TagColorPicker = (props: TagColorPickerProps) => {
         onClick={() => props.onChange(getRandomColor())}
         aria-label={t('choose a different color for this tag', { ns: 'a11y' })}
       >
-        <ArrowClockwise
+        <ArrowClockwiseIcon
           style={{ color: brightness > 0.5 ? '#000000' : '#ffffff' }}
         />
       </button>

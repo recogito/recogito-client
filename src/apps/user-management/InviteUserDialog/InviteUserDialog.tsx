@@ -1,5 +1,5 @@
 import * as Dialog from '@radix-ui/react-dialog';
-import { X, User } from '@phosphor-icons/react';
+import { XIcon, UserIcon } from '@phosphor-icons/react';
 import './InviteUserDialog.css';
 import { useState } from 'react';
 import { DialogContent } from '@components/DialogContent';
@@ -27,7 +27,7 @@ export const InviteUserDialog = (props: InviteUserDialogProps) => {
     <Dialog.Root>
       <Dialog.Trigger asChild>
         <button className='invite-user-button primary'>
-          <User />
+          <UserIcon />
           {t('Invite User', { ns: 'user-management' })}
         </button>
       </Dialog.Trigger>
@@ -76,7 +76,7 @@ export const InviteUserDialog = (props: InviteUserDialogProps) => {
           </div>
           <Dialog.Close asChild>
             <button className='invite-user-icon-button' aria-label={t('close', { ns: 'a11y' })}>
-              <X size={18} />
+              <XIcon size={18} />
             </button>
           </Dialog.Close>
         </DialogContent>

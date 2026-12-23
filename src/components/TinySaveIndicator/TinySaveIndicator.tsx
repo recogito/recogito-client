@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, X } from '@phosphor-icons/react';
+import { CheckIcon, XIcon } from '@phosphor-icons/react';
 import { Spinner } from '../Spinner';
 
 import './TinySaveIndicator.css';
@@ -49,9 +49,9 @@ export const TinySaveIndicator = (props: TinySaveIndicatorProps) => {
       {state === 'idle' ? (
         <div />
       ) : state === 'success' ? (
-        <Check size={16} weight="bold" />
+        <CheckIcon size={16} weight="bold" />
       ) : state === 'failed' ? (
-        <X size={16} weight="bold" />
+        <XIcon size={16} weight="bold" />
       ) : !props.resultOnly && (
         <Spinner className="button-busy-spinner" size={16} />
       )}

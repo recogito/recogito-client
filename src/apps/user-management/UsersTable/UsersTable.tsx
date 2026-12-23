@@ -1,5 +1,5 @@
 import { GroupSelector } from '../GroupSelector';
-import { Trash } from '@phosphor-icons/react';
+import { TrashIcon } from '@phosphor-icons/react';
 import { Button } from '@components/Button';
 import type {
   ExtendedUserProfile,
@@ -80,7 +80,7 @@ export const UsersTable = (props: UsersTableProps) => {
                   className='delete-button'
                   onClick={() => props.onDeleteUser(user)}
                 >
-                  <Trash size={16} />
+                  <TrashIcon size={16} />
                   <span>{t('Delete User', { ns: 'user-management' })}</span>
                 </Button>
               )}

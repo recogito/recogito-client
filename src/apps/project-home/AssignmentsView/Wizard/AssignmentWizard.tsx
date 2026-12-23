@@ -3,7 +3,7 @@ import type { AvailableLayers } from '@backend/Types';
 import * as Tabs from '@radix-ui/react-tabs';
 import * as Dialog from '@radix-ui/react-dialog';
 import * as VisuallyHidden from '@radix-ui/react-visually-hidden';
-import { X } from '@phosphor-icons/react';
+import { XIcon } from '@phosphor-icons/react';
 import type { AssignmentSpec } from './AssignmentSpec';
 import { Documents } from './Documents';
 import { Team } from './Team';
@@ -300,7 +300,7 @@ export const AssignmentWizard = (props: AssignmentWizardProps) => {
                 className='dialog-close icon-only unstyled'
                 aria-label={t('Close', { ns: 'common' })}
               >
-                <X size={16} />
+                <XIcon size={16} />
               </button>
             </Dialog.Close>
           )}

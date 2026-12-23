@@ -1,4 +1,4 @@
-import { CaretDown, Check } from '@phosphor-icons/react';
+import { CaretDownIcon, CheckIcon } from '@phosphor-icons/react';
 import * as Select from '@radix-ui/react-select';
 import { useTranslation } from 'react-i18next';
 
@@ -27,7 +27,7 @@ export const ViewportFilterToggle = (props: ViewportFilterToggleProps) => {
         <Select.Trigger className="select-trigger" aria-label={t('Filter annotations by', { ns: 'annotation-common' })}>
           <Select.Value />
           <Select.Icon className="select-icon">
-            <CaretDown />
+            <CaretDownIcon />
           </Select.Icon>
         </Select.Trigger>
 
@@ -36,14 +36,14 @@ export const ViewportFilterToggle = (props: ViewportFilterToggleProps) => {
             <Select.Viewport className="select-viewport">
               <Select.Item value={ViewportFilter.NONE} className="select-item">
                 <Select.ItemIndicator className="select-item-indicator">
-                  <Check />
+                  <CheckIcon />
                 </Select.ItemIndicator>
                 <Select.ItemText>{t('all annotations', { ns: 'annotation-common' })}</Select.ItemText>
               </Select.Item>
 
               <Select.Item value={ViewportFilter.VIEWPORT} className="select-item">
                 <Select.ItemIndicator className="select-item-indicator">
-                  <Check />
+                  <CheckIcon />
                 </Select.ItemIndicator>
                 <Select.ItemText>{t('annotations in current view', { ns: 'annotation-common' })}</Select.ItemText>
               </Select.Item> 

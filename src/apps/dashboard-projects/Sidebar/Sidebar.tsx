@@ -2,13 +2,13 @@ import { ProjectFilter } from '@apps/dashboard-projects';
 import { TagDefinitionDialog } from '@components/TagDefinitionDialog';
 import { Button } from '@components/Button';
 import {
-  CaretLeft,
-  CaretRight,
-  File,
-  Plus,
-  TagSimple,
-  Users,
-  UsersThree,
+  CaretLeftIcon,
+  CaretRightIcon,
+  FileIcon,
+  PlusIcon,
+  TagSimpleIcon,
+  UsersIcon,
+  UsersThreeIcon,
 } from '@phosphor-icons/react';
 import { TagContext } from '@components/TagContext';
 import { useCallback, useContext, useState } from 'react';
@@ -70,7 +70,7 @@ export const Sidebar = (props: Props) => {
             onClick={() => setOpen(true)}
             aria-label={t('open sidebar navigation', { ns: 'a11y' })}
           >
-            <CaretRight size={16} weight='bold' />
+            <CaretRightIcon size={16} weight='bold' />
           </Button>
         </section>
       </aside>
@@ -88,7 +88,7 @@ export const Sidebar = (props: Props) => {
           onClick={() => setOpen(false)}
           aria-label={t('close sidebar', { ns: 'a11y' })}
         >
-          <CaretLeft size={16} weight='bold' />
+          <CaretLeftIcon size={16} weight='bold' />
         </button>
       </section>
 
@@ -98,7 +98,7 @@ export const Sidebar = (props: Props) => {
             className={filter === ProjectFilter.MINE ? 'active' : undefined}
             onClick={() => onChangeFilter(ProjectFilter.MINE)}
           >
-            <File className='icon' size={20} />
+            <FileIcon className='icon' size={20} />
 
             {t('My Projects', { ns: 'dashboard-projects' })}
 
@@ -112,7 +112,7 @@ export const Sidebar = (props: Props) => {
               className={filter === ProjectFilter.SHARED ? 'active' : undefined}
               onClick={() => onChangeFilter(ProjectFilter.SHARED)}
             >
-              <Users className='icon' size={20} />
+              <UsersIcon className='icon' size={20} />
               {t('Shared with me', { ns: 'dashboard-projects' })}
 
               <span
@@ -127,7 +127,7 @@ export const Sidebar = (props: Props) => {
             className={filter === ProjectFilter.PUBLIC ? 'active' : undefined}
             onClick={() => onChangeFilter(ProjectFilter.PUBLIC)}
           >
-            <UsersThree className='icon' size={20} />
+            <UsersThreeIcon className='icon' size={20} />
 
             {t('Public Projects', { ns: 'dashboard-projects' })}
 
@@ -150,7 +150,7 @@ export const Sidebar = (props: Props) => {
             onClick={() => setAddTagDefinition(true)}
             aria-label={t('add project group', { ns: 'a11y' })}
           >
-            <Plus size={16} weight='bold' />
+            <PlusIcon size={16} weight='bold' />
           </button>
         </div>
 
@@ -162,7 +162,7 @@ export const Sidebar = (props: Props) => {
                 key={tagDefinition.id}
                 onClick={() => onChangeFilter(tagDefinition.id)}
               >
-                <TagSimple className='icon' size={20} />
+                <TagSimpleIcon className='icon' size={20} />
 
                 {tagDefinition.name}
               </li>

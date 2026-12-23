@@ -1,4 +1,4 @@
-import { CaretDown, Check } from '@phosphor-icons/react';
+import { CaretDownIcon, CheckIcon } from '@phosphor-icons/react';
 import * as Select from '@radix-ui/react-select';
 import { Sorting, type Sorter } from './Sorting';
 import { useTranslation } from 'react-i18next';
@@ -30,7 +30,7 @@ export const SortSelector = (props: SortSelectorProps) => {
         <Select.Trigger className="select-trigger" aria-label={t('Sort annotations by', { ns: 'annotation-common' })}>
           <Select.Value />
           <Select.Icon className="select-icon">
-            <CaretDown />
+            <CaretDownIcon />
           </Select.Icon>
         </Select.Trigger>
 
@@ -39,14 +39,14 @@ export const SortSelector = (props: SortSelectorProps) => {
             <Select.Viewport className="select-viewport">
               <Select.Item value={"newest"} className="select-item">
                 <Select.ItemIndicator className="select-item-indicator">
-                  <Check />
+                  <CheckIcon />
                 </Select.ItemIndicator>
                 <Select.ItemText>{t('newest', { ns: 'annotation-common' })}</Select.ItemText>
               </Select.Item>
 
               <Select.Item value="oldest" className="select-item">
                 <Select.ItemIndicator className="select-item-indicator">
-                  <Check />
+                  <CheckIcon />
                 </Select.ItemIndicator>
                 <Select.ItemText>{t('oldest', { ns: 'annotation-common' })}</Select.ItemText>
               </Select.Item> 

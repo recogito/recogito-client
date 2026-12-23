@@ -1,5 +1,5 @@
 import * as Dialog from '@radix-ui/react-dialog';
-import { X, Plus, PencilSimple } from '@phosphor-icons/react';
+import { XIcon, PlusIcon, PencilSimpleIcon } from '@phosphor-icons/react';
 import './CollectionDialog.css';
 import type { Collection } from 'src/Types';
 import { useState } from 'react';
@@ -30,12 +30,12 @@ export const CollectionDialog = (props: CollectionDialogProps) => {
           <button className='primary'>
             {props.collection ? (
               <>
-                <PencilSimple size={20} />
+                <PencilSimpleIcon size={20} />
                 <span>{t('Edit Collection Name', { ns: 'collection-management' })}</span>
               </>
             ) : (
               <>
-                <Plus size={20} />
+                <PlusIcon size={20} />
                 <span>{t('Create Collection', { ns: 'collection-management' })}</span>
               </>
             )}
@@ -103,7 +103,7 @@ export const CollectionDialog = (props: CollectionDialogProps) => {
               className='collection-dialog-icon-button'
               aria-label={t('close', { ns: 'a11y' })}
             >
-              <X size={18} />
+              <XIcon size={18} />
             </button>
           </Dialog.Close>
         </DialogContent>

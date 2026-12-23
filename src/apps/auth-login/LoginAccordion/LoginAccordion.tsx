@@ -1,5 +1,5 @@
 import { Button } from '@components/Button';
-import { CaretRight } from '@phosphor-icons/react';
+import { CaretRightIcon } from '@phosphor-icons/react';
 import * as Accordion from '@radix-ui/react-accordion';
 import React, { type ReactNode, useState } from 'react';
 import './LoginAccordion.css';
@@ -33,7 +33,7 @@ export const LoginAccordion = (props: Props) => {
             <span>
               { props.label }
             </span>
-            <CaretRight
+            <CaretRightIcon
               aria-hidden
               className='accordion-chevron'
               size={15}

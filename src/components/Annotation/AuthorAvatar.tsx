@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import type { PresentUser, User } from '@annotorious/react';
-import { Detective } from '@phosphor-icons/react';
+import { DetectiveIcon } from '@phosphor-icons/react';
 import { useAuthorColors } from '@recogito/studio-sdk/components';
 import { Avatar } from '@components/Avatar';
 import { getInitials } from '@components/AccountActions';
@@ -29,7 +29,7 @@ export const AuthorAvatar = (props: AuthorAvatarProps) => {
         className="avatar-wrapper ring"
         style={color ? { borderColor: color } : undefined}>
         <div className="avatar-fallback">
-          <Detective size={17} />
+          <DetectiveIcon size={17} />
         </div>
       </div>
     </div>

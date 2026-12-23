@@ -1,4 +1,4 @@
-import { Note} from '@phosphor-icons/react';
+import { NoteIcon} from '@phosphor-icons/react';
 import { useNotes } from '../DocumentNotes/useNotes';
 import { useTranslation } from 'react-i18next';
 
@@ -20,7 +20,7 @@ export const DocumentNotesTabButton = (props: DocumentNotesTabButtonProps) => {
       <button
         aria-label={t('Show document notes', { ns: 'annotation-common' })}
         onClick={props.onClick}>
-        <Note size={18} /> {t('Notes', { ns: 'common' })}
+        <NoteIcon size={18} /> {t('Notes', { ns: 'common' })}
       </button>
 
       {unread.length > 0 && (

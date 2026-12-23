@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import * as Checkbox from '@radix-ui/react-checkbox';
 import type { PostgrestError } from '@supabase/supabase-js';
-import { CheckSquare, Square } from '@phosphor-icons/react';
+import { CheckSquareIcon, SquareIcon } from '@phosphor-icons/react';
 import { AnonymousTooltip } from '@components/AnonymousTooltip';
 import { formatName } from '@components/Avatar';
 import { GroupSelector } from '../GroupSelector';
@@ -73,7 +73,7 @@ export const MembersTable = (props: MembersTableProps) => {
               name='select all users for an action'
             >
               <Checkbox.Indicator>
-                <CheckSquare size={20} weight='fill' />
+                <CheckSquareIcon size={20} weight='fill' />
               </Checkbox.Indicator>
 
               {!isAllSelected && (
@@ -82,7 +82,7 @@ export const MembersTable = (props: MembersTableProps) => {
                   aria-label={t('select all users for this action', { ns: 'a11y' })}
                 >
                   <span>
-                    <Square size={20} id='all-users' />
+                    <SquareIcon size={20} id='all-users' />
                   </span>
                 </Label>
               )}
@@ -104,7 +104,7 @@ export const MembersTable = (props: MembersTableProps) => {
                 onCheckedChange={(checked) => onSelectRow(member.user, checked)}
               >
                 <Checkbox.Indicator>
-                  <CheckSquare size={20} weight='fill' />
+                  <CheckSquareIcon size={20} weight='fill' />
                 </Checkbox.Indicator>
 
                 {!selected.includes(member.user.id) && (
@@ -113,7 +113,7 @@ export const MembersTable = (props: MembersTableProps) => {
                       htmlFor={`member-${member.user.id}`}
                       aria-label={t('select this user for an action', { ns: 'a11y' })}
                     >
-                      <Square size={20} id={`member-${member.user.id}`} />
+                      <SquareIcon size={20} id={`member-${member.user.id}`} />
                     </Label>
                   </span>
                 )}

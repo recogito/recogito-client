@@ -1,5 +1,5 @@
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
-import { CaretDown } from '@phosphor-icons/react';
+import { CaretDownIcon } from '@phosphor-icons/react';
 import type { ReactNode } from 'react';
 import './DropdownButton.css';
 
@@ -18,7 +18,7 @@ export const DropdownButton = (props: DropdownButtonProps) => {
         <button className='primary dropdown-button-trigger'>
           {props.icon}
           {props.label}
-          <CaretDown />
+          <CaretDownIcon />
         </button>
       </DropdownMenu.Trigger>
 

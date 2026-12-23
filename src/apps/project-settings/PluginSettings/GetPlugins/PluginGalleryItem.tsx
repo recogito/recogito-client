@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CheckCircle } from '@phosphor-icons/react';
+import { CheckCircleIcon } from '@phosphor-icons/react';
 import type { Plugin, PluginInstallationConfig } from '@recogito/studio-sdk';
 import { supabase } from '@backend/supabaseBrowserClient';
 import { deleteInstalledPlugin, insertInstalledPlugin } from '@backend/helpers';
@@ -80,7 +80,7 @@ export const PluginGalleryItem = (props: PluginGalleryItemProps) => {
       <div className="plugin-gallery-card">
         {props.installed && (
           <div className="plugin-installed">
-            <CheckCircle size={16} /> Installed
+            <CheckCircleIcon size={16} /> Installed
           </div>
         )}
 

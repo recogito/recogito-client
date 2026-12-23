@@ -1,4 +1,4 @@
-import { Check, CaretDown } from '@phosphor-icons/react';
+import { CheckIcon, CaretDownIcon } from '@phosphor-icons/react';
 import * as Dropdown from '@radix-ui/react-dropdown-menu';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -25,7 +25,7 @@ export const HeaderFilterAction = (props: HeaderFilterActionProps) => {
       className={f === filter ? 'dropdown-item' : 'dropdown-item no-icon'}
       onSelect={changeFilter(f)}
     >
-      {f === filter && <Check size={16} />} {t(f, { ns: 'dashboard-projects' })}
+      {f === filter && <CheckIcon size={16} />} {t(f, { ns: 'dashboard-projects' })}
     </Dropdown.Item>
   );
 
@@ -36,7 +36,7 @@ export const HeaderFilterAction = (props: HeaderFilterActionProps) => {
           <div className='header-filter-row'>
             <div>{`${t('View', { ns: 'dashboard-projects' })}: `}</div>
             <div className='header-filter-bold'>{t(filter, { ns: 'dashboard-projects' })}</div>
-            <CaretDown size={16} />
+            <CaretDownIcon size={16} />
           </div>
         </button>
       </Dropdown.Trigger>

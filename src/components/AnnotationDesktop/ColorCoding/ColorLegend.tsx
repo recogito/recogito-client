@@ -1,4 +1,4 @@
-import { Info } from '@phosphor-icons/react';
+import { InfoIcon } from '@phosphor-icons/react';
 import * as Popover from '@radix-ui/react-popover';
 import { useColorCoding } from './ColorState';
 import { useTranslation } from 'react-i18next';
@@ -16,7 +16,7 @@ export const ColorLegend = () => {
     <Popover.Root>
       <Popover.Trigger asChild>
         <button disabled={!legend} aria-label={t('color legend', { ns: 'a11y' })}>
-          <Info size={18} />
+          <InfoIcon size={18} />
         </button>
       </Popover.Trigger>
 

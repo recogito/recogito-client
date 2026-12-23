@@ -1,5 +1,5 @@
 import type { AssignmentSpec } from '../AssignmentSpec';
-import { Warning } from '@phosphor-icons/react';
+import { WarningIcon } from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
 
 import './General.css';
@@ -51,7 +51,7 @@ export const General = (props: GeneralProps) => {
           <div className='wizard-name-check'>
             {(!props.assignment.name || props.assignment.name.length === 0) && (
               <p className='hint warn'>
-                <Warning size={16} /> {t('Unnamed assignment.', { ns: 'project-assignments' })}
+                <WarningIcon size={16} /> {t('Unnamed assignment.', { ns: 'project-assignments' })}
               </p>
             )}
           </div>

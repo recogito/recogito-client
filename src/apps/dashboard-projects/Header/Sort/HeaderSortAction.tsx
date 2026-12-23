@@ -1,4 +1,4 @@
-import { Check, CaretDown } from '@phosphor-icons/react';
+import { CheckIcon, CaretDownIcon } from '@phosphor-icons/react';
 import * as Dropdown from '@radix-ui/react-dropdown-menu';
 import { useEffect, useState } from 'react';
 import type { ExtendedProjectData } from 'src/Types';
@@ -43,7 +43,7 @@ export const HeaderSortAction = (props: HeaderSortActionProps) => {
       className={sort === key ? 'dropdown-item' : 'dropdown-item no-icon'}
       onSelect={changeSort(key)}
     >
-      {sort === key && <Check size={16} />} {t(key, { ns: 'dashboard-projects' })}
+      {sort === key && <CheckIcon size={16} />} {t(key, { ns: 'dashboard-projects' })}
     </Dropdown.Item>
   );
 
@@ -54,7 +54,7 @@ export const HeaderSortAction = (props: HeaderSortActionProps) => {
           <div className='header-sort-row'>
             <div>{`${t('Sort', { ns: 'dashboard-projects' })}: `}</div>
             <div className='header-sort-name '>{t(sort || 'Name', { ns: 'dashboard-projects' })}</div>
-            <CaretDown size={16} />
+            <CaretDownIcon size={16} />
           </div>
         </button>
       </Dropdown.Trigger>

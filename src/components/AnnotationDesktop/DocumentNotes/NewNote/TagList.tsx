@@ -1,4 +1,4 @@
-import { X } from '@phosphor-icons/react';
+import { XIcon } from '@phosphor-icons/react';
 import type { VocabularyTerm } from 'src/Types';
 import { TagEditor } from '@components/Annotation/TagEditor';
 
@@ -56,7 +56,7 @@ export const Tag = (props: TagProps) => {
       <span>{props.value.label}</span>
       
       <button onClick={props.onDelete}>
-        <X />
+        <XIcon />
       </button>
     </span>
   )

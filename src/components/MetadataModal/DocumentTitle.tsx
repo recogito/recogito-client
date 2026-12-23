@@ -1,4 +1,4 @@
-import { Check, PencilSimple } from '@phosphor-icons/react';
+import { CheckIcon, PencilSimpleIcon } from '@phosphor-icons/react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import './DocumentTitle.css';
@@ -29,7 +29,7 @@ export const DocumentTitle = (props: Props) => {
           onClick={() => setEditable(false)}
           aria-label={t('edit document title', { ns: 'a11y' })}
         >
-          <Check />
+          <CheckIcon />
         </button>
       </div>
     );
@@ -44,7 +44,7 @@ export const DocumentTitle = (props: Props) => {
           onClick={() => setEditable(true)}
           aria-label={t('edit document title', { ns: 'a11y' })}
         >
-          <PencilSimple />
+          <PencilSimpleIcon />
         </button>
       )}
     </div>
