@@ -23,7 +23,7 @@ const INVITE_CRYPTO_KEY =
 const supabaseServerUrl =
   import.meta.env.SUPABASE_SERVERCLIENT_URL || import.meta.env.PUBLIC_SUPABASE;
 
-const invitesAllowed = import.meta.env.PUBLIC_ENABLE_USER_INVITE;
+const invitesAllowed = import.meta.env.PUBLIC_ENABLE_USER_INVITE === 'TRUE';
 
 console.log('Port, host: ', MAIL_PORT, MAIL_HOST);
 export const POST: APIRoute = async ({ request, cookies, url }) => {
