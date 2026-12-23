@@ -14,7 +14,7 @@ export const onRequest: MiddlewareHandler = async ({ cookies }, next) => {
   const setsCookie =
     !cookies.headers().next().done || response.headers.has('Set-Cookie');
 
-  if (setsCookie) {
+  if (setsCookie || !response.headers.has('Cache-Control')) {
     for (const [name, value] of Object.entries(NO_CACHE_HEADERS)) {
       response.headers.set(name, value);
     }
