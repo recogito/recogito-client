@@ -33,6 +33,8 @@
   "Something went wrong": "Something went wrong",
   "Could not delete user.": "Could not delete user.",
   "Could not send invitation.": "Could not send invitation.",
+  "Invitation Email Failed": "Invitation Email Failed",
+  "invitationEmailFailed": "The invitation was created, but the email could not be sent to: {{emails}}",
   "Team": "Team",
   "Projects": "Projects",
   "Invite Users to the Project": "Invite Users to the Project",

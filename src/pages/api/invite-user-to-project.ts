@@ -31,6 +31,7 @@ export const POST: APIRoute = async ({ request, cookies, url }) => {
   const { t, lang } = await getTranslation(request, body);
 
   const respData = [];
+  const failedEmails: string[] = [];
   // Create the invites
   for (let i = 0; i < body.users.length; i++) {
     const user = body.users[i];
@@ -97,10 +98,11 @@ export const POST: APIRoute = async ({ request, cookies, url }) => {
       console.log('Message sent: ', sendResp.messageId);
     } catch (error) {
       console.error('Failed to send project invite email: ', error);
+      failedEmails.push(inviteResponse.data.email);
     }
   }
 
-  return new Response(JSON.stringify({ error: null, data: respData }), {
+  return new Response(JSON.stringify({ error: null, data: respData, failedEmails }), {
     status: 200,
   });
 };

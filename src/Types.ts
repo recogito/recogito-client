@@ -479,6 +479,13 @@ export type ApiPostInviteUserToProject = {
   lang: string;
 };
 
+export type ApiInviteUserToProjectResponse = {
+  error: string | null;
+  data: Invitation[];
+  // Users whose invite was created, but who could not be notified by email
+  failedEmails: string[];
+};
+
 export type ApiAcceptOrgInvite = {
   email: string;
   password: string;
