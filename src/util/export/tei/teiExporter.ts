@@ -281,7 +281,7 @@ export const mergeAnnotations = (
           // In the first case here we can assume the key is already a valid URI; in the second we should encode
           return key.match(/^https?:/) ? key : `#${encodeURI(key)}`;
         } catch {
-          return encodeURI(b.value);
+          return encodeURI(b.value!);
         }
       }
 

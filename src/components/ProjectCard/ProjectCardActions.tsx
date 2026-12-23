@@ -135,9 +135,7 @@ export const ProjectCardActions = (props: ProjectCardActionsProps) => {
 
   const selectedTagDefinitions = useMemo(() => {
     const tagDefinitionIds = tagDefinitions
-      .map((tagDefinition) => tagDefinition.tags)
-      .flat(Infinity)
-      .filter(Boolean)
+      .flatMap((tagDefinition) => tagDefinition.tags ?? [])
       .filter((tag: Tag) => tag.target_id === props.project.id)
       .map((tag: Tag) => tag.tag_definition_id);
 

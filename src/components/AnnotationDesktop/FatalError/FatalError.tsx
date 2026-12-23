@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import './FatalError.css';
 
 interface FatalErrorProps {
-  error: Error;
+  error: unknown;
 }
 
 export const FatalError = (props: FatalErrorProps) => {
@@ -22,7 +22,7 @@ export const FatalError = (props: FatalErrorProps) => {
           <AlertDialog.Description className='dialog-description'>
             {t('Something went wrong loading this document.', { ns: 'annotation-common' })}
 
-            <code>{props.error.toString()}</code>
+            <code>{String(props.error)}</code>
           </AlertDialog.Description>
         </AlertDialog.Content>
       </AlertDialog.Portal>

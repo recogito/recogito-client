@@ -4,12 +4,13 @@ import { AnnotationCard } from '@components/Annotation';
 import type { Layer, Policies, VocabularyTerm } from 'src/Types';
 import type { SupabaseAnnotation } from '@recogito/annotorious-supabase';
 import { ViewportFilter, ViewportFilterToggle } from './ViewportFilterToggle';
-import type { HighlightStyleExpression } from '@recogito/react-text-annotator';
+import type { HighlightStyleExpression, TextAnnotationLike } from '@recogito/react-text-annotator';
 import type { 
   Annotation as Anno,
   AnnotationBody,
   Annotator,
   DrawingStyleExpression,
+  ImageAnnotation,
   PresentUser
 } from '@annotorious/react';
 import { 
@@ -24,7 +25,7 @@ import './AnnotationList.css';
 
 interface AnnotationListProps<T extends Anno> {
 
-  currentStyle?: DrawingStyleExpression<SupabaseAnnotation> | HighlightStyleExpression;
+  currentStyle?: DrawingStyleExpression<ImageAnnotation> | HighlightStyleExpression;
 
   filter?: Filter;
 
@@ -165,7 +166,7 @@ export const AnnotationList = <T extends Anno>(props: AnnotationListProps<T>) =>
   const getBorderColor = (annotation: Anno) => {
     if (props.currentStyle) {
       const styled = typeof props.currentStyle === 'function' 
-        ? props.currentStyle(annotation, {}) : props.currentStyle;
+        ? props.currentStyle(annotation as ImageAnnotation & TextAnnotationLike, {}) : props.currentStyle;
         
       return styled?.fill;
     }

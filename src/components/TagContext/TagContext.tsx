@@ -9,7 +9,7 @@ import { supabase } from '@backend/supabaseBrowserClient';
 import type { ToastContent } from '@components/Toast';
 import {
   createContext,
-  ReactNode,
+  type ReactNode,
   useCallback,
   useEffect,
   useMemo,
@@ -22,7 +22,7 @@ interface TagContextType {
 
   loadTagDefinitions(): Promise<void>;
 
-  onCreateTagDefinition(name: string): Promise<TagDefinition>;
+  onCreateTagDefinition(name: string): Promise<void>;
 
   onDeleteTagDefinition(id: string): Promise<void>;
 
@@ -30,7 +30,7 @@ interface TagContextType {
 
   onSaveTagsForTargets(tagDefinitionId: string, targetIds: string[]): Promise<void>;
 
-  onUpdateTagDefinition(id: string, name: string): Promise<TagDefinition>;
+  onUpdateTagDefinition(id: string, name: string): Promise<void>;
 
   setToast(toast: ToastContent | null): void;
 
@@ -55,12 +55,12 @@ export const TagContextProvider = (props: Props) => {
 
   const { scope, scopeId, targetType } = props;
 
-  const loadTagDefinitions = useCallback(() => (
-    getTagDefinitions(supabase, scope, scopeId, targetType)
-      .then(({ data }) => setTagDefinitions(data))
-  ), []);
+  const loadTagDefinitions = useCallback(async () => {
+    const { data } = await getTagDefinitions(supabase, scope, scopeId, targetType);
+    setTagDefinitions(data);
+  }, []);
 
-  const onCreateTagDefinition = useCallback((name) => (
+  const onCreateTagDefinition = useCallback((name: string) => (
     createTagDefinition(supabase, {
       name,
       scope: scope,
@@ -72,7 +72,7 @@ export const TagContextProvider = (props: Props) => {
       )
   ), []);
 
-  const onDeleteTagDefinition = useCallback((id) => (
+  const onDeleteTagDefinition = useCallback((id: string) => (
     archiveTagDefinition(supabase, id)
       .then(() => setTagDefinitions((prevTagDefinitions) => (
         prevTagDefinitions.filter((tagDefinition) => tagDefinition.id !== id)
@@ -93,7 +93,7 @@ export const TagContextProvider = (props: Props) => {
       .finally(() => setLoading(false))
   ), []);
 
-  const onUpdateTagDefinition = useCallback((id, name) => (
+  const onUpdateTagDefinition = useCallback((id: string, name: string) => (
     updateTagDefinition(supabase, id, name)
       .then((tagDefinition: TagDefinition) => (
         setTagDefinitions((prevTagDefinitions) => (

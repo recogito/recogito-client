@@ -39,17 +39,18 @@ export const importProject = (
 // Puts the job on the Supabase job queue; the process-job Edge Function in
 // recogito-server runs it. enqueue_job() checks the caller is an org admin and
 // the job's creator.
-export const runJob = (
+export const runJob = async (
   supabase: SupabaseClient,
   jobId: string,
   params?: { [key: string]: string }
-): Promise<boolean> =>
-  supabase
-    .rpc('enqueue_job', { _job_id: jobId, _params: params || {} })
-    .then(({ error, data }) => {
-      if (error) {
-        console.log(error);
-        return false;
-      }
-      return Boolean(data);
-    });
+): Promise<boolean> => {
+  const { error, data } = await supabase
+    .rpc('enqueue_job', { _job_id: jobId, _params: params || {} });
+
+  if (error) {
+    console.log(error);
+    return false;
+  }
+
+  return Boolean(data);
+};

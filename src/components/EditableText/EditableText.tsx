@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import type { KeyboardEvent } from 'react';
+import type { KeyboardEvent, RefObject } from 'react';
 import ContentEditable from 'react-contenteditable';
 
 import './EditableText.css';
@@ -80,7 +80,7 @@ export const EditableText = (props: EditableTextProps) => {
   return (
     <ContentEditable
       className="editable-text"
-      innerRef={el}
+      innerRef={el as RefObject<HTMLElement>}
       spellCheck={false}
       html={props.value} 
       tagName="span"

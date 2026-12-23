@@ -3,7 +3,7 @@ import { flushSync } from 'react-dom';
 import { useExtensions } from '@recogito/studio-sdk';
 import { useAnnotatorUser } from '@annotorious/react';
 import { animated, easings, useTransition } from '@react-spring/web';
-import type { AnnotationBody, Color, PresentUser, User } from '@annotorious/react';
+import type { AnnotationBody, PresentUser, User } from '@annotorious/react';
 import { Visibility, type SupabaseAnnotation } from '@recogito/annotorious-supabase';
 import { ExtensionMount } from '@components/Plugins';
 import { AnnotationCardSection } from './AnnotationCardSection';
@@ -21,7 +21,7 @@ export interface AnnotationCardProps {
 
   autoFocus?: boolean;
 
-  borderColor?: Color;
+  borderColor?: string;
 
   isNote?: boolean;
 
