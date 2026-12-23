@@ -47,34 +47,29 @@ export const InviteUserDialog = (props: InviteUserProps) => {
     ? [me.first_name, me.last_name].join(' ')
     : undefined;
 
-  const sendInvitation = (email: string, group: string) => {
+  const sendInvitation = async (email: string, group: string) => {
     setBusy(true);
 
-    // Waits until the invite was processed in the backend
-    const a = new Promise((resolve) => {
-      inviteUserToProject(supabase, email, project, group, i18n.language, invitedBy).then(
-        ({ error, data, failedEmails }) => {
-          if (error) {
-            props.onInvitiationError(error);
-          } else {
-            props.onInvitiationSent(data[0], failedEmails);
-          }
-
-          resolve(null);
-        }
+    try {
+      // Wait until the invite was processed in the backend, then close the dialog
+      const { error, data, failedEmails } = await inviteUserToProject(
+        supabase, email, project, group, i18n.language, invitedBy
       );
 
-      resolve(null);
-    });
-
-    // Waits for processing and closes the dialog
-    return a.then(() => {
+      if (error) {
+        props.onInvitiationError(error);
+      } else {
+        props.onInvitiationSent(data[0], failedEmails);
+      }
+    } finally {
       setBusy(false);
       props.onClose();
-    });
+    }
   };
 
   const onSubmit = (values: { email: string; group: string }, actions: { resetForm: () => void }) => {
+    if (busy) return;
+
     const { email, group } = values;
 
     // Because you never know what users do...
@@ -110,8 +105,13 @@ export const InviteUserDialog = (props: InviteUserProps) => {
     setError(undefined);
   }, [props.open, resetForm]);
 
+  // Keep the dialog open while an invitation is being sent
+  const onOpenChange = (open: boolean) => {
+    if (!open && !busy) props.onClose();
+  };
+
   return (
-    <Dialog.Root open={props.open} onOpenChange={props.onClose}>
+    <Dialog.Root open={props.open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className='dialog-overlay' />
 
@@ -164,7 +164,7 @@ export const InviteUserDialog = (props: InviteUserProps) => {
               {error && <div className='error'>{error}</div>}
             </fieldset>
 
-            <Button busy={busy} className='primary' type='submit'>
+            <Button busy={busy} disabled={busy} className='primary' type='submit'>
               <Envelope size={20} />
               <span>{t('Send invitation', { ns: 'project-collaboration' })}</span>
             </Button>
