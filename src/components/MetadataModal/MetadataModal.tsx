@@ -56,7 +56,7 @@ export const MetadataModal = (props: MetadataModalProps) => {
    * Removes the item at the passed index and clears the edit index.
    */
   const onRemoveItem = useCallback((index: number) => {
-    setItems((prevItems) => prevItems.filter((i, idx) => index !== idx));
+    setItems((prevItems) => prevItems.filter((_, idx) => index !== idx));
     setEditIndex(null);
   }, []);
 

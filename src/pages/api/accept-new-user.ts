@@ -47,7 +47,7 @@ export const POST: APIRoute = async ({ request }) => {
   const check = values.split('|');
 
   // Get the user
-  const supa = await createClient(
+  const supa = createClient(
     supabaseServerUrl,
     import.meta.env.SUPABASE_SERVICE_KEY,
     {

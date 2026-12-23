@@ -1,6 +1,5 @@
 import { MagnifyingGlassIcon, XIcon } from '@phosphor-icons/react';
 import classNames from 'classnames';
-import React from 'react';
 import './SearchInput.css';
 
 interface Props {

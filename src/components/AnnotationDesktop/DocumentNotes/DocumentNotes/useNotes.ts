@@ -30,7 +30,7 @@ export const useNotes = () => {
   const markAsRead = (id: string) => 
     setNotes(notes => notes.map(n => n.id === id ? ({ ...n, unread: undefined }) : n));
 
-  const createNote = (text: Delta, tags: VocabularyTerm[], isPrivate = false) => {
+  const createNote = async (text: Delta, tags: VocabularyTerm[], isPrivate = false) => {
     const before = notes;
 
     const annotationId = uuidv4();
@@ -64,11 +64,12 @@ export const useNotes = () => {
     // Optimistic update
     setNotes(notes => [...notes, note]);
 
-    return insertNote(note)
-      .catch(error => {
-        onError(error);
-        setNotes(before)
-      });
+    try {
+      return await insertNote(note);
+    } catch (error: any) {
+      onError(error);
+      setNotes(before);
+    }
   }
 
   const deleteNote = (id: string) => {

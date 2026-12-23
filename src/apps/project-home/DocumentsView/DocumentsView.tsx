@@ -258,7 +258,6 @@ export const DocumentsView = (props: DocumentsViewProps) => {
 
   const { addDocumentIds } = useDocumentList(
     props.project.id,
-    defaultContext?.id,
     (documents) => props.setDocuments([...props.documents, ...documents])
   );
 

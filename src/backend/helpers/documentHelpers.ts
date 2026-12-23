@@ -28,7 +28,7 @@ const IIIF_CONFIGURATION: 'IIIF_CLOUD' | 'SUPABASE_CANTALOUPE' | undefined =
  * - Images are uploaded to the IIIF server, and a reference to the image
  *   manifest stored in Supabase
  */
-export const initDocument = (
+export const initDocument = async (
   supabase: SupabaseClient,
   name: string,
   isPrivate: boolean,
@@ -58,19 +58,19 @@ export const initDocument = (
       // If the document is an image upload, the file is first
       // uploaded to the IIIF server, and then treated like a remote
       // IIIF source.
-      return uploadImage(supabase, file, name, onProgress).then((iiif) =>
-        _initDocument(
-          supabase,
-          name,
-          isPrivate,
-          projectId,
-          collectionId,
-          collectionMetadata,
-          undefined,
-          undefined,
-          'IIIF_IMAGE',
-          iiif.manifest_iiif_url
-        )
+      const iiif = await uploadImage(supabase, file, name, onProgress);
+
+      return _initDocument(
+        supabase,
+        name,
+        isPrivate,
+        projectId,
+        collectionId,
+        collectionMetadata,
+        undefined,
+        undefined,
+        'IIIF_IMAGE',
+        iiif.manifest_iiif_url
       );
     }
   } else {
@@ -129,7 +129,7 @@ const rollBackDocument = async (
  * If any step after the `document` record was created fails, the document is
  * rolled back.
  */
-const _initDocument = (
+const _initDocument = async (
   supabase: SupabaseClient,
   name: string,
   isPrivate: boolean,
@@ -181,27 +181,22 @@ const _initDocument = (
       .catch(reject);
   });
 
-  return a.then((document) => {
-    if (file) {
-      return uploadFile(supabase, file, document.id, onProgress)
-        .then(() => {
-          return {
-            ...document,
-            layers: [],
-          };
-        })
-        .catch((error) => {
-          console.error('File upload failed - rolling back', error);
-          return rollBackDocument(supabase, document.id, projectId).then(
-            () => {
-              throw error;
-            }
-          );
-        });
-    } else {
-      return { ...document, layers: [] };
+  const document = await a;
+
+  if (file) {
+    try {
+      await uploadFile(supabase, file, document.id, onProgress);
+    } catch (error) {
+      console.error('File upload failed - rolling back', error);
+      await rollBackDocument(supabase, document.id, projectId);
+      throw error;
     }
-  });
+  }
+
+  // Note: `layers` is not declared on the Document type
+  const initialized = { ...document, layers: [] };
+
+  return initialized;
 };
 
 export const addDocumentsToProject = (

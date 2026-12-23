@@ -116,7 +116,7 @@ export const clearProjectTagVocabulary = (
     })
 });
 
-export const setProjectTagVocabulary = (
+export const setProjectTagVocabulary = async (
   supabase: SupabaseClient,
   projectId: string,
   terms: VocabularyTerm[]
@@ -131,23 +131,18 @@ export const setProjectTagVocabulary = (
   }
 
   // Clear vocab first
-  return clearProjectTagVocabulary(supabase, projectId)
-    .then(() => new Promise((resolve, reject) => {
-      supabase
-        .from('tag_definitions')
-        .insert(terms.map(term => ({
-          scope: 'project',
-          scope_id: projectId,
-          name: term.label,
-          metadata: getMetadata(term)
-        })))
-        .then(({ error }) => {
-          if (error)
-            reject(error)
-          else
-            resolve();
-        })
-    }));
+  await clearProjectTagVocabulary(supabase, projectId);
+
+  const { error } = await supabase
+    .from('tag_definitions')
+    .insert(terms.map(term => ({
+      scope: 'project',
+      scope_id: projectId,
+      name: term.label,
+      metadata: getMetadata(term)
+    })));
+
+  if (error) throw error;
 }
 
 export const getTagDefinitions = (

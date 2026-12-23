@@ -5,7 +5,6 @@ import type { Document } from 'src/Types';
 
 export const useDocumentList = (
   projectId: string,
-  contextId: string | undefined,
   onAdded: (documents: Document[]) => void
 ) => {
   const [dataDirty, setDataDirty] = useState(false);

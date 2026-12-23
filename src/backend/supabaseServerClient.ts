@@ -7,7 +7,7 @@ const supabaseServerUrl =
 
 const supabaseAPIKey = import.meta.env.PUBLIC_SUPABASE_API_KEY;
 
-export const createSupabaseServerClient = (
+export const createSupabaseServerClient = async (
   request: Request,
   cookies: AstroCookies
 ) => {
@@ -29,7 +29,9 @@ export const createSupabaseServerClient = (
     },
   });
 
-  return refreshSession(supabase, cookies).then(() => supabase);
+  await refreshSession(supabase, cookies);
+
+  return supabase;
 };
 
 const refreshSession = async (

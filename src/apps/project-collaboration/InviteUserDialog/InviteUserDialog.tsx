@@ -47,31 +47,24 @@ export const InviteUserDialog = (props: InviteUserProps) => {
     ? [me.first_name, me.last_name].join(' ')
     : undefined;
 
-  const sendInvitation = (email: string, group: string) => {
+  const sendInvitation = async (email: string, group: string) => {
     setBusy(true);
 
-    // Waits until the invite was processed in the backend
-    const a = new Promise((resolve) => {
-      inviteUserToProject(supabase, email, project, group, i18n.language, invitedBy).then(
-        ({ error, data, failedEmails }) => {
-          if (error) {
-            props.onInvitiationError(error);
-          } else {
-            props.onInvitiationSent(data[0], failedEmails);
-          }
-
-          resolve(null);
-        }
+    try {
+      // Wait until the invite was processed in the backend, then close the dialog
+      const { error, data, failedEmails } = await inviteUserToProject(
+        supabase, email, project, group, i18n.language, invitedBy
       );
 
-      resolve(null);
-    });
-
-    // Waits for processing and closes the dialog
-    return a.then(() => {
+      if (error) {
+        props.onInvitiationError(error);
+      } else {
+        props.onInvitiationSent(data[0], failedEmails);
+      }
+    } finally {
       setBusy(false);
       props.onClose();
-    });
+    }
   };
 
   const onSubmit = (values: { email: string; group: string }, actions: { resetForm: () => void }) => {

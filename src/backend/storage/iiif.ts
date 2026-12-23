@@ -21,13 +21,15 @@ export interface IIIFResponse {
 
 }
 
-export const uploadImage = (
+export const uploadImage = async (
   supabase: SupabaseClient,
   file: File,
   name: string,
   onProgress?: (progress: number) => void
-): Promise<IIIFResponse> => new Promise((resolve, reject) => {
-  return getAccessToken(supabase).then(initialToken => {
+): Promise<IIIFResponse> => {
+  const initialToken = await getAccessToken(supabase);
+
+  return new Promise((resolve, reject) => {
     const uppy = new Uppy({ autoProceed: true });
 
     uppy.use(XHR, {
@@ -83,7 +85,5 @@ export const uploadImage = (
     }).catch(error => {
       reject(error);
     });
-  }).catch(error => {
-    reject(error);
   });
-});
+};

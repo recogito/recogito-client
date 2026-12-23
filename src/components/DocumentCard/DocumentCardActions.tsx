@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import * as Dropdown from '@radix-ui/react-dropdown-menu';
-import type { ComponentExtension, Extension, PluginInstallationConfig } from '@recogito/studio-sdk';
+import type { Extension, PluginInstallationConfig } from '@recogito/studio-sdk';
 import { ConfirmedAction } from '@components/ConfirmedAction';
 import { ExtensionMount } from '@components/Plugins';
 import type { Context, Document } from 'src/Types';

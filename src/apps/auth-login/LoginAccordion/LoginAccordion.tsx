@@ -1,7 +1,7 @@
 import { Button } from '@components/Button';
 import { CaretRightIcon } from '@phosphor-icons/react';
 import * as Accordion from '@radix-ui/react-accordion';
-import React, { type ReactNode, useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import './LoginAccordion.css';
 
 interface Props {

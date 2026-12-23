@@ -1,4 +1,4 @@
-import { type FormEvent, useState } from 'react';
+import { type SubmitEvent, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { CheckIcon, WarningOctagonIcon } from '@phosphor-icons/react';
 import { Button } from '@components/Button';
@@ -41,7 +41,7 @@ export const IIIFDialog = (props: IIIFDialogProps) => {
     result 
   } = useIIIFValidation(value, i18n.language);
 
-  const onSubmit = (evt: FormEvent) => {
+  const onSubmit = (evt: SubmitEvent) => {
     evt.preventDefault();
 
     if (value && isValid) {

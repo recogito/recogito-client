@@ -78,7 +78,7 @@ export const POST: APIRoute = async ({ request, cookies, url }) => {
   }
 
   // Org Admin, Go ahead and use the Service Key to invite
-  const supa = await createClient(
+  const supa = createClient(
     supabaseServerUrl,
     import.meta.env.SUPABASE_SERVICE_KEY
   );
