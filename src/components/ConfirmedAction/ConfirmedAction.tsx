@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
-import { X } from '@phosphor-icons/react';
+import { XIcon } from '@phosphor-icons/react';
 import { Button } from '@components/Button';
 import { DialogContent } from '@components/DialogContent';
 import { useTranslation } from 'react-i18next';
@@ -80,7 +80,7 @@ const ConfirmationDialog = (props: ConfirmationDialogProps) => {
             <button 
               className="unstyled icon-only dialog-close" 
               aria-label={t('Close', { ns: 'common' })}>
-              <X />
+              <XIcon />
             </button>
           </Dialog.Close>
         </DialogContent>

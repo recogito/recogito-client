@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import * as RadixToast from '@radix-ui/react-toast';
 import {
-  X,
-  CheckCircle,
-  XCircle,
-  WarningCircle,
-  Info,
+  XIcon,
+  CheckCircleIcon,
+  XCircleIcon,
+  WarningCircleIcon,
+  InfoIcon,
 } from '@phosphor-icons/react';
 import type { ToastContent } from './ToastContent';
 
@@ -59,13 +59,13 @@ export const Toast = (props: ToastProps) => {
 
         <Description className='toast-description'>
           {props.content?.type === 'success' ? (
-            <CheckCircle color='green' size={24} weight='fill' />
+            <CheckCircleIcon color='green' size={24} weight='fill' />
           ) : props.content?.type === 'error' ? (
-            <XCircle color='red' size={24} weight='fill' />
+            <XCircleIcon color='red' size={24} weight='fill' />
           ) : props.content?.type === 'info' ? (
-            <Info color='blue' size={24} weight='fill' />
+            <InfoIcon color='blue' size={24} weight='fill' />
           ) : (
-            <WarningCircle color='yellow' size={24} weight='fill' />
+            <WarningCircleIcon color='yellow' size={24} weight='fill' />
           )}
           {content?.description}
         </Description>
@@ -76,7 +76,7 @@ export const Toast = (props: ToastProps) => {
           altText={props.closeAltText || 'Close alert'}
         >
           <button className='unstyled icon-only'>
-            <X size={20} weight='light' />
+            <XIcon size={20} weight='light' />
           </button>
         </Action>
       </Root>

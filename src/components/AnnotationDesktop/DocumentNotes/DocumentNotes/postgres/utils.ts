@@ -7,7 +7,7 @@ export const getContributors = (note: DocumentNote): User[] => {
   const { created_by, updated_by } = note;
 
   const bodyCollaborators = note.bodies.reduce((users, body) =>  (
-    [...users, body.creator as User, body.updatedBy as User].filter(Boolean)
+    [...users, body.creator, body.updatedBy as User].filter(Boolean)
   ), [] as User[]);
 
   return [
@@ -42,4 +42,4 @@ export const parseBodyRecord = (record: any, present: PresentUser[], note?: Docu
   purpose: record.purpose,
   value: record.value,
   layer_id: record.layer_id
-} as DocumentNoteBody);
+});

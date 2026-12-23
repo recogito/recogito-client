@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { Annotation, PresentUser } from '@annotorious/react';
 import { AnnotationList, DocumentNotesList, DocumentNotesTabButton } from '@components/AnnotationDesktop';
 import { useFilter } from '@recogito/studio-sdk/components';
-import { Chats } from '@phosphor-icons/react';
+import { ChatsIcon } from '@phosphor-icons/react';
 import { animated, easings, useSpring, useTransition } from '@react-spring/web';
 import { isMe, type SupabaseAnnotation } from '@recogito/annotorious-supabase';
 import type { TextAnnotationLike } from '@recogito/text-annotator';
@@ -55,7 +55,9 @@ export const RightDrawer = (props: RightDrawerProps) => {
   const spacerAnimation = useSpring({
     from: { flexGrow: props.open ? 1 : 0 },
     to: { flexGrow: props.open ? 0 : 1 },
-    immediate: !el.current, // Immediate animation on first run only
+    // Intentional: Immediate animation on first run only
+    // eslint-disable-next-line react-hooks/refs
+    immediate: !el.current,
     config: {
       duration: 450,
       easing: easings.easeInOutCubic
@@ -89,7 +91,7 @@ export const RightDrawer = (props: RightDrawerProps) => {
                 <li 
                   className={props.tab === 'ANNOTATIONS' ? 'active' : undefined}>
                   <button onClick={() => props.onTabChanged('ANNOTATIONS')}>
-                    <Chats size={18} /> {t('Annotations', { ns: 'annotation-common' })}
+                    <ChatsIcon size={18} /> {t('Annotations', { ns: 'annotation-common' })}
                   </button>
                 </li>
 

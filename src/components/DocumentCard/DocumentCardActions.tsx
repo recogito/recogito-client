@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import * as Dropdown from '@radix-ui/react-dropdown-menu';
-import type { ComponentExtension, Extension, PluginInstallationConfig } from '@recogito/studio-sdk';
+import type { Extension, PluginInstallationConfig } from '@recogito/studio-sdk';
 import { ConfirmedAction } from '@components/ConfirmedAction';
 import { ExtensionMount } from '@components/Plugins';
 import type { Context, Document } from 'src/Types';
@@ -15,7 +15,6 @@ import {
   DownloadSimpleIcon,
   FilePdfIcon,
   PencilSimpleIcon,
-  Trash,
   TrashIcon,
   UsersThreeIcon,
 } from '@phosphor-icons/react';
@@ -333,7 +332,7 @@ export const DocumentCardActions = (props: DocumentCardActionsProps) => {
         cancelLabel={t('Cancel', { ns: 'common' })}
         confirmLabel={
           <>
-            <Trash size={16} /> <span>{t('Delete document', { ns: 'common' })}</span>
+            <TrashIcon size={16} /> <span>{t('Delete document', { ns: 'common' })}</span>
           </>
         }
         onConfirm={onSelectOption(props.onDelete)}

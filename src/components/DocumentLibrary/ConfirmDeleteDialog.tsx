@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
-import { X } from '@phosphor-icons/react';
+import { XIcon } from '@phosphor-icons/react';
 import { Button } from '@components/Button';
 import { DialogContent } from '@components/DialogContent';
 import { useTranslation } from 'react-i18next';
@@ -54,7 +54,7 @@ export const ConfirmDeleteDialog = (props: ConfirmDeleteDialogProps) => {
               aria-label={t('Close', { ns: 'common' })}
               onClick={props.onClose}
             >
-              <X />
+              <XIcon />
             </button>
           </DialogContent>
         </Dialog.Overlay>

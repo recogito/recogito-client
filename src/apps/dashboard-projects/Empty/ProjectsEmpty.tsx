@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { RocketLaunch } from '@phosphor-icons/react';
+import { RocketLaunchIcon } from '@phosphor-icons/react';
 import type { ExtendedProjectData } from 'src/Types';
 import { Button } from '@components/Button';
 import { supabase } from '@backend/supabaseBrowserClient';
@@ -67,7 +67,7 @@ export const ProjectsEmpty = (props: ProjectsEmptyProps) => {
               onClick={() => setCreateProjectOpen(true)}
               busy={busy}
             >
-              <RocketLaunch size={20} />{' '}
+              <RocketLaunchIcon size={20} />{' '}
               <span>{t('Start Your First Annotation Project', { ns: 'dashboard-projects' })}</span>
             </Button>
           ) : (

@@ -3,13 +3,13 @@ import { ConfirmDelete } from './ConfirmDelete';
 import * as Dropdown from '@radix-ui/react-dropdown-menu';
 import type { Context } from 'src/Types';
 import {
-  CaretRight,
-  Detective,
-  DotsThree,
-  DownloadSimple,
-  PencilSimple,
-  Trash,
-  UsersThree,
+  CaretRightIcon,
+  DetectiveIcon,
+  DotsThreeIcon,
+  DownloadSimpleIcon,
+  PencilSimpleIcon,
+  TrashIcon,
+  UsersThreeIcon,
 } from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
 
@@ -45,7 +45,7 @@ export const AssignmentsActions = (props: AssignmentsActionsProps) => {
             className='unstyled icon-only-large'
             aria-label={`${t('Menu actions for assignment:', { ns: 'project-assignments' })} ${props.context.name}`}
           >
-            <DotsThree weight='bold' size={32} />
+            <DotsThreeIcon weight='bold' size={32} />
           </button>
         </Trigger>
 
@@ -56,26 +56,26 @@ export const AssignmentsActions = (props: AssignmentsActionsProps) => {
             align='start'
           >
             <Item className='dropdown-item' onSelect={props.onEdit}>
-              <PencilSimple size={16} /> <span>{t('Edit', { ns: 'project-assignments' })}</span>
+              <PencilSimpleIcon size={16} /> <span>{t('Edit', { ns: 'project-assignments' })}</span>
             </Item>
 
             <Sub>
               <SubTrigger className='dropdown-subtrigger'>
-                <DownloadSimple size={16} />{' '}
+                <DownloadSimpleIcon size={16} />{' '}
                 <span>{t('Export annotations as CSV', { ns: 'project-assignments' })}</span>
                 <div className='right-slot'>
-                  <CaretRight size={16} />
+                  <CaretRightIcon size={16} />
                 </div>
               </SubTrigger>
 
               <Portal>
                 <SubContent className='dropdown-subcontent' alignOffset={-5}>
                   <Item className='dropdown-item' onSelect={onExportCSV(false)}>
-                    <UsersThree size={16} /> {t('Public annotations only', { ns: 'common' })}
+                    <UsersThreeIcon size={16} /> {t('Public annotations only', { ns: 'common' })}
                   </Item>
 
                   <Item className='dropdown-item' onSelect={onExportCSV(true)}>
-                    <Detective size={16} />{' '}
+                    <DetectiveIcon size={16} />{' '}
                     {t('Include my private annotations', { ns: 'common' })}
                   </Item>
                 </SubContent>
@@ -90,7 +90,7 @@ export const AssignmentsActions = (props: AssignmentsActionsProps) => {
                     setConfirmOpen(true);
                   }}
                 >
-                  <Trash size={16} className='destructive' />{' '}
+                  <TrashIcon size={16} className='destructive' />{' '}
                   <span>{t('Delete assignment', { ns: 'project-assignments' })}</span>
                 </Item>
               </>

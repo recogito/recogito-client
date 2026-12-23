@@ -52,7 +52,6 @@ export const AnnotatedTEI = (props: AnnotatedTEIProps) => {
         annotatingEnabled={!props.isLocked}
         style={props.style}>
         <CETEIcean 
-          // @ts-ignore - will start working with the next release!
           initArgs={{ 
             // Disables CETEIcean's default behavior of messing with the URL hash
             ignoreFragmentId: true

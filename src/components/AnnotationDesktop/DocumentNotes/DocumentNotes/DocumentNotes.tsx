@@ -30,8 +30,7 @@ interface DocumentNotesContextValue {
 
 }
 
-// @ts-ignore
-export const DocumentNotesContext = createContext<DocumentNotesContextValue>(); 
+export const DocumentNotesContext = createContext<DocumentNotesContextValue | undefined>(undefined);
 
 interface DocumentNotesProps {
 

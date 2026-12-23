@@ -58,6 +58,7 @@ export const createTagDefinition = (
         metadata,
         tags (
           id,
+          created_at,
           tag_definition_id,
           target_id
         )
@@ -77,7 +78,7 @@ export const updateTagDefinition = (
   supabase: SupabaseClient,
   tagDefinitionId: string,
   name: string
-) => new Promise((resolve, reject) => (
+): Promise<TagDefinition> => new Promise((resolve, reject) => (
   supabase
     .from('tag_definitions')
     .update({ name })
@@ -91,6 +92,7 @@ export const updateTagDefinition = (
       metadata,
       tags (
         id,
+        created_at,
         tag_definition_id,
         target_id
       )

@@ -1,6 +1,5 @@
-import { MagnifyingGlass, X } from '@phosphor-icons/react';
+import { MagnifyingGlassIcon, XIcon } from '@phosphor-icons/react';
 import classNames from 'classnames';
-import React from 'react';
 import './SearchInput.css';
 
 interface Props {
@@ -26,7 +25,7 @@ export const SearchInput = (props: Props) => (
       placeholder={props.placeholder}
       value={props.search}
     />
-    <MagnifyingGlass
+    <MagnifyingGlassIcon
       className='search-icon'
       size={16}
     />
@@ -35,7 +34,7 @@ export const SearchInput = (props: Props) => (
         className='search-clear unstyled'
         onClick={props.onClear}
       >
-        <X size={16} />
+        <XIcon size={16} />
       </button>
     )}
   </div>

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { I18nextProvider, useTranslation } from 'react-i18next';
-import { WarningOctagon } from '@phosphor-icons/react';
+import { WarningOctagonIcon } from '@phosphor-icons/react';
 import { TextInput } from '@components/TextInput';
 import { Button } from '@components/Button';
 import { supabase } from '@backend/supabaseBrowserClient';
@@ -85,7 +85,7 @@ const ResetPassword = () => {
 
             {error && (
               <p className='error'>
-                <WarningOctagon
+                <WarningOctagonIcon
                   className='icon text-bottom'
                   size={18}
                   weight='fill'

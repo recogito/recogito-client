@@ -83,7 +83,7 @@ export const AssignmentDetail = (props: AssignmentDetailProps) => {
           newDocumentIds
         ).then(({ error }) => {
           if (error) {
-            console.log(error);
+            console.error(error);
           }
         });
       }
@@ -169,7 +169,7 @@ export const AssignmentDetail = (props: AssignmentDetailProps) => {
                     <DocumentCard
                       key={document.id}
                       isAdmin={props.isAdmin}
-                      document={document as Document}
+                      document={document}
                       context={props.assignment}
                       view='context'
                     />

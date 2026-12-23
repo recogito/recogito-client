@@ -20,13 +20,15 @@ type Meta = {
 
 }
 
-export const uploadFile = (
+export const uploadFile = async (
   supabase: SupabaseClient,
   file: File,
   name: string,
   onProgress?: (progress: number) => void
-): Promise<void> => new Promise((resolve, reject) => {
-  return getAccessToken(supabase).then(initialToken => {
+): Promise<void> => {
+  const initialToken = await getAccessToken(supabase);
+
+  return new Promise((resolve, reject) => {
     const uppy = new Uppy<Meta, any>({ autoProceed: true });
 
     uppy.use(Tus, {
@@ -82,10 +84,8 @@ export const uploadFile = (
     }).catch(error => {
       reject(error);
     });
-  }).catch(error => {
-    reject(error);
   });
-});
+};
 
 export const getDownloadURL = (
   supabase: SupabaseClient,

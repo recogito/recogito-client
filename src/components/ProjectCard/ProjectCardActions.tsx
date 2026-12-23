@@ -9,12 +9,12 @@ import {
 } from 'react';
 import * as Dropdown from '@radix-ui/react-dropdown-menu';
 import {
-  ArrowRight,
+  ArrowRightIcon,
   CloudArrowDownIcon,
-  DotsThreeVertical,
-  PencilSimple,
-  SignOut,
-  Trash
+  DotsThreeVerticalIcon,
+  PencilSimpleIcon,
+  SignOutIcon,
+  TrashIcon
 } from '@phosphor-icons/react';
 import { supabase } from '@backend/supabaseBrowserClient';
 import { archiveProject, leaveProject } from '@backend/crud';
@@ -135,9 +135,7 @@ export const ProjectCardActions = (props: ProjectCardActionsProps) => {
 
   const selectedTagDefinitions = useMemo(() => {
     const tagDefinitionIds = tagDefinitions
-      .map((tagDefinition) => tagDefinition.tags)
-      .flat(Infinity)
-      .filter(Boolean)
+      .flatMap((tagDefinition) => tagDefinition.tags ?? [])
       .filter((tag: Tag) => tag.target_id === props.project.id)
       .map((tag: Tag) => tag.tag_definition_id);
 
@@ -152,7 +150,7 @@ export const ProjectCardActions = (props: ProjectCardActionsProps) => {
             className='unstyled icon-only project-card-actions'
             aria-label={`${t('Show menu actions menu for project:', { ns: 'dashboard-projects' })} ${props.project.name}`}
           >
-            <DotsThreeVertical weight='bold' size={20} color='black' />
+            <DotsThreeVerticalIcon weight='bold' size={20} color='black' />
           </button>
         </Trigger>
 
@@ -167,7 +165,7 @@ export const ProjectCardActions = (props: ProjectCardActionsProps) => {
                 className='dropdown-item'
                 onSelect={() => setEditing(true)}
               >
-                <PencilSimple size={16} />{' '}
+                <PencilSimpleIcon size={16} />{' '}
                 <span>{t('Edit project details', { ns: 'dashboard-projects' })}</span>
               </Item>
             )}
@@ -177,7 +175,7 @@ export const ProjectCardActions = (props: ProjectCardActionsProps) => {
                 className='dropdown-item'
                 onSelect={() => setAddToGroup(true)}
               >
-                <ArrowRight size={16} className='dark' />{' '}
+                <ArrowRightIcon size={16} className='dark' />{' '}
                 <span>{t('Add to group', { ns: 'dashboard-projects' })}</span>
               </Item>
             )}
@@ -196,12 +194,12 @@ export const ProjectCardActions = (props: ProjectCardActionsProps) => {
               <Item className='dropdown-item'>
                 {isMine || isOrgAdmin ? (
                   <>
-                    <Trash size={16} className='destructive' />{' '}
+                    <TrashIcon size={16} className='destructive' />{' '}
                     <span>{t('Delete project', { ns: 'dashboard-projects' })}</span>
                   </>
                 ) : (
                   <>
-                    <SignOut size={16} className='destructive' />{' '}
+                    <SignOutIcon size={16} className='destructive' />{' '}
                     <span>{t('Leave project', { ns: 'dashboard-projects' })}</span>
                   </>
                 )}
@@ -222,7 +220,7 @@ export const ProjectCardActions = (props: ProjectCardActionsProps) => {
         cancelLabel={t('Cancel', { ns: 'common' })}
         confirmLabel={
           <>
-            <Trash size={16} />
+            <TrashIcon size={16} />
             <span>
               {isMine || isOrgAdmin ? t('Delete project', { ns: 'dashboard-projects' }) : t('Leave project', { ns: 'dashboard-projects' })}
             </span>

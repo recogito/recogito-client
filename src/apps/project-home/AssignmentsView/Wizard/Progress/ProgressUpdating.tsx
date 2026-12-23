@@ -120,7 +120,6 @@ export const ProgressUpdating = (props: ProgressUpdatingProps) => {
             });
 
             if (readOnlyLayers.length > 0) {
-              // console.log('Adding Read-Only Layers: ', readOnlyLayers);
               const resultROLayers = await addReadOnlyLayersToContext(
                 supabase,
                 id as string,
@@ -149,7 +148,6 @@ export const ProgressUpdating = (props: ProgressUpdatingProps) => {
             readOnlyLayers.push(layerDiff.added[i].id);
           }
           if (readOnlyLayers.length > 0) {
-            // console.log('Adding Read-Only Layers: ', readOnlyLayers);
             const resultROLayers = await addReadOnlyLayersToContext(
               supabase,
               id as string,
@@ -171,7 +169,6 @@ export const ProgressUpdating = (props: ProgressUpdatingProps) => {
           }
 
           if (removeReadOnlyLayers.length > 0) {
-            // console.log('Removing Read-Only Layers: ', removeReadOnlyLayers);
             const resultROLayers = await removeReadOnlyLayersFromContext(
               supabase,
               id as string,

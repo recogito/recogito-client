@@ -5,7 +5,7 @@ import type { Response } from '@backend/Types';
 import type { User } from '@annotorious/react';
 
 const crosswalkUser = ({ 
-  // @ts-ignore
+  // @ts-expect-error
   id, nickname, first_name, last_name, avatar_url 
 }): User => ({
   id,
@@ -17,7 +17,7 @@ const crosswalkUser = ({
 })
 
 const crosswalkBody = ({ 
-  // @ts-ignore
+  // @ts-expect-error
   id, annotation_id, created_by, created_at, updated_by, updated_at, version, format, purpose, value 
 }): SupabaseAnnotationBody => ({
   id,
@@ -33,7 +33,7 @@ const crosswalkBody = ({
 })
 
 const crosswalkTarget = ({ 
-  // @ts-ignore
+  // @ts-expect-error
   annotation_id, created_at, created_by, updated_at, updated_by, value
 }): SupabaseAnnotationTarget => ({
   annotation: annotation_id,
@@ -44,10 +44,10 @@ const crosswalkTarget = ({
   updatedBy: updated_by ? crosswalkUser(updated_by) : undefined
 })
 
-export const getAnnotations = (
+export const getAnnotations = async (
   supabase: SupabaseClient,
   layerIds: string | string[]
-): Response<SupabaseAnnotation[]> => {
+): Promise<Awaited<Response<SupabaseAnnotation[]>>> => {
   const query = supabase
     .from('annotations')
     .select(`
@@ -103,23 +103,22 @@ export const getAnnotations = (
     `)
     .not('targets', 'is', null)
 
-    return (
-      Array.isArray(layerIds) ?
-        query.in('layer_id', layerIds) :
-        query.eq('layer_id', layerIds)
-    ).then(({ error, data }) => {
-      if (error) {
-        return ({ error, data: undefined as unknown as SupabaseAnnotation[] })
-      } else {
-        return ({
-          error,
-          data: data.map(({ targets, created_at: _, is_private, bodies, ...annotation }) => ({
-            ...annotation,
-            target: crosswalkTarget(targets[0]),
-            bodies: bodies.map(crosswalkBody),
-            visibility: is_private ? Visibility.PRIVATE : undefined
-          } as unknown as SupabaseAnnotation))
-        })
-      }
-    })
-  }
+  const { error, data } = await (
+    Array.isArray(layerIds) ?
+      query.in('layer_id', layerIds) :
+      query.eq('layer_id', layerIds)
+  );
+
+  if (error)
+    return { error, data: undefined as unknown as SupabaseAnnotation[] };
+
+  return {
+    error,
+    data: data.map(({ targets, created_at: _, is_private, bodies, ...annotation }) => ({
+      ...annotation,
+      target: crosswalkTarget(targets[0]),
+      bodies: bodies.map(crosswalkBody),
+      visibility: is_private ? Visibility.PRIVATE : undefined
+    }))
+  };
+}

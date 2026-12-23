@@ -1,5 +1,5 @@
 import type { Context } from 'src/Types';
-import { DotsSix } from '@phosphor-icons/react';
+import { DotsSixIcon } from '@phosphor-icons/react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { useMemo } from 'react';
@@ -67,7 +67,7 @@ export const AssignmentListItem = (props: AssignmentListItemProps) => {
           {...listeners}
           aria-label={t('rearrange this assignment by dragging', { ns: 'a11y' })}
         >
-          <DotsSix size={24} />
+          <DotsSixIcon size={24} />
         </div>
       )}
     </div>

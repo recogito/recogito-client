@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { WarningOctagon } from '@phosphor-icons/react';
+import { WarningOctagonIcon } from '@phosphor-icons/react';
 import { TextInput } from '@components/TextInput';
 import type { ApiAcceptOrgInvite } from 'src/Types';
 import { Button } from '@components/Button';
@@ -142,7 +142,7 @@ const AcceptOrgInvite = (props: AcceptOrgInviteProps) => {
 
             {error && (
               <p className='error'>
-                <WarningOctagon
+                <WarningOctagonIcon
                   className='icon text-bottom'
                   size={18}
                   weight='fill'

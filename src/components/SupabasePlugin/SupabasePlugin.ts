@@ -79,6 +79,8 @@ export const SupabasePlugin = (props: SupabasePluginProps) => {
 
   useEffect(() => {
     if (plugin) {
+      // Intentional: privacyMode is a mutable property of the plugin instance
+      // eslint-disable-next-line react-hooks/immutability
       plugin.privacyMode = props.privacyMode;
     }
   }, [plugin, props.privacyMode])

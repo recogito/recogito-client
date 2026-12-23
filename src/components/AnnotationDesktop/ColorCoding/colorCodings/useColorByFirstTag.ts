@@ -45,7 +45,7 @@ export const useColorByFirstTag = (vocabulary: VocabularyTerm[] = []): ColorCodi
   }, [getColor]);
 
   const legend = useMemo(() => {
-    return tags.map(tag => ({ color: getColor(tag.label) as Color, label: tag.label }));
+    return tags.map(tag => ({ color: getColor(tag.label), label: tag.label }));
   }, [getColor, tags]);
 
   return useMemo(() => ({ name: 'tag', style, legend }), [style, legend]);

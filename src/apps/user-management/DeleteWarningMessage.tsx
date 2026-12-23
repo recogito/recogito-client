@@ -1,5 +1,5 @@
 import * as AlertDialog from '@radix-ui/react-alert-dialog';
-import { Warning } from '@phosphor-icons/react';
+import { WarningIcon } from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
 
 import './DeleteWarningMessage.css';
@@ -19,7 +19,7 @@ export const DeleteWarningMessage = (props: DeleteWarningMessageProps) => {
         <AlertDialog.Overlay className='delete-warning-overlay' />
         <AlertDialog.Content className='delete-warning-content'>
           <AlertDialog.Title className='delete-warning-title'>
-            <Warning fill='red' className='warning-icon' size={24} />
+            <WarningIcon fill='red' className='warning-icon' size={24} />
             {t('Delete User', { ns: 'user-management' })}
           </AlertDialog.Title>
           <AlertDialog.Description className='delete-warning-description'>

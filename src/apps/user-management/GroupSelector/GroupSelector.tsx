@@ -1,6 +1,6 @@
 import { type ReactNode, forwardRef, useState } from 'react';
 import * as Select from '@radix-ui/react-select';
-import { CaretDown, Check } from '@phosphor-icons/react';
+import { CaretDownIcon, CheckIcon } from '@phosphor-icons/react';
 import { updateUserProjectGroup } from '@backend/crud';
 import { supabase } from '@backend/supabaseBrowserClient';
 import { TinySaveIndicator, type SaveState } from '@components/TinySaveIndicator';
@@ -28,7 +28,7 @@ const SelectItem = forwardRef<HTMLDivElement, SelectItemProps>(
   (props, forwardedRef) => (
     <Select.Item className='select-item' {...props} ref={forwardedRef}>
       <Select.ItemIndicator className='select-item-indicator'>
-        <Check />
+        <CheckIcon />
       </Select.ItemIndicator>
       <Select.ItemText>{props.children}</Select.ItemText>
     </Select.Item>
@@ -73,7 +73,7 @@ export const GroupSelector = (props: GroupSelectorProps) => {
       >
         <Select.Value />
         <Select.Icon className='select-icon'>
-          <CaretDown />
+          <CaretDownIcon />
         </Select.Icon>
       </Select.Trigger>
 

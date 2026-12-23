@@ -1,5 +1,5 @@
 import * as Dialog from '@radix-ui/react-dialog';
-import { X } from '@phosphor-icons/react';
+import { XIcon } from '@phosphor-icons/react';
 import { DialogContent } from '@components/DialogContent';
 import { useTranslation } from 'react-i18next';
 
@@ -47,7 +47,7 @@ export const ProfileNagDialog = (props: ProfileNagDialogProps) => {
               tabIndex={0}
               onClick={props.onClose}
             >
-              <X />
+              <XIcon />
             </button>
           </Dialog.Close>
         </DialogContent>

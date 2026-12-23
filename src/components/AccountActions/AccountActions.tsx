@@ -1,12 +1,12 @@
 import { useMemo, type ReactNode } from 'react';
 import * as Dropdown from '@radix-ui/react-dropdown-menu';
 import {
-  Folder,
-  ListChecks,
-  Question,
-  SignOut,
-  Sliders,
-  Users,
+  FolderIcon,
+  ListChecksIcon,
+  QuestionIcon,
+  SignOutIcon,
+  SlidersIcon,
+  UsersIcon,
 } from '@phosphor-icons/react';
 import { Avatar } from '@components/Avatar';
 import type { MyProfile, UserProfile } from 'src/Types';
@@ -141,7 +141,7 @@ export const AccountActions = (props: AccountProps) => {
               className='dropdown-item'
               onSelect={goto(`/${i18n.language}/account/me`)}
             >
-              <Sliders size={16} />
+              <SlidersIcon size={16} />
               <a href={`/${i18n.language}/account/me`}>
                 {t('Profile Settings', { ns: 'account-menu' })}
               </a>
@@ -149,7 +149,7 @@ export const AccountActions = (props: AccountProps) => {
 
             {helpRedirect && (
               <Item className='dropdown-item'>
-                <Question size={16} />
+                <QuestionIcon size={16} />
                 <a
                   href={helpRedirect}
                   target='_blank'
@@ -165,7 +165,7 @@ export const AccountActions = (props: AccountProps) => {
               className='dropdown-item'
               onSelect={goto(`/${i18n.language}/sign-out`)}
             >
-              <SignOut size={16} />
+              <SignOutIcon size={16} />
               <a
                 href={`/${i18n.language}/sign-out`}
                 aria-label={t('sign out', { ns: 'a11y' })}
@@ -186,7 +186,7 @@ export const AccountActions = (props: AccountProps) => {
                   className='dropdown-item'
                   onSelect={goto(`/${i18n.language}/users`)}
                 >
-                  <Users size={16} />
+                  <UsersIcon size={16} />
                   <a
                     href={`/${i18n.language}/users`}
                     aria-label={t('user management', { ns: 'a11y' })}
@@ -199,7 +199,7 @@ export const AccountActions = (props: AccountProps) => {
                   className='dropdown-item'
                   onSelect={goto(`/${i18n.language}/collections`)}
                 >
-                  <Folder size={16} />
+                  <FolderIcon size={16} />
                   <a
                     href={`/${i18n.language}/collections`}
                     aria-label={t('collection management', { ns: 'a11y' })}
@@ -212,7 +212,7 @@ export const AccountActions = (props: AccountProps) => {
                   className='dropdown-item'
                   onSelect={goto(`/${i18n.language}/jobs`)}
                 >
-                  <ListChecks size={16} />
+                  <ListChecksIcon size={16} />
                   <a
                     href={`/${i18n.language}/jobs`}
                     aria-label={t('jobs management', { ns: 'jobs-management' })}

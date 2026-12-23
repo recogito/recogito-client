@@ -1,4 +1,4 @@
-import { SignIn } from '@phosphor-icons/react';
+import { SignInIcon } from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
 
 import './OpenJoin.css';
@@ -15,7 +15,7 @@ export const OpenJoin = (props: OpenJoinProps) => {
     <div className='open-join-bar'>
       <button className='primary sm flat' onClick={props.onJoin}>
         <div>{t('Join', { ns: 'dashboard-projects' })}</div>
-        <SignIn size={16} />
+        <SignInIcon size={16} />
       </button>
     </div>
   );

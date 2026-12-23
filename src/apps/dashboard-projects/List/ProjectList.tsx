@@ -1,4 +1,4 @@
-import { CaretDown } from '@phosphor-icons/react';
+import { CaretDownIcon } from '@phosphor-icons/react';
 import { ProjectsEntry } from './ProjectEntry';
 import type { SortFunction } from '../Header';
 import type {
@@ -62,7 +62,7 @@ export const ProjectsList = (props: ProjectsListProps) => {
         <div className='dashboard-projects-list'>
           <div className='project-list-header'>
             <div className='project-list-header-name text-body-small-bold'>
-              {t('Name', { ns: 'common' })} {props.sortType === 'Name' ? <CaretDown /> : ''}
+              {t('Name', { ns: 'common' })} {props.sortType === 'Name' ? <CaretDownIcon /> : ''}
             </div>
             <div className='project-list-header-description text-body-small-bold'>
               {t('Description', { ns: 'dashboard-projects' })}

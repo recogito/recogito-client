@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { Delta } from 'quill/core';
 import type { PresentUser, User } from '@annotorious/react';
 import type { SupabaseAnnotation } from '@recogito/annotorious-supabase';
-import { ArrowRight } from '@phosphor-icons/react';
+import { ArrowRightIcon } from '@phosphor-icons/react';
 import { QuillEditor, QuillEditorRoot, QuillEditorToolbar } from '@components/QuillEditor';
 import type { VocabularyTerm } from 'src/Types';
 import { AuthorAvatar } from '@components/Annotation/AuthorAvatar';
@@ -89,7 +89,7 @@ export const EmptyNote = (props: EmptyNoteProps) => {
           <button 
             className="save save-arrow annotation-footer-right"
             onClick={onSave}>
-            <ArrowRight size={20} />
+            <ArrowRightIcon size={20} />
           </button>
         </div>
       </QuillEditorRoot>

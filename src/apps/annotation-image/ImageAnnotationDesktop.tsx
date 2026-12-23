@@ -54,7 +54,7 @@ const DEFAULT_STYLE: DrawingStyleExpression<ImageAnnotation> = (
 export const ImageAnnotationDesktop = (props: ImageAnnotationProps) => {
   const [document, setDocument] = useState(props.document);
 
-  // @ts-ignore
+  // @ts-expect-error
   const isLocked = document.project_is_locked;
 
   const anno = useAnnotator<AnnotoriousOpenSeadragonAnnotator>();

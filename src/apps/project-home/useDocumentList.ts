@@ -5,7 +5,6 @@ import type { Document } from 'src/Types';
 
 export const useDocumentList = (
   projectId: string,
-  contextId: string | undefined,
   onAdded: (documents: Document[]) => void
 ) => {
   const [dataDirty, setDataDirty] = useState(false);
@@ -15,7 +14,7 @@ export const useDocumentList = (
       addDocumentsToProject(supabase, projectId, documentIds).then(
         ({ error, data }) => {
           if (error) {
-            console.log(error);
+            console.error(error);
           } else {
             setDataDirty(true);
             onAdded(data as Document[]);

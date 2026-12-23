@@ -1,4 +1,4 @@
-import { CaretDown } from '@phosphor-icons/react';
+import { CaretDownIcon } from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
 
 import './Interstitial.css';
@@ -19,7 +19,7 @@ export const Interstitial = (props: InterstitialProps) => {
     <div className="interstitial">
       <button className="label" onClick={props.onClick}>
         {`${t('Show N', { ns: 'annotation-common' })} ${props.count} ${props.count === 1 ? t('more reply', { ns: 'annotation-common' }) : t('more replies', { ns: 'annotation-common' })}`}
-        <CaretDown size={12} />
+        <CaretDownIcon size={12} />
       </button>
     </div>
   )

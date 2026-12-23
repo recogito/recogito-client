@@ -2,13 +2,13 @@
 export const isMobile = () => {
   if (typeof navigator === 'undefined') return false;
 
-  // @ts-ignore
+  // @ts-expect-error
   const userAgent: string = navigator.userAgent || navigator.vendor || window?.opera;
 
   if (/android/i.test(userAgent)) 
     return true;
 
-  // @ts-ignore
+  // @ts-expect-error
   // Note: as of recently, this NO LONGER DETECTS FIREFOX ON iOS!
   // This means FF/iOS will behave like on the desktop, and loose
   // selection handlebars after the popup opens.

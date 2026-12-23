@@ -32,10 +32,10 @@ const serializeTarget = (t: SupabaseAnnotationTarget) => {
     // Image annotation
     const { type } = selector;
     if (type === 'RECTANGLE') {
-      const { x, y, w, h } = selector.geometry as any;
+      const { x, y, w, h } = selector.geometry;
       return `xywh=${round(x)},${round(y)},${round(w)},${round(h)}`;
     } else if (type === 'POLYGON') {
-      const points = (selector.geometry as any).points as number[][];
+      const points = selector.geometry.points as number[][];
       return `points=${points.map(xy => xy.map(n => round(n)).join(',')).join(' ')}`;
     } else {
       // Fallback

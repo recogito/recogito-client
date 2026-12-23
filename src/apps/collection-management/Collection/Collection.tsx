@@ -420,7 +420,7 @@ const Collection = (props: CollectionsTableProps) => {
   return (
     <div className='collection'>
       <ToastProvider>
-        <TopBar onError={(error) => console.log(error)} me={me} />
+        <TopBar onError={(error) => console.error(error)} me={me} />
         <div className='collection-header'>
           <div>
             <a

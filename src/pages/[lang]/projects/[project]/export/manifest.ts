@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { Cozy, type CozyManifest } from 'cozy-iiif';
+import { Cozy } from 'cozy-iiif';
 import { importAnnotations } from 'cozy-iiif/helpers';
 import { getDocument, getMyProfile, getProject } from '@backend/crud';
 import { createSupabaseServerClient } from '@backend/supabaseServerClient';
@@ -61,7 +61,7 @@ const exportManifest = async (
       JSON.stringify({ message: 'Error retrieving manifest' }), 
       { status: 424 }); // HTTP Failed Dependency
   
-  const manifest = parsed.resource as CozyManifest;
+  const manifest = parsed.resource;
   const merged = importAnnotations(manifest, w3cAnnotations, 'recogito');
 
   return new Response(    

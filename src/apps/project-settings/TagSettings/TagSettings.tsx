@@ -102,7 +102,7 @@ export const TagSettings = (props: TagSettingsProps) => {
       .split('\n')
       .map(line => {
         const [label, id] = line.split(',').map(str => str.trim());
-        return { label, id } as VocabularyTerm;
+        return { label, id };
       })
       .filter(t => t.label) // Remove empty
       .filter(term => !existingTermLabels.has(term.label)); // De-duplicate by label

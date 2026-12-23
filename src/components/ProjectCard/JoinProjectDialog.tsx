@@ -1,5 +1,5 @@
 import * as Dialog from '@radix-ui/react-dialog';
-import { X } from '@phosphor-icons/react';
+import { XIcon } from '@phosphor-icons/react';
 import type { ExtendedProjectData } from 'src/Types';
 import { DialogContent } from '@components/DialogContent';
 import { useTranslation } from 'react-i18next';
@@ -53,7 +53,7 @@ export const JoinProjectDialog = (props: JoinProjectDialogProps) => {
               className='dialog-close icon-only unstyled'
               aria-label={t('Close', { ns: 'common' })}
             >
-              <X onClick={props.onClose} />
+              <XIcon onClick={props.onClose} />
             </button>
           </Dialog.Close>
         </DialogContent>

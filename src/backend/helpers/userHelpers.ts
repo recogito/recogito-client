@@ -9,13 +9,13 @@ export const inviteUserToOrg = (
     // Get Supabase session token first
     if (error) {
       // Shouldn't really happen at this point
-      console.log(error);
+      console.error(error);
       return false;
     }
     const token = data.session?.access_token;
     if (!token) {
       // Shouldn't really happen at this point
-      console.log('Not authorized');
+      console.error('Not authorized');
       return false;
     }
     // Call the invite-user endpoint

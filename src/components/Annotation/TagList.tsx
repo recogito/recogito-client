@@ -1,4 +1,4 @@
-import { X } from '@phosphor-icons/react';
+import { XIcon } from '@phosphor-icons/react';
 import type { AnnotationBody, PresentUser, User } from '@annotorious/react';
 import type { SupabaseAnnotation } from '@recogito/annotorious-supabase';
 import { useExtensions } from '@recogito/studio-sdk';
@@ -94,7 +94,7 @@ export const Tag = (props: TagProps) => {
       
       {props.isEditable && (
         <button onClick={props.onDelete}>
-          <X />
+          <XIcon />
         </button>
       )}
     </span>

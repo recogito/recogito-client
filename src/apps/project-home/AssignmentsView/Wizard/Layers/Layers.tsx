@@ -3,9 +3,9 @@ import type { AssignmentSpec } from '@apps/project-home/AssignmentsView/Wizard/A
 import type { AvailableLayers } from '@backend/Types';
 import * as Accordion from '@radix-ui/react-accordion';
 import * as Checkbox from '@radix-ui/react-checkbox';
-import { CaretDown } from '@phosphor-icons/react';
+import { CaretDownIcon } from '@phosphor-icons/react';
 import React, { useEffect, useState } from 'react';
-import { CheckSquare, Square, Article, Image } from '@phosphor-icons/react';
+import { CheckSquareIcon, SquareIcon, ArticleIcon, ImageIcon } from '@phosphor-icons/react';
 import classNames from 'classnames';
 import { useTranslation } from 'react-i18next';
 
@@ -42,30 +42,32 @@ type DocumentLayers = {
   };
 };
 
-const AccordionTrigger = React.forwardRef(
-  // @ts-ignore
+const AccordionTrigger = React.forwardRef<
+  React.ComponentRef<typeof Accordion.Trigger>,
+  React.ComponentPropsWithoutRef<typeof Accordion.Trigger>
+>(
   ({ children, className, ...props }, forwardedRef) => (
     <Accordion.Header className='accordion-header'>
       <Accordion.Trigger
         className={classNames('accordion-trigger', className)}
         {...props}
-        // @ts-ignore
         ref={forwardedRef}
       >
-        <CaretDown className='accordion-chevron' aria-hidden />
+        <CaretDownIcon className='accordion-chevron' aria-hidden />
         {children}
       </Accordion.Trigger>
     </Accordion.Header>
   )
 );
 
-const AccordionContent = React.forwardRef(
-  // @ts-ignore
+const AccordionContent = React.forwardRef<
+  React.ComponentRef<typeof Accordion.Content>,
+  React.ComponentPropsWithoutRef<typeof Accordion.Content>
+>(
   ({ children, className, ...props }, forwardedRef) => (
     <Accordion.Content
       className={classNames('accordion-content', className)}
       {...props}
-      // @ts-ignore
       ref={forwardedRef}
     >
       <div className='accordion-content-text'>{children}</div>
@@ -140,15 +142,13 @@ export const Layers = (props: LayersProps) => {
           value={val.documentName}
           key={val.documentName}
         >
-          {/* @ts-ignore */}
           <AccordionTrigger>
             <div className='layer-document-name-container'>
               {' '}
-              {val.contentType ? <Article size={16} /> : <Image size={16} />}
+              {val.contentType ? <ArticleIcon size={16} /> : <ImageIcon size={16} />}
               <div className='layer-document-name-text'>{val.documentName}</div>
             </div>
           </AccordionTrigger>
-          {/* @ts-ignore */}
           <AccordionContent>
             <div className='layers-checkbox-select-all'>
               <Checkbox.Root
@@ -185,12 +185,12 @@ export const Layers = (props: LayersProps) => {
                 }}
               >
                 <Checkbox.Indicator>
-                  <CheckSquare size={20} weight='fill' />
+                  <CheckSquareIcon size={20} weight='fill' />
                 </Checkbox.Indicator>
 
                 {!isAllSelected && (
                   <span>
-                    <Square size={20} />
+                    <SquareIcon size={20} />
                   </span>
                 )}
               </Checkbox.Root>
@@ -211,12 +211,12 @@ export const Layers = (props: LayersProps) => {
                     }
                   >
                     <Checkbox.Indicator>
-                      <CheckSquare size={20} weight='fill' />
+                      <CheckSquareIcon size={20} weight='fill' />
                     </Checkbox.Indicator>
 
                     {!l.selected && (
                       <span>
-                        <Square size={20} />
+                        <SquareIcon size={20} />
                       </span>
                     )}
                   </Checkbox.Root>

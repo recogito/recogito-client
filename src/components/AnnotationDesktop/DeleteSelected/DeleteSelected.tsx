@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Trash } from '@phosphor-icons/react';
+import { TrashIcon } from '@phosphor-icons/react';
 import { useAnnotationStore, useAnnotatorUser, useSelection } from '@annotorious/react';
 import type { SupabaseAnnotation } from '@recogito/annotorious-supabase';
 import { AdminOverrideAlert } from '@components/AnnotationDesktop';
@@ -65,7 +65,7 @@ export const DeleteSelected = (props: DeleteSelectedProps) => {
         className='delete-selected'
         aria-label={t('Delete selected annotation', { ns: 'annotation-common' })}
         onClick={isMine ? onDeleteSelection : () => setPromptOverride(true)}>
-        <Trash size={18} />
+        <TrashIcon size={18} />
       </button>
     </>
   )

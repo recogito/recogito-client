@@ -1,5 +1,5 @@
 import { DocumentMetadata } from '@components/AnnotationDesktop/DocumentMetadata';
-import { Faders, ListBullets } from '@phosphor-icons/react';
+import { FadersIcon, ListBulletsIcon } from '@phosphor-icons/react';
 import { animated, easings, useTransition } from '@react-spring/web';
 import type { PresentUser } from '@annotorious/react';
 import { FilterPanel } from '@components/AnnotationDesktop/FilterPanel';
@@ -60,7 +60,7 @@ export const LeftDrawer = (props: LeftDrawerProps) => {
                     onClick={() => setTab('FILTERS')}
                     aria-label={t('open or close the filters tab', { ns: 'a11y' })}
                   >
-                    <Faders size={18} /> {t('Filters', { ns: 'annotation-common' })}
+                    <FadersIcon size={18} /> {t('Filters', { ns: 'annotation-common' })}
                   </button>
                 </li>
 
@@ -69,7 +69,7 @@ export const LeftDrawer = (props: LeftDrawerProps) => {
                     onClick={() => setTab('METADATA')}
                     aria-label={t('open or close the metadata tab', { ns: 'a11y' })}
                   >
-                    <ListBullets size={18} /> {t('Metadata', { ns: 'annotation-common' })}
+                    <ListBulletsIcon size={18} /> {t('Metadata', { ns: 'annotation-common' })}
                   </button>
                 </li>
               </ul>

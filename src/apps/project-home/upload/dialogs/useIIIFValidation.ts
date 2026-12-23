@@ -36,75 +36,76 @@ interface ValidationResult {
 
 }
 
-export const validateIIIF = (url: string, locale: string): Promise<ValidationResult> => {
-  if (isValidHTTPSURL(url)) {
-    return fetch(url)
-      .then((response) => response.json())
-      .then(data => {
-          try {
-            const parsed = Cozy.parse(data, url);
-
-            if (parsed.type === 'iiif-image') {
-              // Image API v1/2/3
-              return {
-                isValid: true,
-                result: {
-                  type: 'image',
-                  majorVersion:
-                    'majorVersion' in parsed.resource ? parsed.resource.majorVersion : 0
-                }
-              } as ValidationResult;
-            } else if (parsed.type === 'manifest') {
-              // Presentation API v1/2/3
-              const label = parsed.resource.getLabel(locale);
-              return {
-                isValid: true,
-                result: {
-                  type: 'manifest',
-                  majorVersion: parsed.resource.majorVersion,
-                  label
-                }
-              } as ValidationResult;
-            } else if (parsed.type === 'collection') {
-              // Collection manifest... unsupported!
-              return {
-                isValid: false,
-                result: {
-                  type: 'collection',
-                  majorVersion: parsed.resource.majorVersion
-                },
-                error: 'unsupported_manifest_type'
-              } as ValidationResult;
-            } else {
-              return {
-                isValid: false,
-                error: 'invalid_manifest'
-              } as ValidationResult;
-            }
-          } catch (error) {
-            // Exception during parse - return the error
-            console.error(error);
-            return {
-              isValid: false,
-              error: 'invalid_manifest'
-            } as ValidationResult;
-          }
-        })
-        .catch(error => {
-          console.error(error);
-
-          // HTTP fetch or connection error
-          return {
-            isValid: false,
-            error: 'fetch_error'
-          };
-        });
-  } else {
-    return Promise.resolve({
+export const validateIIIF = async (url: string, locale: string): Promise<ValidationResult> => {
+  if (!isValidHTTPSURL(url)) {
+    return {
       isValid: false,
       error: url.startsWith('https') ? 'invalid_url' : 'not_https'
-    });
-  } 
+    };
+  }
+
+  let data: any;
+
+  try {
+    const response = await fetch(url);
+    data = await response.json();
+  } catch (error) {
+    // HTTP fetch or connection error
+    console.error(error);
+    return {
+      isValid: false,
+      error: 'fetch_error'
+    };
+  }
+
+  try {
+    const parsed = Cozy.parse(data, url);
+
+    if (parsed.type === 'iiif-image') {
+      // Image API v1/2/3
+      return {
+        isValid: true,
+        result: {
+          type: 'image',
+          majorVersion:
+            'majorVersion' in parsed.resource ? parsed.resource.majorVersion : 0
+        }
+      };
+    } else if (parsed.type === 'manifest') {
+      // Presentation API v1/2/3
+      const label = parsed.resource.getLabel(locale);
+      return {
+        isValid: true,
+        result: {
+          type: 'manifest',
+          majorVersion: parsed.resource.majorVersion,
+          label
+        }
+      };
+    } else if (parsed.type === 'collection') {
+      // Collection manifest... unsupported!
+      return {
+        isValid: false,
+        result: {
+          type: 'collection',
+          majorVersion: parsed.resource.majorVersion
+        },
+        error: 'unsupported_manifest_type'
+      };
+    } else {
+      return {
+        isValid: false,
+        error: 'invalid_manifest'
+      };
+    }
+  } catch (error) {
+    // Exception during parse - return the error
+    console.error(error);
+    return {
+      isValid: false,
+      error: 'invalid_manifest'
+    };
+  }
 }
 
 export const useIIIFValidation = (url: string, locale: string) => {

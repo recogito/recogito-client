@@ -1,4 +1,4 @@
-import { Check, Warning, X } from '@phosphor-icons/react';
+import { CheckIcon, WarningIcon, XIcon } from '@phosphor-icons/react';
 import type { AssignmentSpec } from '../AssignmentSpec';
 import { useTranslation } from 'react-i18next';
 
@@ -39,24 +39,24 @@ export const Verify = (props: VerifyProps) => {
           <ol>
             {!name ? (
               <li className='invalid'>
-                <X size={16} weight='bold' />{' '}
+                <XIcon size={16} weight='bold' />{' '}
                 {t('Unnamed assignment.', { ns: 'project-assignments' })}
               </li>
             ) : (
               <li className='valid'>
-                <Check size={16} weight='bold' />{' '}
+                <CheckIcon size={16} weight='bold' />{' '}
                 {t('Name:', { ns: 'project-assignments' })} {name}
               </li>
             )}
 
             {documents.length === 0 ? (
               <li className='invalid'>
-                <X size={16} weight='bold' />{' '}
+                <XIcon size={16} weight='bold' />{' '}
                 {t('No documents.', { ns: 'project-assignments' })}
               </li>
             ) : (
               <li className='valid'>
-                <Check size={16} weight='bold' />{' '}
+                <CheckIcon size={16} weight='bold' />{' '}
                 {t('documentsCount', {
                   ns: 'project-assignments',
                   count: documents.length,
@@ -73,14 +73,14 @@ export const Verify = (props: VerifyProps) => {
             >
               {team.length === 0 && !props.assignment.assign_all_members ? (
                 <>
-                  <Warning size={16} weight='bold' />
+                  <WarningIcon size={16} weight='bold' />
                   {t('You have not added any team members.', {
                     ns: 'project-assignments',
                   })}
                 </>
               ) : (
                 <>
-                  <Check size={16} weight='bold' />{' '}
+                  <CheckIcon size={16} weight='bold' />{' '}
                   {props.assignment.assign_all_members
                     ? t(
                         'All current and future team members will be added to the assignment.',
@@ -96,12 +96,12 @@ export const Verify = (props: VerifyProps) => {
 
             {description ? (
               <li className='valid'>
-                <Check size={16} weight='bold' />{' '}
+                <CheckIcon size={16} weight='bold' />{' '}
                 {t('Instructions provided.', { ns: 'project-assignments' })}
               </li>
             ) : (
               <li className='warning'>
-                <Warning size={16} weight='bold' />{' '}
+                <WarningIcon size={16} weight='bold' />{' '}
                 {t('Please consider adding instructions.', {
                   ns: 'project-assignments',
                 })}

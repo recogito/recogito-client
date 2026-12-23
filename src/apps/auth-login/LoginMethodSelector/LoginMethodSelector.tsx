@@ -1,6 +1,6 @@
 import { type ReactNode, forwardRef } from 'react';
 import * as Select from '@radix-ui/react-select';
-import { CaretDown, Check } from '@phosphor-icons/react';
+import { CaretDownIcon, CheckIcon } from '@phosphor-icons/react';
 import type { LoginMethod } from 'src/Types';
 import { useTranslation } from 'react-i18next';
 import './LoginMethodSelector.css';
@@ -25,7 +25,7 @@ const SelectItem = forwardRef<HTMLDivElement, SelectItemProps>(
   (props, forwardedRef) => (
     <Select.Item className='select-item' {...props} ref={forwardedRef}>
       <Select.ItemIndicator className='select-item-indicator-login-method'>
-        <Check />
+        <CheckIcon />
       </Select.ItemIndicator>
       <Select.ItemText className='select-item-text-login-method'>
         {props.children}
@@ -53,7 +53,7 @@ export const LoginMethodSelector = (props: LoginMethodSelectorProps) => {
       <Select.Trigger className='select-trigger' aria-label={t('Login method', { ns: 'auth-login' })}>
         <Select.Value placeholder={t('Sign In', { ns: 'auth-login' })} />
         <Select.Icon className='select-icon'>
-          <CaretDown />
+          <CaretDownIcon />
         </Select.Icon>
       </Select.Trigger>
 

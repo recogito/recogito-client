@@ -1,5 +1,5 @@
 import * as ToggleGroup from '@radix-ui/react-toggle-group';
-import { SquaresFour, ListBullets } from '@phosphor-icons/react';
+import { SquaresFourIcon, ListBulletsIcon } from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
 
 import './ToggleDisplay.css';
@@ -34,7 +34,7 @@ export const ToggleDisplay = (props: ToggleDisplayProps) => {
         value='cards'
         aria-label={t('arrange projects as cards', { ns: 'a11y' })}
       >
-        <SquaresFour size={16} />
+        <SquaresFourIcon size={16} />
       </ToggleGroup.Item>
 
       <ToggleGroup.Item
@@ -42,7 +42,7 @@ export const ToggleDisplay = (props: ToggleDisplayProps) => {
         value='rows'
         aria-label={t('arrange-projects as list', { ns: 'a11y' })}
       >
-        <ListBullets size={16} />
+        <ListBulletsIcon size={16} />
       </ToggleGroup.Item>
     </ToggleGroup.Root>
   );

@@ -13,7 +13,7 @@ export const behaviors = {
   tei: {
 
     desc: (elem: Element) => {
-      // @ts-ignore
+      // @ts-expect-error
       elem.hidden = true;
     },
 

@@ -1,6 +1,6 @@
-import { type FormEvent, useState } from 'react';
+import { type SubmitEvent, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
-import { Check, WarningOctagon } from '@phosphor-icons/react';
+import { CheckIcon, WarningOctagonIcon } from '@phosphor-icons/react';
 import { Button } from '@components/Button';
 import { Spinner } from '@components/Spinner';
 import { useIIIFValidation } from './useIIIFValidation';
@@ -41,7 +41,7 @@ export const IIIFDialog = (props: IIIFDialogProps) => {
     result 
   } = useIIIFValidation(value, i18n.language);
 
-  const onSubmit = (evt: FormEvent) => {
+  const onSubmit = (evt: SubmitEvent) => {
     evt.preventDefault();
 
     if (value && isValid) {
@@ -77,13 +77,13 @@ export const IIIFDialog = (props: IIIFDialogProps) => {
                 </p>
               ) : lastError && value ? (
                 <p className="message invalid">
-                  <WarningOctagon 
+                  <WarningOctagonIcon 
                     className="icon text-bottom" 
                     size={18} weight="fill" /> {t(lastError, { ns: 'project-home' })}
                 </p>
               ) : value && result && (
                 <p className="message valid">
-                  <Check 
+                  <CheckIcon 
                     className="icon text-bottom" 
                     size={18} /> 
                     

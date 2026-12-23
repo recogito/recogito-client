@@ -12,7 +12,7 @@ import {
   SortableContext,
   rectSortingStrategy,
 } from '@dnd-kit/sortable';
-import { DownloadSimple, Plus } from '@phosphor-icons/react';
+import { DownloadSimpleIcon, PlusIcon } from '@phosphor-icons/react';
 import { DocumentCard } from '@components/DocumentCard';
 import {
   UploadActions,
@@ -211,7 +211,7 @@ export const DocumentsView = (props: DocumentsViewProps) => {
         updateDocumentsSort(supabase, props.project.id, newDocumentIds).then(
           ({ error }) => {
             if (error) {
-              console.log(error);
+              console.error(error);
             }
           }
         );
@@ -258,7 +258,6 @@ export const DocumentsView = (props: DocumentsViewProps) => {
 
   const { addDocumentIds } = useDocumentList(
     props.project.id,
-    defaultContext?.id,
     (documents) => props.setDocuments([...props.documents, ...documents])
   );
 
@@ -485,7 +484,7 @@ export const DocumentsView = (props: DocumentsViewProps) => {
                 className='button'
                 tabIndex={0}
               >
-                <DownloadSimple size={20} />
+                <DownloadSimpleIcon size={20} />
                 <span>{t('Export Annotations', { ns: 'common' })}</span>
               </a>
               <button
@@ -493,7 +492,7 @@ export const DocumentsView = (props: DocumentsViewProps) => {
                 onClick={onAddDocument}
                 tabIndex={0}
               >
-                <Plus size={20} /> <span>{t('Add Document', { ns: 'project-home' })}</span>
+                <PlusIcon size={20} /> <span>{t('Add Document', { ns: 'project-home' })}</span>
               </button>
             </div>
           )}

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { WarningOctagon } from '@phosphor-icons/react';
+import { WarningOctagonIcon } from '@phosphor-icons/react';
 import { Button } from '@components/Button';
 import { TextInput } from '@components/TextInput';
 import { supabase } from '@backend/supabaseBrowserClient';
@@ -67,7 +67,7 @@ export const StateLoginForm = () => {
 
         {error && (
           <p className='error'>
-            <WarningOctagon
+            <WarningOctagonIcon
               className='icon text-bottom'
               size={18}
               weight='fill'

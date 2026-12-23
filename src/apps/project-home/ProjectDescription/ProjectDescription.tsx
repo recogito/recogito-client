@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Check, PlusCircle, TrashSimple, X } from '@phosphor-icons/react';
+import { CheckIcon, PlusCircleIcon, TrashSimpleIcon, XIcon } from '@phosphor-icons/react';
 import type { PostgrestError } from '@supabase/supabase-js';
 import TextareaAutosize from 'react-textarea-autosize';
 import { updateProject } from '@backend/crud';
@@ -92,21 +92,21 @@ export const ProjectDescription = (props: ProjectDescriptionProps) => {
               className="unstyled flat tiny"
               disabled={saveState === 'saving'}
               onClick={onSave}>
-              <Check size={16} weight="bold" /> <span>{t('Save', { ns: 'common' })}</span>
+              <CheckIcon size={16} weight="bold" /> <span>{t('Save', { ns: 'common' })}</span>
             </button>
 
             <button 
               className="unstyled flat tiny"
               disabled={saveState === 'saving'}
               onClick={onCancel}>
-              <X size={16} weight="bold" /> <span>{t('Cancel', { ns: 'common' })}</span>
+              <XIcon size={16} weight="bold" /> <span>{t('Cancel', { ns: 'common' })}</span>
             </button>
 
             <button 
               className="unstyled flat tiny"
               disabled={saveState === 'saving' || !value}
               onClick={onClear}>
-              <TrashSimple size={16} weight="bold" /> <span>{t('Clear', { ns: 'project-home' })}</span>
+              <TrashSimpleIcon size={16} weight="bold" /> <span>{t('Clear', { ns: 'project-home' })}</span>
             </button>
           </div>
         </>
@@ -123,7 +123,7 @@ export const ProjectDescription = (props: ProjectDescriptionProps) => {
         </p>
       ) : props.editable && (
         <button className="minimal" onClick={() => setEditable(true)}>
-          <PlusCircle size={16} /> <span>{t('Add a project description', { ns: 'project-home' })}</span>
+          <PlusCircleIcon size={16} /> <span>{t('Add a project description', { ns: 'project-home' })}</span>
         </button>
       )}
     </div>

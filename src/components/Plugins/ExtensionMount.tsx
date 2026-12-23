@@ -50,6 +50,8 @@ export const ExtensionMount = <T extends ExtensionMountProps = ExtensionMountPro
   return Component ? (
     <ExtensionErrorBoundary>
       <Suspense fallback={fallback}>
+        {/* Not created during render */}
+        {/* eslint-disable-next-line react-hooks/static-components */}
         <Component 
           {...rest} 
           extension={extension} 

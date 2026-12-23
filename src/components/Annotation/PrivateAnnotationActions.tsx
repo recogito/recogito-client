@@ -1,10 +1,10 @@
 import * as Dropdown from '@radix-ui/react-dropdown-menu';
 import {
-  DotsThree,
-  LinkSimple,
-  Pencil,
-  Trash,
-  UsersThree,
+  DotsThreeIcon,
+  LinkSimpleIcon,
+  PencilIcon,
+  TrashIcon,
+  UsersThreeIcon,
 } from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
 
@@ -42,14 +42,14 @@ export const PrivateAnnotationActions = (
           className='comment-actions unstyled icon-only'
           aria-label={t('annotation action menu', { ns: 'a11y' })}
         >
-          <DotsThree size={20} weight='bold' />
+          <DotsThreeIcon size={20} weight='bold' />
         </button>
       </Dropdown.Trigger>
 
       <Dropdown.Content asChild sideOffset={5} align='start' onClick={onClick}>
         <div className='dropdown-content no-icons'>
           <Dropdown.Item className='dropdown-item' onSelect={props.onCopyLink}>
-            <LinkSimple size={16} />
+            <LinkSimpleIcon size={16} />
             <span>{t('Copy link to annotation', { ns: 'annotation-common' })}</span>
           </Dropdown.Item>
 
@@ -57,7 +57,7 @@ export const PrivateAnnotationActions = (
             className='dropdown-item'
             onSelect={props.onEditSection}
           >
-            <Pencil size={16} />
+            <PencilIcon size={16} />
             {props.isFirst ? (
               <span>{t('Edit annotation', { ns: 'annotation-common' })}</span>
             ) : (
@@ -71,7 +71,7 @@ export const PrivateAnnotationActions = (
                 className='dropdown-item'
                 onSelect={props.onMakePublic}
               >
-                <UsersThree size={16} />{' '}
+                <UsersThreeIcon size={16} />{' '}
                 <span>{t('Make annotation public', { ns: 'annotation-common' })}</span>
               </Dropdown.Item>
 
@@ -79,7 +79,7 @@ export const PrivateAnnotationActions = (
                 className='dropdown-item'
                 onSelect={props.onDeleteAnnotation}
               >
-                <Trash size={16} /> <span>
+                <TrashIcon size={16} /> <span>
                   {props.isNote
                     ? t('Delete note', { ns: 'annotation-common' })
                     : t('Delete annotation', { ns: 'annotation-common' })}
@@ -91,7 +91,7 @@ export const PrivateAnnotationActions = (
               className='dropdown-item'
               onSelect={props.onDeleteSection}
             >
-              <Trash size={16} /> <span>{t('Delete reply', { ns: 'annotation-common' })}</span>
+              <TrashIcon size={16} /> <span>{t('Delete reply', { ns: 'annotation-common' })}</span>
             </Dropdown.Item>
           )}
         </div>

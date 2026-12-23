@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { Stack } from '@phosphor-icons/react';
+import { StackIcon } from '@phosphor-icons/react';
 import * as Tooltip from '@radix-ui/react-tooltip';
 import { useTranslation } from 'react-i18next';
 
@@ -25,7 +25,7 @@ export const LayerIcon = (props: LayerIconProps) => {
       <Tooltip.Root delayDuration={100}>
         <Tooltip.Trigger asChild>
           <div className="unstyled layer-icon" role="img" aria-label={label}>
-            <Stack size={16} />
+            <StackIcon size={16} />
           </div>
         </Tooltip.Trigger>
 

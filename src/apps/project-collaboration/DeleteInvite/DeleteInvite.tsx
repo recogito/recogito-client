@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
-import { Trash, X } from '@phosphor-icons/react';
+import { TrashIcon, XIcon } from '@phosphor-icons/react';
 import { Button } from '@components/Button';
 import type { Invitation } from 'src/Types';
 import { deleteInvitation } from '@backend/crud';
@@ -49,7 +49,7 @@ export const DeleteInvite = (props: DeleteInviteProps) => {
           className='unstyled icon-only'
           aria-label={t('delete this unaccepted invitation', { ns: 'a11y' })}
         >
-          <Trash size={16} />
+          <TrashIcon size={16} />
         </button>
       </Dialog.Trigger>
 
@@ -68,7 +68,7 @@ export const DeleteInvite = (props: DeleteInviteProps) => {
               <Button busy={busy} className='danger' onClick={onDelete}>
                 {
                   <>
-                    <Trash size={16} />
+                    <TrashIcon size={16} />
                     <span>{t('Delete', { ns: 'common' })}</span>
                   </>
                 }
@@ -84,7 +84,7 @@ export const DeleteInvite = (props: DeleteInviteProps) => {
                 className='unstyled icon-only dialog-close'
                 aria-label={t('Close', { ns: 'common' })}
               >
-                <X />
+                <XIcon />
               </button>
             </Dialog.Close>
           </DialogContent>

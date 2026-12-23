@@ -6,7 +6,7 @@ import { TagDefinitionDialog } from '@components/TagDefinitionDialog';
 import * as Dropdown from '@radix-ui/react-dropdown-menu';
 import { TagContext } from '@components/TagContext';
 import { useCallback, useContext, useState } from 'react';
-import { CaretDown, PencilSimple, Plus, Trash } from '@phosphor-icons/react';
+import { CaretDownIcon, PencilSimpleIcon, PlusIcon, TrashIcon } from '@phosphor-icons/react';
 import { supabase } from '@backend/supabaseBrowserClient';
 import { CreateProjectDialog } from '@components/CreateProjectDialog';
 import { HeaderSearchAction } from '@components/Search';
@@ -225,7 +225,7 @@ export const Header = (props: HeaderProps) => {
               <Dropdown.Root>
                 <Dropdown.Trigger asChild>
                   <button className='icon-only unstyled'>
-                    <CaretDown size={16} />
+                    <CaretDownIcon size={16} />
                   </button>
                 </Dropdown.Trigger>
 
@@ -235,12 +235,12 @@ export const Header = (props: HeaderProps) => {
                       className='dropdown-item'
                       onSelect={() => setTagDefinitionOpen(true)}
                     >
-                      <PencilSimple size={16} />
+                      <PencilSimpleIcon size={16} />
                       {t('Rename group', { ns: 'dashboard-projects' })}
                     </Dropdown.Item>
                     <ConfirmedAction.Trigger>
                       <Dropdown.Item className='dropdown-item'>
-                        <Trash className='destructive' size={16} />
+                        <TrashIcon className='destructive' size={16} />
                         {t('Delete group', { ns: 'dashboard-projects' })}
                       </Dropdown.Item>
                     </ConfirmedAction.Trigger>
@@ -254,7 +254,7 @@ export const Header = (props: HeaderProps) => {
                 cancelLabel={t('Cancel', { ns: 'common' })}
                 confirmLabel={
                   <>
-                    <Trash size={16} /> <span>{t('Delete group', { ns: 'dashboard-projects' })}</span>
+                    <TrashIcon size={16} /> <span>{t('Delete group', { ns: 'dashboard-projects' })}</span>
                   </>
                 }
                 onConfirm={onDeleteGroup}
@@ -293,9 +293,9 @@ export const Header = (props: HeaderProps) => {
               <Dropdown.Root>
                 <Dropdown.Trigger asChild>
                   <button className='new-project primary sm flat'>
-                    <Plus size={16} weight='bold' />
+                    <PlusIcon size={16} weight='bold' />
                     <span>{t('Add Project', { ns: 'dashboard-projects' })}</span>
-                    <CaretDown size={16} />
+                    <CaretDownIcon size={16} />
                   </button>
                 </Dropdown.Trigger>
 
@@ -328,9 +328,9 @@ export const Header = (props: HeaderProps) => {
               <Dropdown.Root>
                 <Dropdown.Trigger asChild>
                   <button className='new-project primary sm flat'>
-                    <Plus size={16} weight='bold' />
+                    <PlusIcon size={16} weight='bold' />
                     <span>{t('New Project', { ns: 'dashboard-projects' })}</span>
-                    <CaretDown size={16} />
+                    <CaretDownIcon size={16} />
                   </button>
                 </Dropdown.Trigger>
 
@@ -363,7 +363,7 @@ export const Header = (props: HeaderProps) => {
                   className='new-project primary sm flat'
                   onClick={onCreateProject}
                 >
-                  <Plus size={16} weight='bold' />
+                  <PlusIcon size={16} weight='bold' />
                   <span>{t('New Project', { ns: 'dashboard-projects' })}</span>
                 </Button>
               )}

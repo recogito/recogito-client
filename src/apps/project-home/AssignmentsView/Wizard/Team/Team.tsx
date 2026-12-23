@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import {
-  CaretDown,
-  CaretUp,
-  CaretUpDown,
-  Check,
-  CheckSquare,
-  Square,
+  CaretDownIcon,
+  CaretUpIcon,
+  CaretUpDownIcon,
+  CheckIcon,
+  CheckSquareIcon,
+  SquareIcon,
 } from '@phosphor-icons/react';
 import * as Checkbox from '@radix-ui/react-checkbox';
 import { AnonymousTooltip } from '@components/AnonymousTooltip';
@@ -131,12 +131,12 @@ export const Team = (props: TeamProps) => {
   const sortIcon = (field: string) =>
     sorting?.field === field ? (
       sorting.ascending ? (
-        <CaretDown size={12} weight='bold' />
+        <CaretDownIcon size={12} weight='bold' />
       ) : (
-        <CaretUp size={12} weight='bold' />
+        <CaretUpIcon size={12} weight='bold' />
       )
     ) : (
-      <CaretUpDown size={12} />
+      <CaretUpDownIcon size={12} />
     );
 
   const isMe = (member: Member) => member.user.id === props.me.id;
@@ -192,12 +192,12 @@ export const Team = (props: TeamProps) => {
                           onCheckedChange={toggleAll}
                         >
                           <Checkbox.Indicator>
-                            <CheckSquare size={20} weight='fill' />
+                            <CheckSquareIcon size={20} weight='fill' />
                           </Checkbox.Indicator>
 
                           {!isAllSelected && (
                             <span>
-                              <Square size={20} />
+                              <SquareIcon size={20} />
                             </span>
                           )}
                         </Checkbox.Root>
@@ -232,13 +232,13 @@ export const Team = (props: TeamProps) => {
                             }
                           >
                             <Checkbox.Indicator>
-                              <CheckSquare size={20} weight='fill' />
+                              <CheckSquareIcon size={20} weight='fill' />
                             </Checkbox.Indicator>
 
                             {!selected.includes(member.id) &&
                               !member.isAdmin && (
                                 <span>
-                                  <Square size={20} />
+                                  <SquareIcon size={20} />
                                 </span>
                               )}
                           </Checkbox.Root>
@@ -269,7 +269,7 @@ export const Team = (props: TeamProps) => {
                   </tbody>
                 </table>
                 <p className={selected.length === 0 ? 'hint check' : 'hint ok'}>
-                  <Check size={16} />{' '}
+                  <CheckIcon size={16} />{' '}
                   {t('selectedTeamMembers', {
                     ns: 'project-assignments',
                     count: selected.length,

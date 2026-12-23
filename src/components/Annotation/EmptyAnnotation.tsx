@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight } from '@phosphor-icons/react';
+import { ArrowRightIcon } from '@phosphor-icons/react';
 import { v4 as uuidv4 } from 'uuid';
 import type { Delta } from 'quill/core';
 import type { AnnotationBody, PresentUser, User } from '@annotorious/react';
@@ -167,7 +167,7 @@ export const EmptyAnnotation = (props: EmptyAnnotationProps) => {
             onClick={onSave}
             aria-label={t('save annotation', { ns: 'a11y' })}
           >
-            <ArrowRight size={20} />
+            <ArrowRightIcon size={20} />
           </button>
         </div>
       </QuillEditorRoot>

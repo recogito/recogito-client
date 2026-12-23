@@ -1,5 +1,5 @@
 import type { JoinRequest } from 'src/Types';
-import { Users, Gear, Lock } from '@phosphor-icons/react';
+import { UsersIcon, GearIcon, LockIcon } from '@phosphor-icons/react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -47,7 +47,7 @@ export const ProjectHeader = (props: ProjectHeaderProps) => {
           <h1>{props.name}</h1>
           {props.isLocked && (
             <div className='project-header-locked'>
-              <Lock size={16} />
+              <LockIcon size={16} />
               <div className='text-body-small'>{t('Locked', { ns: 'common' })}</div>
             </div>
           )}
@@ -58,7 +58,7 @@ export const ProjectHeader = (props: ProjectHeaderProps) => {
               className='project-header-button'
               onClick={props.onGotoUsers}
             >
-              <Users color='black' size={20} />
+              <UsersIcon color='black' size={20} />
               <div className='project-header-button-text'>{t('Users', { ns: 'common' })}</div>
               {Boolean(requestCount > 0) && !props.isOpenJoin && (
                 <div className='project-header-pip'>{requestCount}</div>
@@ -68,7 +68,7 @@ export const ProjectHeader = (props: ProjectHeaderProps) => {
               className='project-header-button'
               onClick={props.onGotoSettings}
             >
-              <Gear color='black' size={20} />
+              <GearIcon color='black' size={20} />
               <div className='project-header-button-text'>{t('Settings', { ns: 'project-sidebar' })}</div>
             </button>
           </div>

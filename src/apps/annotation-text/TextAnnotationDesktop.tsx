@@ -42,7 +42,7 @@ import '@recogito/text-annotator-plugin-awareness/awareness-plugin.css';
 export const TextAnnotationDesktop = (props: TextAnnotationProps) => {
   const [document, setDocument] = useState<DocumentWithContext>(props.document);
 
-  // @ts-ignore
+  // @ts-expect-error
   const isLocked = document.project_is_locked;
 
   const contentType = document.content_type;
@@ -152,7 +152,7 @@ export const TextAnnotationDesktop = (props: TextAnnotationProps) => {
         fill: state?.selected ? '#000000' : undefined,
         fillOpacity: state?.selected ? 0.08 : 0,
         underlineStyle: 'solid',
-        underlineColor: '#000000' as Color,
+        underlineColor: '#000000',
         underlineOffset: (z || 0) * 3,
         underlineThickness: 2,
       } as HighlightStyle);

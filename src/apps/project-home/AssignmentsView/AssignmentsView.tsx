@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Plus } from '@phosphor-icons/react';
+import { PlusIcon } from '@phosphor-icons/react';
 import { archiveAssignment, getAssignment } from '@backend/helpers';
 import type { AvailableLayers } from '@backend/Types';
 import { supabase } from '@backend/supabaseBrowserClient';
@@ -79,11 +79,10 @@ export const AssignmentsView = (props: AssignmentsViewProps) => {
     const isUpdate = props.assignments?.find(
       (a: Context) => a.id === assignment.id
     );
-    // @ts-ignore
     props.setAssignments(
-      // @ts-ignore
+      // @ts-expect-error
       isUpdate
-        ? props.assignments!.map((a: Context) =>
+        ? props.assignments.map((a: Context) =>
             a.id === assignment.id ? assignment : a
           )
         : [...(props.assignments || []), assignment]
@@ -91,7 +90,7 @@ export const AssignmentsView = (props: AssignmentsViewProps) => {
   };
 
   const onEditAssignment = (assignment: Context) =>
-    getAssignment(supabase, assignment.id as string).then(({ data, error }) => {
+    getAssignment(supabase, assignment.id).then(({ data, error }) => {
       if (error || !data) {
         props.setToast({
           title: t('Something went wrong', { ns: 'common' }),
@@ -105,12 +104,12 @@ export const AssignmentsView = (props: AssignmentsViewProps) => {
     });
 
   const onDeleteAssignment = (assignment: Context) => {
-    archiveAssignment(supabase, assignment.id as string).then((data) => {
+    archiveAssignment(supabase, assignment.id).then((data) => {
       if (!data) {
         // Roll back
         props.setAssignments([
           ...(props.assignments || []),
-          assignment as Context,
+          assignment,
         ]);
 
         props.setToast({
@@ -144,7 +143,7 @@ export const AssignmentsView = (props: AssignmentsViewProps) => {
               className='primary'
               onClick={() => setEditing(NEW_ASSIGNMENT)}
             >
-              <Plus size={20} /> <span>{t('Add Assignment', { ns: 'project-assignments' })}</span>
+              <PlusIcon size={20} /> <span>{t('Add Assignment', { ns: 'project-assignments' })}</span>
             </Button>
 
             {editing && (
@@ -168,7 +167,7 @@ export const AssignmentsView = (props: AssignmentsViewProps) => {
             <AssignmentsList
               assignments={props.assignments}
               projectId={project.id}
-              currentAssignment={currentAssignment.id as string}
+              currentAssignment={currentAssignment.id}
               onAssignmentSelect={handleAssignmentSelected}
               setAssignments={props.setAssignments}
               isAdmin={props.isAdmin}

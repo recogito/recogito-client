@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import * as Popover from '@radix-ui/react-popover';
-import { Bell, X } from '@phosphor-icons/react';
+import { BellIcon, XIcon } from '@phosphor-icons/react';
 import type {
   ExtendedProjectData,
   Invitation,
@@ -100,7 +100,7 @@ export const Notifications = (props: NotificationsProps) => {
             aria-label={t('Show notifications', { ns: 'common' })}
             disabled={false}
           >
-            <Bell size={18} />
+            <BellIcon size={18} />
 
             {Boolean(count) && <div className='pip'>{count}</div>}
           </button>
@@ -122,7 +122,7 @@ export const Notifications = (props: NotificationsProps) => {
                   className='unstyled icon-only popover-close'
                   aria-label={t('Close', { ns: 'common' })}
                 >
-                  <X size={16} />
+                  <XIcon size={16} />
                 </Close>
               </header>
 

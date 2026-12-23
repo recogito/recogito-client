@@ -130,7 +130,7 @@ const JobsManagement = (props: Props) => {
     <div className='jobs-management'>
       <ToastProvider>
         <TopBar
-          onError={(error) => console.log(error)}
+          onError={(error) => console.error(error)}
           me={props.me}
         />
         <div className='jobs-management-header'>

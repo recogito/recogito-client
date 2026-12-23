@@ -74,7 +74,7 @@ const parseBody = (body?: AnnotationBody): Delta | undefined =>
   body?.value
     ? body.value.length > 0 && body.value.charAt(0) === '{'
       ? JSON.parse(body.value)
-      : new Delta().insert(body!.value || '')
+      : new Delta().insert(body.value || '')
     : undefined;
 
 export const AnnotationCardSection = (props: AnnotationCardSectionProps) => {

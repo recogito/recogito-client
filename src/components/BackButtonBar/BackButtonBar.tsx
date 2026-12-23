@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowLeft, CaretRight } from '@phosphor-icons/react';
+import { ArrowLeftIcon, CaretRightIcon } from '@phosphor-icons/react';
 import { LoadingOverlay } from '@components/LoadingOverlay';
 
 import './BackButtonBar.css';
@@ -26,7 +26,7 @@ export const BackButtonBar = (props: BackButtonBarProps) => {
           window.location.href = `/${i18n.language}/projects`;
         }}
         >
-          <ArrowLeft size={18} />
+          <ArrowLeftIcon size={18} />
           {t('Back to Projects', { ns: 'common' })}
         </div>
 
@@ -44,7 +44,7 @@ export const BackButtonBar = (props: BackButtonBarProps) => {
                 </div>
                 {idx < props.crumbs!.length - 1 &&
                   <div className="back-button-bar-right-carat">
-                    <CaretRight size={18} />
+                    <CaretRightIcon size={18} />
                   </div>
                 }
               </div>

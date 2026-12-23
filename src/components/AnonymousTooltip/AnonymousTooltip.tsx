@@ -1,4 +1,4 @@
-import { Info } from '@phosphor-icons/react';
+import { InfoIcon } from '@phosphor-icons/react';
 import * as Popover from '@radix-ui/react-popover';
 import { useTranslation } from 'react-i18next';
 
@@ -14,7 +14,7 @@ export const AnonymousTooltip = () => {
         <button 
           className="unstyled icon-only"
           disabled={false}>
-          <Info size={16} weight="fill" />
+          <InfoIcon size={16} weight="fill" />
         </button>
       </Trigger>
 

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { WarningOctagon } from '@phosphor-icons/react';
+import { WarningOctagonIcon } from '@phosphor-icons/react';
 import { supabase } from '@backend/supabaseBrowserClient';
 import { Button } from '@components/Button';
 import { TextInput } from '@components/TextInput';
@@ -84,7 +84,7 @@ const ForgotPassword = () => {
 
             {error && (
               <p className='error'>
-                <WarningOctagon
+                <WarningOctagonIcon
                   className='icon text-bottom'
                   size={18}
                   weight='fill'

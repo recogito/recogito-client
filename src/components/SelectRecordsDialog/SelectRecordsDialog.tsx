@@ -1,5 +1,5 @@
 import { Button } from '@components/Button';
-import { CheckSquare, MagnifyingGlass, Square, X } from '@phosphor-icons/react';
+import { CheckSquareIcon, MagnifyingGlassIcon, SquareIcon, XIcon } from '@phosphor-icons/react';
 import * as Checkbox from '@radix-ui/react-checkbox';
 import * as Dialog from '@radix-ui/react-dialog';
 import * as VisuallyHidden from '@radix-ui/react-visually-hidden';
@@ -121,13 +121,13 @@ export const SelectRecordsDialog = (props: Props) => {
                     placeholder={t('Search', { ns: 'common' })}
                     value={query}
                   />
-                  <MagnifyingGlass className='search-icon' size={16} />
+                  <MagnifyingGlassIcon className='search-icon' size={16} />
                   {query && query.length && (
                     <button
                       className='search-clear unstyled'
                       onClick={() => setQuery('')}
                     >
-                      <X size={16} />
+                      <XIcon size={16} />
                     </button>
                   )}
                 </div>
@@ -158,12 +158,12 @@ export const SelectRecordsDialog = (props: Props) => {
                             onCheckedChange={() => toggleSelected(record.id)}
                           >
                             <Checkbox.Indicator>
-                              <CheckSquare size={20} weight='fill' />
+                              <CheckSquareIcon size={20} weight='fill' />
                             </Checkbox.Indicator>
 
                             {!isSelected(record.id) && (
                               <span>
-                                <Square size={20} />
+                                <SquareIcon size={20} />
                               </span>
                             )}
                           </Checkbox.Root>

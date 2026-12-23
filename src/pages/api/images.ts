@@ -33,7 +33,6 @@ export const POST: APIRoute = async ({ cookies, request }) => {
   formData.append('resource[project_id]', IIIF_PROJECT_ID);
   formData.append('resource[content]', file);
 
-  // console.log('Calling IIIF fetch');
   return fetch(IIIF_URL, {
     headers: {
       'X-API-KEY': IIIF_KEY,

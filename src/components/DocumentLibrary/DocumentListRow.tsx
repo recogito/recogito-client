@@ -46,7 +46,7 @@ export const DocumentListRow = ({
         {rowDocs.map((doc) => (
           <div key={doc.id} style={{ width: CARD_WIDTH }}>
             <DocumentCard
-              document={doc as LibraryDocument}
+              document={doc}
               className={classNames({
                 selected: props.selectedIds.includes(doc.id),
                 disabled: props.disabledIds.includes(doc.id),

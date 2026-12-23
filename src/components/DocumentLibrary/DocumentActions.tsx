@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import {
-  DotsThreeVertical,
-  PencilSimple,
-  Trash,
-  Eye,
-  EyeSlash,
+  DotsThreeVerticalIcon,
+  PencilSimpleIcon,
+  TrashIcon,
+  EyeIcon,
+  EyeSlashIcon,
 } from '@phosphor-icons/react';
 import * as Dropdown from '@radix-ui/react-dropdown-menu';
 import { ConfirmDeleteDialog } from './ConfirmDeleteDialog';
@@ -45,7 +45,7 @@ export const DocumentActions = (props: DocumentActionsProps) => {
       <Root>
         <Trigger asChild>
           <button className='unstyled icon-only'>
-            <DotsThreeVertical weight='bold' size={20} color='black' />
+            <DotsThreeVerticalIcon weight='bold' size={20} color='black' />
           </button>
         </Trigger>
 
@@ -58,7 +58,7 @@ export const DocumentActions = (props: DocumentActionsProps) => {
             {props.allowEditMetadata ? (
               <>
                 <Item className='dropdown-item' onSelect={props.onOpenMetadata}>
-                  <PencilSimple size={16} />{' '}
+                  <PencilSimpleIcon size={16} />{' '}
                   <span>{t('Edit document metadata', { ns: 'project-home' })}</span>
                 </Item>
                 {props.showPrivate && (
@@ -69,9 +69,9 @@ export const DocumentActions = (props: DocumentActionsProps) => {
                     }
                   >
                     {props.isPrivate ? (
-                      <Eye size={16} />
+                      <EyeIcon size={16} />
                     ) : (
-                      <EyeSlash size={16} />
+                      <EyeSlashIcon size={16} />
                     )}{' '}
                     <span>
                       {props.isPrivate ? t('Make Public', { ns: 'project-home' }) : t('Make Private', { ns: 'project-home' })}
@@ -80,7 +80,7 @@ export const DocumentActions = (props: DocumentActionsProps) => {
                 )}
                 {props.isPrivate && (
                   <Item className='dropdown-item' onSelect={handleDelete}>
-                    <Trash size={16} className='destructive' />{' '}
+                    <TrashIcon size={16} className='destructive' />{' '}
                     <span>{t('Delete document', { ns: 'common' })}</span>
                   </Item>
                 )}
@@ -88,7 +88,7 @@ export const DocumentActions = (props: DocumentActionsProps) => {
             ) : (
               <>
                 <Item className='dropdown-item' onSelect={props.onOpenMetadata}>
-                  <PencilSimple size={16} />{' '}
+                  <PencilSimpleIcon size={16} />{' '}
                   <span>{t('View document metadata', { ns: 'project-home' })}</span>
                 </Item>
                 {props.showPrivate && (
@@ -97,9 +97,9 @@ export const DocumentActions = (props: DocumentActionsProps) => {
                     onSelect={props.onTogglePrivate}
                   >
                     {props.isPrivate ? (
-                      <Eye size={16} />
+                      <EyeIcon size={16} />
                     ) : (
-                      <EyeSlash size={16} />
+                      <EyeSlashIcon size={16} />
                     )}{' '}
                     <span>
                       {props.isPrivate ? t('Make Public', { ns: 'project-home' }) : t('Make Private', { ns: 'project-home' })}
@@ -121,7 +121,7 @@ export const DocumentActions = (props: DocumentActionsProps) => {
         cancelLabel={t('Cancel', { ns: 'common' })}
         confirmLabel={
           <>
-            <Trash size={16} /> <span>{t('Delete document', { ns: 'common' })}</span>
+            <TrashIcon size={16} /> <span>{t('Delete document', { ns: 'common' })}</span>
           </>
         }
         onConfirm={handleDeleteConfirm}

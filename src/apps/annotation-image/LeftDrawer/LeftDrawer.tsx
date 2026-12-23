@@ -1,6 +1,6 @@
 import { DocumentMetadata } from '@components/AnnotationDesktop/DocumentMetadata';
 import { useEffect, useState } from 'react';
-import { Faders, Files, ListBullets } from '@phosphor-icons/react';
+import { FadersIcon, FilesIcon, ListBulletsIcon } from '@phosphor-icons/react';
 import type { CozyCanvas, CozyMetadata } from 'cozy-iiif';
 import type { PresentUser } from '@annotorious/react';
 import { animated, useTransition, easings } from '@react-spring/web';
@@ -79,7 +79,7 @@ export const LeftDrawer = (props: LeftDrawerProps) => {
                     onClick={() => setTab('FILTERS')}
                     aria-label={t('open or close the filters tab', { ns: 'a11y' })}
                   >
-                    <Faders size={18} /> {t('Filters', { ns: 'annotation-common' })}
+                    <FadersIcon size={18} /> {t('Filters', { ns: 'annotation-common' })}
                   </button>
                 </li>
 
@@ -89,7 +89,7 @@ export const LeftDrawer = (props: LeftDrawerProps) => {
                       onClick={() => setTab('PAGES')}
                       aria-label={t('open or close the pages tab', { ns: 'a11y' })}
                     >
-                      <Files size={18} /> {t('Pages', { ns: 'annotation-common' })}
+                      <FilesIcon size={18} /> {t('Pages', { ns: 'annotation-common' })}
                     </button>
                   </li>
                 )}
@@ -99,7 +99,7 @@ export const LeftDrawer = (props: LeftDrawerProps) => {
                     onClick={() => setTab('METADATA')}
                     aria-label={t('open or close the metadata tab', { ns: 'a11y' })}
                   >
-                    <ListBullets size={18} /> {t('Metadata', { ns: 'annotation-common' })}
+                    <ListBulletsIcon size={18} /> {t('Metadata', { ns: 'annotation-common' })}
                   </button>
                 </li>
               </ul>
