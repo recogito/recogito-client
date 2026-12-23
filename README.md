@@ -15,65 +15,14 @@ To build and run as a standalone service, using Node:
 - Run `npm run build-node`
 - Start the service using `node ./dist/server/entry.mjs`
 
-## Trigger.dev
+## Project import/export
 
-Trigger.dev is used as an externally hosted task queue.
+Import and export jobs run on the Supabase server, in the `process-job` Edge Function from [recogito-server](https://github.com/recogito/recogito-server).
 
-### Import/export
+To import projects that contain images, the function needs its own copies of the `IIIF_URL`, `IIIF_KEY` and `IIIF_PROJECT_ID` values from this repo's `.env`. Set them as [Edge Function secrets in Supabase](https://supabase.com/docs/guides/functions/secrets).
 
-In order to use the import/export feature, a Trigger.dev project must be configured.
+## NER plugin
 
-In `.env`, set:
-- `TRIGGER_PROJECT_ID` from your trigger project's `Project settings` tab
-- `TRIGGER_SECRET_KEY` from your trigger project's `API keys` tab
-- and optionally `TRIGGER_SERVER_URL` if using self-hosted Trigger.
+Usage of the NER plugin requires a [Trigger.dev](https://trigger.dev/) project. For more information on setting it up, see the [README for the plugin](https://github.com/recogito/plugin-ner).
 
-Once you have set these, you can enqueue tasks to the Development environment in Trigger with hot reloading by running the following command:
-```
-npx trigger.dev@latest dev
-```
-
-#### Self-hosted or single instance
-
-For a self-hosted instance, or a single instance without multiple tenants, the following environment variables are also required for the Trigger tasks to work (can be added manually to the trigger project after deploy):
-```
-SUPABASE_SERVICE_KEY
-IIIF_KEY
-```
-
-You can then deploy import/export tasks to the Trigger.dev server by executing the following command at the root of this project repo:
-
-```
-npx trigger.dev@latest deploy -c ./trigger.config.ts
-```
-
-#### Multi-tenant
-
-For a multi-tenant setup, the Trigger project only needs to be deployed once and it will be reused for all tenants; and instead of sending the above .env vars to Trigger, you set the following:
-
-```
-MULTI_TENANT=true
-OP_SERVICE_ACCOUNT_TOKEN=<1password-service-account-token>
-```
-
-(Currently, only [1Password Service Accounts](https://developer.1password.com/docs/service-accounts/) are supported for managing multi-tenant secrets.)
-
-Then run:
-
-```
-npx trigger.dev@latest deploy -c ./trigger.config.ts
-```
-
-On each individual tenant, ensure the following environment variables are defined (in recogito-client):
-```
-OP_VAULT_NAME
-OP_ITEM_NAME
-```
-
-And ensure `SUPABASE_SERVICE_KEY` and `IIIF_KEY` are both available in that 1password vault/item.
-
-### NER plugin
-
-Usage of the NER plugin requires a second Trigger.dev project. For more information on setting it up, see the [README for the plugin](https://github.com/recogito/plugin-ner).
-
-Once complete and deployed, you must set the NER Trigger project's secret key as the `TRIGGER_NER_SECRET_KEY` environment variable. This will be used by injected plugin routes.
+Once complete and deployed, you must set the NER Trigger project's secret key as the `TRIGGER_NER_SECRET_KEY` environment variable. This will be used by injected plugin routes. If you self-host Trigger.dev, also set `TRIGGER_SERVER_URL`.

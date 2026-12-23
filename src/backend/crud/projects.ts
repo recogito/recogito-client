@@ -7,7 +7,10 @@ import type {
 } from 'src/Types';
 import type { Response } from '@backend/Types';
 import { getUser } from '@backend/auth';
-import type { ApiPostInviteUserToProject } from 'src/Types';
+import type {
+  ApiInviteUserToProjectResponse,
+  ApiPostInviteUserToProject,
+} from 'src/Types';
 import type { InviteListEntry } from '@apps/project-collaboration/InviteListOfUsersDialog/InviteListOfUsersDialog';
 
 export const createProject = (
@@ -120,6 +123,39 @@ export const updateProject = (
 //     .single()
 //     .then(({ error, data }) => ({ error, data: data as Invitation }));
 
+const postProjectInvites = async (
+  supabase: SupabaseClient,
+  payload: ApiPostInviteUserToProject
+): Promise<ApiInviteUserToProjectResponse> => {
+  try {
+    // Get Supabase session token first
+    const { error, data } = await supabase.auth.getSession();
+    if (error) throw error;
+
+    const token = data.session?.access_token;
+    if (!token) throw new Error('Not authorized');
+
+    const res = await fetch('/api/invite-user-to-project', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+      body: JSON.stringify(payload),
+    });
+
+    const body = await res.json();
+    if (!res.ok) throw new Error(body.error);
+
+    return body;
+  } catch (error) {
+    console.error('Failed to invite users to project: ', error);
+
+    return {
+      error: error instanceof Error ? error.message : String(error),
+      data: [],
+      failedEmails: [],
+    };
+  }
+};
+
 export const inviteUserToProject = (
   supabase: SupabaseClient,
   email: string,
@@ -127,37 +163,13 @@ export const inviteUserToProject = (
   groupId: string,
   lang: string,
   invitedBy?: string
-): Promise<Invitation> =>
-  new Promise((resolve, reject) => {
-    const payload: ApiPostInviteUserToProject = {
-      users: [{ email: email, projectGroupId: groupId }],
-      projectId: project.id,
-      projectName: project.name,
-      invitedBy: invitedBy || '',
-      lang,
-    };
-
-    return supabase.auth.getSession().then(({ error, data }) => {
-      // Get Supabase session token first
-      if (error) {
-        // Shouldn't really happen at this point
-        reject(error);
-      } else {
-        const token = data.session?.access_token;
-        if (!token) {
-          // Shouldn't really happen at this point
-          reject('Not authorized');
-        } else {
-          fetch('/api/invite-user-to-project', {
-            method: 'POST',
-            headers: { Authorization: `Bearer ${token}` },
-            body: JSON.stringify(payload),
-          })
-            .then((res) => res.json())
-            .then(({ data }) => resolve(data[0] as Invitation));
-        }
-      }
-    });
+): Promise<ApiInviteUserToProjectResponse> =>
+  postProjectInvites(supabase, {
+    users: [{ email, projectGroupId: groupId }],
+    projectId: project.id,
+    projectName: project.name,
+    invitedBy: invitedBy || '',
+    lang,
   });
 
 export const inviteUsersToProject = (
@@ -167,57 +179,17 @@ export const inviteUsersToProject = (
   groupIds: { [key: string]: string },
   lang: string,
   invitedBy?: string
-): Response<Invitation[]> => {
-  new Promise((resolve, reject) => {
-    const payload: ApiPostInviteUserToProject = {
-      users: users.map((u) => ({
-        email: u.email,
-        projectGroupId: groupIds[u.role],
-      })),
-      projectId: project.id,
-      projectName: project.name,
-      invitedBy: invitedBy || '',
-      lang,
-    };
-
-    return supabase.auth.getSession().then(({ error, data }) => {
-      // Get Supabase session token first
-      if (error) {
-        // Shouldn't really happen at this point
-        reject(error);
-      } else {
-        const token = data.session?.access_token;
-        if (!token) {
-          // Shouldn't really happen at this point
-          reject('Not authorized');
-        } else {
-          fetch('/api/invite-user-to-project', {
-            method: 'POST',
-            headers: { Authorization: `Bearer ${token}` },
-            body: JSON.stringify(payload),
-          })
-            .then((res) => res.json())
-            .then(({ data }) => resolve(data as Invitation));
-        }
-      }
-    });
+): Promise<ApiInviteUserToProjectResponse> =>
+  postProjectInvites(supabase, {
+    users: users.map((u) => ({
+      email: u.email,
+      projectGroupId: groupIds[u.role],
+    })),
+    projectId: project.id,
+    projectName: project.name,
+    invitedBy: invitedBy || '',
+    lang,
   });
-  return supabase
-    .from('invites')
-    .insert(
-      users.map((u) => {
-        return {
-          email: u.email.toLowerCase(),
-          project_id: project.id,
-          project_name: project.name,
-          project_group_id: groupIds[u.role],
-          invited_by_name: invitedBy,
-        };
-      })
-    )
-    .select()
-    .then(({ error, data }) => ({ error, data: data as Invitation[] }));
-};
 
 export const retrievePendingInvites = async (
   supabase: SupabaseClient,

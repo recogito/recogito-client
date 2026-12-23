@@ -9,7 +9,6 @@ import type {
   Invitation,
   MyProfile,
 } from 'src/Types';
-import type { PostgrestError } from '@supabase/supabase-js';
 import { supabase } from '@backend/supabaseBrowserClient';
 import { DialogContent } from '@components/DialogContent';
 import { useTranslation } from 'react-i18next';
@@ -26,9 +25,9 @@ interface InviteUserProps {
 
   open: boolean;
 
-  onInvitiationSent(invitation: Invitation): void;
+  onInvitiationSent(invitation: Invitation, failedEmails: string[]): void;
 
-  onInvitiationError(error: PostgrestError): void;
+  onInvitiationError(error: string): void;
 
   onClose(): void;
 }
@@ -54,11 +53,11 @@ export const InviteUserDialog = (props: InviteUserProps) => {
     // Waits until the invite was processed in the backend
     const a = new Promise((resolve) => {
       inviteUserToProject(supabase, email, project, group, i18n.language, invitedBy).then(
-        (invitation) => {
-          if (!invitation) {
-            //props.onInvitiationError('Failed to invite user');
+        ({ error, data, failedEmails }) => {
+          if (error) {
+            props.onInvitiationError(error);
           } else {
-            props.onInvitiationSent(invitation);
+            props.onInvitiationSent(data[0], failedEmails);
           }
 
           resolve(null);

@@ -2,6 +2,7 @@ import { createElement } from 'react';
 import { createSupabaseServerClient } from '@backend/supabaseServerClient';
 import type { APIRoute } from 'astro';
 import { getMyProfile } from '@backend/crud';
+import { MAIL_FROM_ADDRESS } from '@backend/mail';
 import nodemailer from 'nodemailer';
 import { render } from 'react-email';
 import { InviteUserEmail } from '@components/InviteUserEmail';
@@ -14,8 +15,6 @@ const MAIL_USERNAME =
   process.env.MAIL_USERNAME || import.meta.env.MAIL_USERNAME;
 const MAIL_PASSWORD =
   process.env.MAIL_PASSWORD || import.meta.env.MAIL_PASSWORD;
-const MAIL_FROM_ADDRESS =
-  process.env.MAIL_FROM_ADDRESS || import.meta.env.MAIL_FROM_ADDRESS;
 
 export const POST: APIRoute = async ({ request, cookies, url }) => {
   // Verify if the user is logged in
@@ -32,6 +31,7 @@ export const POST: APIRoute = async ({ request, cookies, url }) => {
   const { t, lang } = await getTranslation(request, body);
 
   const respData = [];
+  const failedEmails: string[] = [];
   // Create the invites
   for (let i = 0; i < body.users.length; i++) {
     const user = body.users[i];
@@ -90,12 +90,19 @@ export const POST: APIRoute = async ({ request, cookies, url }) => {
       html: html,
     };
 
-    const sendResp = await transporter.sendMail(mailOptions);
+    // The invite also shows up in the app, so keep it if the email fails, and
+    // carry on with the remaining users
+    try {
+      const sendResp = await transporter.sendMail(mailOptions);
 
-    console.log('Message sent: ', sendResp.messageId);
+      console.log('Message sent: ', sendResp.messageId);
+    } catch (error) {
+      console.error('Failed to send project invite email: ', error);
+      failedEmails.push(inviteResponse.data.email);
+    }
   }
 
-  return new Response(JSON.stringify({ error: null, data: respData }), {
+  return new Response(JSON.stringify({ error: null, data: respData, failedEmails }), {
     status: 200,
   });
 };

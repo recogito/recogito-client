@@ -1,6 +1,22 @@
 import { useState } from 'react';
 import { type FileRejection, useDropzone } from 'react-dropzone';
 
+const withType = (file: File, type: string) =>
+  new File([file], file.name, { type, lastModified: file.lastModified });
+
+// Uploads rely on file.type, but browsers don't always report the one we need
+const ensureType = (file: File) => {
+  // The type is blank if the browser/OS doesn't know .jp2
+  if (!file.type && /\.jp2$/i.test(file.name))
+    return withType(file, 'image/jp2');
+
+  // TEI documents are identified by text/xml, not application/xml
+  if (file.type !== 'text/xml' && /\.xml$/i.test(file.name))
+    return withType(file, 'text/xml');
+
+  return file;
+};
+
 export const useDragAndDrop = (onDrop: (accepted: File[] | string, rejected: FileRejection[]) => void, maxSize?: number) => {
 
   const [isDragActive, setIsDragActive] = useState(false);
@@ -25,8 +41,10 @@ export const useDragAndDrop = (onDrop: (accepted: File[] | string, rejected: Fil
     maxSize,
     noClick: true, 
     noKeyboard: true,
+    noPaste: true,
     noDragEventsBubbling: true,
-    onDrop 
+    onDrop: (accepted: File[], rejected: FileRejection[]) =>
+      onDrop(accepted.map(ensureType), rejected)
   });
 
   const isUploadDrag = (evt: React.DragEvent) =>

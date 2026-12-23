@@ -131,22 +131,40 @@ const ProjectCollaboration = (props: ProjectCollaborationProps) => {
       type: 'error',
     });
 
-  const onInvitationSent = (invitation: Invitation) => {
+  const showFailedEmails = (failedEmails: string[]) =>
     setToast({
-      title: t('Invitation Sent', { ns: 'project-collaboration' }),
-      description: t('Invitation was sent to', { ns: 'project-collaboration', user: invitation.email }),
-      type: 'success',
+      title: t('Invitation Email Failed', { ns: 'project-collaboration' }),
+      description: t('invitationEmailFailed', {
+        ns: 'project-collaboration',
+        emails: failedEmails.join(', '),
+      }),
+      type: 'warning',
     });
+
+  const onInvitationSent = (invitation: Invitation, failedEmails: string[]) => {
+    if (failedEmails.length > 0) {
+      showFailedEmails(failedEmails);
+    } else {
+      setToast({
+        title: t('Invitation Sent', { ns: 'project-collaboration' }),
+        description: t('Invitation was sent to', { ns: 'project-collaboration', user: invitation.email }),
+        type: 'success',
+      });
+    }
 
     setInvitations((invitations) => [...invitations, invitation]);
   };
 
-  const onInvitationsSent = (invites: Invitation[]) => {
-    setToast({
-      title: t('Invitations Sent', { ns: 'project-collaboration' }),
-      description: t('Invitations were sent to your list of users.', { ns: 'project-collaboration' }),
-      type: 'success',
-    });
+  const onInvitationsSent = (invites: Invitation[], failedEmails: string[]) => {
+    if (failedEmails.length > 0) {
+      showFailedEmails(failedEmails);
+    } else {
+      setToast({
+        title: t('Invitations Sent', { ns: 'project-collaboration' }),
+        description: t('Invitations were sent to your list of users.', { ns: 'project-collaboration' }),
+        type: 'success',
+      });
+    }
 
     setInvitations((invitations) => [...invitations, ...invites]);
   };
@@ -183,11 +201,11 @@ const ProjectCollaboration = (props: ProjectCollaborationProps) => {
       }
     });
     inviteUsersToProject(supabase, invites, project, groupMap, i18n.language, invitedBy).then(
-      ({ error, data }) => {
+      ({ error, data, failedEmails }) => {
         if (error) {
           onInvitationError();
         } else {
-          onInvitationsSent(data);
+          onInvitationsSent(data, failedEmails);
         }
       }
     );
@@ -401,6 +419,8 @@ const ProjectCollaboration = (props: ProjectCollaborationProps) => {
           )}
           <Toast
             content={toast}
+            // Leave time to read the list of failed emails
+            duration={toast?.type === 'warning' ? 15000 : undefined}
             onOpenChange={(open) => !open && setToast(null)}
           />
           <InviteUserDialog

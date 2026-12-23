@@ -33,6 +33,8 @@
   "Something went wrong": "Etwas ist schiefgelaufen",
   "Could not delete user.": "Benutzer konnte nicht entfernt werden.",
   "Could not send invitation.": "Einladung konnte nicht abgeschickt werden.",
+  "Invitation Email Failed": "Einladungs-E-Mail fehlgeschlagen",
+  "invitationEmailFailed": "Die Einladung wurde erstellt, aber die E-Mail konnte nicht gesendet werden an: {{emails}}",
   "Team": "Team",
   "Projects": "Projekte",
   "Join Requests": "Beitrittsanfragen",

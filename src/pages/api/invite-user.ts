@@ -7,6 +7,7 @@ import nodemailer from 'nodemailer';
 import { render } from 'react-email';
 import { InviteUserEmail } from '@components/InviteUserEmail';
 import { encrypt } from '@backend/crypto';
+import { MAIL_FROM_ADDRESS } from '@backend/mail';
 import { getTranslation } from 'src/i18n/serverless';
 
 const MAIL_HOST = process.env.MAIL_HOST || import.meta.env.MAIL_HOST;
@@ -15,8 +16,6 @@ const MAIL_USERNAME =
   process.env.MAIL_USERNAME || import.meta.env.MAIL_USERNAME;
 const MAIL_PASSWORD =
   process.env.MAIL_PASSWORD || import.meta.env.MAIL_PASSWORD;
-const MAIL_FROM_ADDRESS =
-  process.env.MAIL_FROM_ADDRESS || import.meta.env.MAIL_FROM_ADDRESS;
 
 const INVITE_CRYPTO_KEY =
   process.env.INVITE_CRYPTO_KEY || import.meta.env.INVITE_CRYPTO_KEY;
@@ -137,9 +136,29 @@ export const POST: APIRoute = async ({ request, cookies, url }) => {
     html: html,
   };
 
-  const sendResp = await transporter.sendMail(mailOptions);
+  try {
+    const sendResp = await transporter.sendMail(mailOptions);
 
-  console.log('Message sent: ', sendResp.messageId);
+    console.log('Message sent: ', sendResp.messageId);
+  } catch (error) {
+    console.error('Failed to send invite email: ', error);
+
+    // Without the email the account is unreachable, and it would block a retry
+    const deleteResp = await supa.auth.admin.deleteUser(
+      inviteResp.data.user.id
+    );
+
+    if (deleteResp.error) {
+      console.error('Failed to remove invited user: ', deleteResp.error);
+    }
+
+    return new Response(
+      JSON.stringify({ error: 'Failed to send invite email' }),
+      {
+        status: 500,
+      }
+    );
+  }
 
   return new Response(null, { status: 204 });
 };
