@@ -16,13 +16,16 @@ import {
 
 export const useNotes = () => {
 
-  const { notes, setNotes, channel, activeLayerId, present, onError } = useContext(DocumentNotesContext);
+  const context = useContext(DocumentNotesContext);
+  if (!context) throw new Error('useNotes must be used within DocumentNotes');
+
+  const { notes, setNotes, channel, activeLayerId, present, onError } = context;
 
   const unread = notes.filter(n => n.unread);
 
   const user = useAnnotatorUser();
 
-  const me: PresentUser | User = useMemo(() => present.find(p => p.id === user?.id) || user, [user]);
+  const me: PresentUser | User = useMemo(() => present.find(p => p.id === user?.id) || user, [present, user]);
 
   const markAllAsRead = () => 
     setNotes(notes => notes.map(n => ({...n, unread: undefined })));
@@ -173,7 +176,7 @@ export const useNotes = () => {
     setNotes(notes => notes.map(n => n.id === oldValue.annotation ? ({
       ...n,
       bodies: n.bodies.map(b => b.id === oldValue.id ? newValue : b)
-    } as DocumentNote) : n));
+    }) : n));
 
     upsertBody(newValue).then(({ error }) => {
       if (error) {

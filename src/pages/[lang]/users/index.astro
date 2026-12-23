@@ -26,7 +26,7 @@ const { error: errorProfiles, data: profData } =
   await getProfilesExtended(supabase);
 
 if (errorProfiles) {
-  console.log(errorProfiles);
+  console.error(errorProfiles);
   const error = await fetch(`${Astro.url}/500`);
   return new Response(error.body, { headers: error.headers, status: 500 });
 }
@@ -36,7 +36,7 @@ profiles = profData;
 const { error: groupsError, data: groups } = await getOrgGroups(supabase);
 
 if (groupsError) {
-  console.log(groupsError);
+  console.error(groupsError);
   const error = await fetch(`${Astro.url}/500`);
   return new Response(error.body, { headers: error.headers, status: 500 });
 }

@@ -10,7 +10,7 @@ export const getCreator = (annotation: SupabaseAnnotation) =>
 export const getDisplayName = (user?: PresentUser | User) => {
   if (user) {
     return 'appearance' in user ?
-      (user as PresentUser).appearance.label : user.name || 'Anonymous';
+      user.appearance.label : user.name || 'Anonymous';
   } else {
     return 'Anonymous';
   }

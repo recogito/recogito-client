@@ -32,7 +32,7 @@ export const useColorByLayer = (
 
   const legend = useMemo(() => (
     layers 
-      ? layers.map(l => ({ color: getColor(l.id) as Color, label: layerNames.get(l.id) || 'Baselayer' })) 
+      ? layers.map(l => ({ color: getColor(l.id), label: layerNames.get(l.id) || 'Baselayer' })) 
       : []
   ), [layers, layerNames, getColor]);
 

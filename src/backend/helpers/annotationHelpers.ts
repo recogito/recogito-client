@@ -5,7 +5,7 @@ import type { Response } from '@backend/Types';
 import type { User } from '@annotorious/react';
 
 const crosswalkUser = ({ 
-  // @ts-ignore
+  // @ts-expect-error
   id, nickname, first_name, last_name, avatar_url 
 }): User => ({
   id,
@@ -17,7 +17,7 @@ const crosswalkUser = ({
 })
 
 const crosswalkBody = ({ 
-  // @ts-ignore
+  // @ts-expect-error
   id, annotation_id, created_by, created_at, updated_by, updated_at, version, format, purpose, value 
 }): SupabaseAnnotationBody => ({
   id,
@@ -33,7 +33,7 @@ const crosswalkBody = ({
 })
 
 const crosswalkTarget = ({ 
-  // @ts-ignore
+  // @ts-expect-error
   annotation_id, created_at, created_by, updated_at, updated_by, value
 }): SupabaseAnnotationTarget => ({
   annotation: annotation_id,
@@ -119,6 +119,6 @@ export const getAnnotations = async (
       target: crosswalkTarget(targets[0]),
       bodies: bodies.map(crosswalkBody),
       visibility: is_private ? Visibility.PRIVATE : undefined
-    } as unknown as SupabaseAnnotation))
+    }))
   };
 }

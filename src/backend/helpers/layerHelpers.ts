@@ -141,7 +141,7 @@ const flattenLayerResponse = ({ data, error }: { data: any, error: PostgrestErro
   if (error) {
     return { error, data: [] };
   } else {
-    // @ts-ignore
+    // @ts-expect-error
     const flattened = data?.map(({ contexts, ...layer }) => ({
       ...layer,
       context: contexts[0],

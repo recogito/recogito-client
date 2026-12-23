@@ -161,7 +161,7 @@ const CollectionManagement = (props: CollectionManagementProps) => {
   return (
     <div className='collection-management'>
       <ToastProvider>
-        <TopBar onError={(error) => console.log(error)} me={props.me} />
+        <TopBar onError={(error) => console.error(error)} me={props.me} />
         <div className='collection-management-header'>
           <div>
             <a

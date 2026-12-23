@@ -58,7 +58,7 @@ export const UploadActions = (props: UploadActionsProps) => {
     setEulaOpen(false);
     const { data, error } = await setProfileEULAAccepted(supabase, props.me.id);
     if (error) {
-      console.log(error);
+      console.error(error);
     } else {
       props.onSetUser(data);
       props.onUpload();

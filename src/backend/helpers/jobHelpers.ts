@@ -48,7 +48,7 @@ export const runJob = async (
     .rpc('enqueue_job', { _job_id: jobId, _params: params || {} });
 
   if (error) {
-    console.log(error);
+    console.error(error);
     return false;
   }
 

@@ -132,7 +132,7 @@ const ProjectHome = (props: ProjectHomeProps) => {
           (d) => d.document.id === doc.id
         );
         if (idx < 0) {
-          // @ts-ignore
+          // @ts-expect-error
           defaultContext.context_documents.push({ document: doc });
         }
       });

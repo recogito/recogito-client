@@ -9,8 +9,7 @@ interface ColorStateContextValue {
 
 }
 
-// @ts-ignore
-const ColorStateContext = createContext<ColorStateContextValue>(); 
+const ColorStateContext = createContext<ColorStateContextValue | undefined>(undefined);
 
 interface ColorStateProps {
 
@@ -30,9 +29,14 @@ export const ColorState = (props: ColorStateProps) => {
 
 }
 
-export const useColorCodingState = () => useContext(ColorStateContext);
+export const useColorCodingState = () => {
+  const context = useContext(ColorStateContext);
+  if (!context) throw new Error('useColorCodingState must be used within ColorState');
+
+  return context;
+}
 
 export const useColorCoding = () => {
-  const { colorCoding } = useContext(ColorStateContext);
+  const { colorCoding } = useColorCodingState();
   return colorCoding;
 }

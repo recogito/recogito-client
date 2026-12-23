@@ -65,7 +65,7 @@ export const fetchNotes = (layerIds: string[]): Promise<DocumentNote[]> =>
         } else {
           // 'data' already complies to the DocumentNote type, with one 
           // exception: dates are still strings -> revive!
-          // @ts-ignore
+          // @ts-expect-error
           const revived: DocumentNote[] = data.map(note => ({
             ...note,
             created_at: toDate(note.created_at)!,

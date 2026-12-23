@@ -63,7 +63,7 @@ export const AssignmentsList = (props: AssignmentsListProps) => {
         updateContextSort(supabase, props.projectId, newContextIds).then(
           ({ error }) => {
             if (error) {
-              console.log(error);
+              console.error(error);
             }
           }
         );
@@ -81,7 +81,7 @@ export const AssignmentsList = (props: AssignmentsListProps) => {
       setActiveAssignment(
         props.assignments.find((a) => a.id === event.active.id)
       ),
-    []
+    [props.assignments]
   );
 
   return (

@@ -14,7 +14,7 @@ export const useDocumentList = (
       addDocumentsToProject(supabase, projectId, documentIds).then(
         ({ error, data }) => {
           if (error) {
-            console.log(error);
+            console.error(error);
           } else {
             setDataDirty(true);
             onAdded(data as Document[]);

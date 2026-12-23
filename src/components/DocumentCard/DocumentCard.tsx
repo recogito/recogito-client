@@ -91,7 +91,7 @@ export const DocumentCard = (props: DocumentCardProps) => {
         config.settings.provides_default_route)?.extension as ProjectDocumentDefaultViewExtension | undefined;
 
       const isAllowed = !defaultViewExt?.allowed 
-        || matchesContentTypeList(document.content_type, defaultViewExt.allowed!)
+        || matchesContentTypeList(document.content_type, defaultViewExt.allowed)
       
       const route = defaultViewExt && isAllowed ? 
         fillTemplateString(defaultViewExt.route_template, {

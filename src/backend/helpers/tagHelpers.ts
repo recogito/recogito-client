@@ -95,7 +95,7 @@ export const getProjectTagVocabulary = (
             label: def.name,
             color: def.metadata?.color,
             id: def.metadata?.id
-          } as VocabularyTerm))
+          }))
         };
       }
     });

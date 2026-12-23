@@ -25,7 +25,8 @@ export default [
         argsIgnorePattern: '^_',
         varsIgnorePattern: '^_',
       }],
-      '@typescript-eslint/ban-ts-comment': 'off',
+      // Allow @ts-expect-error (without requiring a description), but not @ts-ignore
+      '@typescript-eslint/ban-ts-comment': ['error', { 'ts-expect-error': false }],
       '@typescript-eslint/no-explicit-any': 'off',
       'react-hooks/set-state-in-effect': 'warn'
     }

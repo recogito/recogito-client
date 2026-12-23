@@ -134,11 +134,11 @@ export const getAssignment = (
               since: '',
             };
           }),
-          // @ts-ignore
+          // @ts-expect-error
           layers: data.layer_contexts.map((l) => {
             return {
               ...l.layer,
-              // @ts-ignore
+              // @ts-expect-error
               id: l.layer.id,
               context_id: l.context_id,
               is_active_layer: l.is_active_layer,

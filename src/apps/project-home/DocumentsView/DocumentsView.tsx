@@ -211,7 +211,7 @@ export const DocumentsView = (props: DocumentsViewProps) => {
         updateDocumentsSort(supabase, props.project.id, newDocumentIds).then(
           ({ error }) => {
             if (error) {
-              console.log(error);
+              console.error(error);
             }
           }
         );

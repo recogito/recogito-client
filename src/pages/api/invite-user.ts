@@ -25,7 +25,6 @@ const supabaseServerUrl =
 
 const invitesAllowed = import.meta.env.PUBLIC_ENABLE_USER_INVITE;
 
-console.log('Port, host: ', MAIL_PORT, MAIL_HOST);
 export const POST: APIRoute = async ({ request, cookies, url }) => {
   // Should this be callable at all?
   if (!invitesAllowed) {
@@ -119,7 +118,6 @@ export const POST: APIRoute = async ({ request, cookies, url }) => {
   );
 
   const transporter = nodemailer.createTransport({
-    // @ts-ignore
     host: MAIL_HOST,
     port: MAIL_PORT,
     tls: { rejectUnauthorized: true },

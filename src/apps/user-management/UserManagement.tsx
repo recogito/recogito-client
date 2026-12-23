@@ -62,7 +62,7 @@ const UserManagement = (props: UserManagementProps) => {
     } else {
       const low = search.toLowerCase();
       setFilteredUsers(
-        props.profiles.filter((p) => {
+        users.filter((p) => {
           if (
             p.first_name?.toLowerCase().includes(low) ||
             p.last_name?.toLowerCase().includes(low) ||
@@ -154,7 +154,7 @@ const UserManagement = (props: UserManagementProps) => {
         // update local user list
         getProfilesExtended(supabase).then(({ error, data }) => {
           if (error) {
-            console.log('Error retrieving user list: ', error.message);
+            console.error('Error retrieving user list: ', error.message);
             return;
           } else {
             setUsers(data);
@@ -175,7 +175,7 @@ const UserManagement = (props: UserManagementProps) => {
     <div className='user-management'>
       <ToastProvider>
         <TopBar
-          onError={(error) => console.log(error)}
+          onError={(error) => console.error(error)}
           me={props.me}
         />
         <div className='user-management-header'>

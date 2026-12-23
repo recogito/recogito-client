@@ -129,7 +129,7 @@ export const useEmbeddedTEIAnnotations = (xml?: string) => {
               responsible: users.find(
                 (u) => u.id === normalizeId(noteEl.getAttribute('resp'))
               ),
-            } as Note)
+            })
         );
 
         const tags: string[] = el.getAttribute('ana')

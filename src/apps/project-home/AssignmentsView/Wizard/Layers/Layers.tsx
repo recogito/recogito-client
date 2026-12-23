@@ -42,14 +42,15 @@ type DocumentLayers = {
   };
 };
 
-const AccordionTrigger = React.forwardRef(
-  // @ts-ignore
+const AccordionTrigger = React.forwardRef<
+  React.ComponentRef<typeof Accordion.Trigger>,
+  React.ComponentPropsWithoutRef<typeof Accordion.Trigger>
+>(
   ({ children, className, ...props }, forwardedRef) => (
     <Accordion.Header className='accordion-header'>
       <Accordion.Trigger
         className={classNames('accordion-trigger', className)}
         {...props}
-        // @ts-ignore
         ref={forwardedRef}
       >
         <CaretDownIcon className='accordion-chevron' aria-hidden />
@@ -59,13 +60,14 @@ const AccordionTrigger = React.forwardRef(
   )
 );
 
-const AccordionContent = React.forwardRef(
-  // @ts-ignore
+const AccordionContent = React.forwardRef<
+  React.ComponentRef<typeof Accordion.Content>,
+  React.ComponentPropsWithoutRef<typeof Accordion.Content>
+>(
   ({ children, className, ...props }, forwardedRef) => (
     <Accordion.Content
       className={classNames('accordion-content', className)}
       {...props}
-      // @ts-ignore
       ref={forwardedRef}
     >
       <div className='accordion-content-text'>{children}</div>
@@ -140,7 +142,6 @@ export const Layers = (props: LayersProps) => {
           value={val.documentName}
           key={val.documentName}
         >
-          {/* @ts-ignore */}
           <AccordionTrigger>
             <div className='layer-document-name-container'>
               {' '}
@@ -148,7 +149,6 @@ export const Layers = (props: LayersProps) => {
               <div className='layer-document-name-text'>{val.documentName}</div>
             </div>
           </AccordionTrigger>
-          {/* @ts-ignore */}
           <AccordionContent>
             <div className='layers-checkbox-select-all'>
               <Checkbox.Root

@@ -350,20 +350,20 @@ export const getDocumentInContext = (
           }
 
           document.layers = data.layer_contexts
-            // @ts-ignore
+            // @ts-expect-error
             .filter((c) => c.layer.document_id === documentId)
             .map((layerContext) => ({
-              // @ts-ignore
+              // @ts-expect-error
               id: layerContext.layer.id,
               is_active: layerContext.is_active_layer,
               document_id: documentId,
             }));
           const context = data;
 
-          // @ts-ignore
+          // @ts-expect-error
           delete context.layer_contexts;
           document.context = context;
-          // @ts-ignore
+          // @ts-expect-error
           document.project_is_locked = data.project.is_locked;
 
           return { error: null, data: document };
@@ -373,7 +373,6 @@ export const getDocumentInContext = (
 export const listAllDocuments = (
   supabase: SupabaseClient
 ): Response<Document[] | null> =>
-  // @ts-ignore
   supabase
     .from('documents')
     .select(

@@ -78,7 +78,7 @@ export const AnnotationList = <T extends Anno>(props: AnnotationListProps<T>) =>
   const { selected, event: pointerEvent } = useSelection();
 
   const sorted = useMemo(() => {
-    // @ts-ignore
+    // @ts-expect-error
     return props.sorting ? [...annotations].sort(props.sorting) : annotations;
   }, [annotations, props.sorting]);
 

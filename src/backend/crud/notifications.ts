@@ -51,7 +51,7 @@ export const processAcceptInvite = (supabase: SupabaseClient, id: string) =>
     .eq('id', id)
     .then(({ error, data }) => {
       if (error)
-        console.log(error);
+        console.error(error);
       
       return { error, data };
     });

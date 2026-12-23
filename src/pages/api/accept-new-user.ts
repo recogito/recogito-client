@@ -90,7 +90,7 @@ export const POST: APIRoute = async ({ request }) => {
   );
 
   if (updateUserResp.error) {
-    console.log(updateUserResp.error);
+    console.error(updateUserResp.error);
     return new Response(JSON.stringify({ error: 'Failed to update user' }), {
       status: 500,
     });

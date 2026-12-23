@@ -433,14 +433,14 @@ export const DocumentLibrary = (props: DocumentLibraryProps) => {
         <>
           <DocumentActions
             allowEditMetadata={!props.readOnly && allowEditMetadata(item)}
-            onDelete={() => handleDeleteFromLibrary(item as Document)}
+            onDelete={() => handleDeleteFromLibrary(item)}
             showPrivate={!props.readOnly}
             isPrivate={item.is_private}
             onOpenMetadata={() => {
-              setCurrentDocument(item as Document);
+              setCurrentDocument(item);
               setMetaOpen(true);
             }}
-            onTogglePrivate={() => handleTogglePrivate(item as Document)}
+            onTogglePrivate={() => handleTogglePrivate(item)}
           />
         </>
       ),
@@ -479,7 +479,7 @@ export const DocumentLibrary = (props: DocumentLibraryProps) => {
               }
             }}
             onOpenMetadata={() => {
-              setCurrentDocument(item as Document);
+              setCurrentDocument(item);
               setMetaOpen(true);
             }}
           />
@@ -534,7 +534,7 @@ export const DocumentLibrary = (props: DocumentLibraryProps) => {
     {
       label: t('Latest Revision', { ns: 'common' }),
       renderCell: (item) =>
-        props.disabledIds.includes(item.id as string) ? (
+        props.disabledIds.includes(item.id) ? (
           <div className='revision-cell'>
             <CheckCircleIcon size={24} />
           </div>
@@ -554,7 +554,7 @@ export const DocumentLibrary = (props: DocumentLibraryProps) => {
               disabledIds={props.disabledIds}
               selectedIds={selectedIds}
               onOpenMetadata={() => {
-                setCurrentDocument(item as Document);
+                setCurrentDocument(item);
                 setMetaOpen(true);
               }}
               onSelectVersion={onSelectChange}
@@ -885,7 +885,7 @@ export const DocumentLibrary = (props: DocumentLibraryProps) => {
             setCurrentDocument(undefined);
           }}
           onUpdated={onUpdated}
-          onError={props.onError!}
+          onError={props.onError}
           readOnly={!allowEditMetadata(currentDocument)}
         />
       )}

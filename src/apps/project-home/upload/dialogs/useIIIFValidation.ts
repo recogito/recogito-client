@@ -70,7 +70,7 @@ export const validateIIIF = async (url: string, locale: string): Promise<Validat
           majorVersion:
             'majorVersion' in parsed.resource ? parsed.resource.majorVersion : 0
         }
-      } as ValidationResult;
+      };
     } else if (parsed.type === 'manifest') {
       // Presentation API v1/2/3
       const label = parsed.resource.getLabel(locale);
@@ -81,7 +81,7 @@ export const validateIIIF = async (url: string, locale: string): Promise<Validat
           majorVersion: parsed.resource.majorVersion,
           label
         }
-      } as ValidationResult;
+      };
     } else if (parsed.type === 'collection') {
       // Collection manifest... unsupported!
       return {
@@ -91,7 +91,7 @@ export const validateIIIF = async (url: string, locale: string): Promise<Validat
           majorVersion: parsed.resource.majorVersion
         },
         error: 'unsupported_manifest_type'
-      } as ValidationResult;
+      };
     } else {
       return {
         isValid: false,

@@ -73,7 +73,6 @@ export const POST: APIRoute = async ({ request, cookies, url }) => {
     );
 
     const transporter = nodemailer.createTransport({
-      // @ts-ignore
       host: MAIL_HOST,
       port: MAIL_PORT,
       tls: { rejectUnauthorized: true },

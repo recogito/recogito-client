@@ -10,8 +10,7 @@ interface QuillEditorContextValue {
 
 }
 
-// @ts-ignore
-const QuillEditorContext = createContext<QuillEditorContextValue>(undefined);
+const QuillEditorContext = createContext<QuillEditorContextValue | undefined>(undefined);
 
 export const QuillEditorRoot = ({ children }: { children: ReactNode }) => {
 
@@ -24,4 +23,9 @@ export const QuillEditorRoot = ({ children }: { children: ReactNode }) => {
   );
 };
 
-export const useQuillEditor = () => useContext(QuillEditorContext);
+export const useQuillEditor = () => {
+  const context = useContext(QuillEditorContext);
+  if (!context) throw new Error('useQuillEditor must be used within QuillEditorRoot');
+
+  return context;
+};

@@ -76,8 +76,8 @@ export const InviteListOfUsersDialog = (props: InviteListOfUsersProps) => {
   const handleFileDropped = useCallback((acceptedFiles: File[]) => {
     const reader = new FileReader();
 
-    reader.onabort = () => console.log('file reading was aborted');
-    reader.onerror = () => console.log('file reading failed');
+    reader.onabort = () => console.warn('file reading was aborted');
+    reader.onerror = () => console.error('file reading failed');
     reader.onload = () => {
       // Parse CSV file
       const result: ParseResult<string[]> = papa.parse(
@@ -145,7 +145,7 @@ export const InviteListOfUsersDialog = (props: InviteListOfUsersProps) => {
                 </thead>
 
                 <tbody>
-                  {csv!.map((user) => (
+                  {csv.map((user) => (
                     <tr key={user.email}>
                       <td>{user.email}</td>
                       <td>
