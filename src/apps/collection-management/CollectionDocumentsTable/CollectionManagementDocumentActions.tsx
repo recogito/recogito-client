@@ -31,7 +31,7 @@ const {
 
 interface CollectionManagementDocumentActionsProps {
 
-  document: LibraryDocument;
+  document: LibraryDocument & { revision_count: number };
 
   onDelete(document?: Document): void;
 
@@ -57,6 +57,10 @@ export const CollectionManagementDocumentActions = (
   const [confirming, setConfirming] = useState(false);
 
   const [dialog, setDialog] = useState<ReactNode | undefined>();
+
+  const deleteLabel = props.document.revision_count > 1
+    ? t('Delete latest revision', { ns: 'collection-management' })
+    : t('Delete document', { ns: 'common' });
 
   const onImportIIIF = () => {
     const onSubmit = (manifest: IIIFManifest) => {
@@ -151,10 +155,7 @@ export const CollectionManagementDocumentActions = (
               >
                 <TrashIcon size={16} className='destructive' />{' '}
                 <span>
-                  {props.document.revisions &&
-                  props.document.revisions?.length > 1
-                    ? t('Delete latest revision', { ns: 'collection-management' })
-                    : t('Delete document', { ns: 'common' })}
+                  {deleteLabel}
                 </span>
               </Item>
             </ConfirmedAction.Trigger>
@@ -170,7 +171,7 @@ export const CollectionManagementDocumentActions = (
         cancelLabel={t('Cancel', { ns: 'common' })}
         confirmLabel={
           <>
-            <TrashIcon size={16} /> <span>{t('Delete document', { ns: 'common' })}</span>
+            <TrashIcon size={16} /> <span>{deleteLabel}</span>
           </>
         }
         onConfirm={onSelectOption(() => props.onDelete(props.document))}

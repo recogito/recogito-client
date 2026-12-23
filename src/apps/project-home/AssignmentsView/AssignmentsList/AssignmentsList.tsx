@@ -81,7 +81,7 @@ export const AssignmentsList = (props: AssignmentsListProps) => {
       setActiveAssignment(
         props.assignments.find((a) => a.id === event.active.id)
       ),
-    []
+    [props.assignments]
   );
 
   return (
