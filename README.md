@@ -17,7 +17,9 @@ To build and run as a standalone service, using Node:
 
 ## Project import/export
 
-Import and export jobs run in the `process-job` Edge Function in [recogito-server](https://github.com/recogito/recogito-server), so there is nothing to configure in this repo. To import projects that contain images, set `IIIF_PROJECT_ID`, `IIIF_URL` and `IIIF_KEY` as secrets for that function.
+Import and export jobs run on the Supabase server, in the `process-job` Edge Function from [recogito-server](https://github.com/recogito/recogito-server).
+
+To import projects that contain images, the function needs its own copies of the `IIIF_URL`, `IIIF_KEY` and `IIIF_PROJECT_ID` values from this repo's `.env`. Set them as [Edge Function secrets in Supabase](https://supabase.com/docs/guides/functions/secrets).
 
 ## NER plugin
 
